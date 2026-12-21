@@ -1,5 +1,5 @@
 // Cache simples da casca do app + notificações de novo agendamento
-const C = 'agenda-v6';
+const C = 'agenda-v7';
 const SHELL = ['painel.html', 'css/base.css', 'css/tema.css', 'js/comum.js', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
@@ -23,7 +23,7 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title || 'Novo horário', opts);
     const list = await clients.matchAll({ type: 'window', includeUncontrolled: true });
-    list.forEach(c => c.postMessage({ type: 'novo', data: d }));
+    list.forEach(c => c.postMessage({ type: d.cancel ? 'cancelado' : 'novo', data: d }));
   })());
 });
 

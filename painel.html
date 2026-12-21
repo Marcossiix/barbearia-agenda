@@ -215,18 +215,27 @@ dialog[open]{animation:up .22s ease-out}
   <!-- AJUSTES -->
   <div class="view" id="v-aj"><div class="wrap pg">
     <h1>Ajustes</h1>
-    <form id="cfg" style="margin-top:18px">
-      <fieldset><legend>Senha de acesso</legend>
+    <div class="secnav" id="secnav" role="tablist">
+      <button type="button" data-go="loja" aria-pressed="true">Barbearia</button>
+      <button type="button" data-go="servicos" aria-pressed="false">Serviços</button>
+      <button type="button" data-go="planos" aria-pressed="false">Planos</button>
+      <button type="button" data-go="horarios" aria-pressed="false">Horários</button>
+      <button type="button" data-go="whats" aria-pressed="false">WhatsApp</button>
+      <button type="button" data-go="avisos" aria-pressed="false">Avisos</button>
+      <button type="button" data-go="senha" aria-pressed="false">Senha</button>
+    </div>
+    <form id="cfg" style="margin-top:14px">
+      <fieldset data-sec="senha"><legend>Senha de acesso</legend>
         <p class="small" id="senhaInfo" style="margin:-4px 0 12px"></p>
         <div class="field"><label for="novaSenha">Nova senha (mínimo 6 caracteres)</label><input class="inp" id="novaSenha" type="password" autocomplete="new-password"></div>
         <button type="button" class="btn ghost full" id="salvaSenha">Salvar senha</button>
       </fieldset>
-      <fieldset><legend>Avisos no celular</legend>
+      <fieldset data-sec="avisos"><legend>Avisos no celular</legend>
         <p class="small" style="margin:-4px 0 12px">Receba uma notificação com o nome e o WhatsApp do cliente sempre que alguém marcar pelo link. Ative em cada celular que for usar.</p>
         <div class="two"><button type="button" class="btn" id="pushOn">Ativar avisos</button><button type="button" class="btn ghost" id="pushTest">Testar aviso</button></div>
         <p class="small" id="pushMsg" style="margin:8px 0 0"></p>
       </fieldset>
-      <fieldset><legend>WhatsApp da barbearia</legend>
+      <fieldset data-sec="whats"><legend>WhatsApp da barbearia</legend>
         <p class="small" style="margin:-4px 0 12px">Por ele o app manda a confirmação do agendamento e o lembrete de 20 minutos para o cliente.</p>
         <div class="wastate"><span id="waState">…</span><button type="button" class="chip" id="waRe">Atualizar</button></div>
         <div id="waConnect" hidden>
@@ -236,7 +245,7 @@ dialog[open]{animation:up .22s ease-out}
         <div class="two" style="margin-top:12px"><button type="button" class="btn ghost" id="waTest" hidden>Enviar teste</button><button type="button" class="btn warn" id="waOff" hidden>Desconectar</button></div>
         <div id="waOut" style="margin-top:12px"></div>
       </fieldset>
-      <fieldset><legend>Barbearia</legend>
+      <fieldset data-sec="loja"><legend>Barbearia</legend>
         <div class="logoset" style="margin-bottom:16px">
           <div id="logoPrev"><img alt="Logo da barbearia"></div>
           <div style="display:grid;gap:8px;flex:1">
@@ -249,30 +258,32 @@ dialog[open]{animation:up .22s ease-out}
         <div class="field"><label for="c-phone">WhatsApp da barbearia</label><input class="inp" id="c-phone" type="tel" inputmode="tel"></div>
         <div class="field"><label for="c-addr">Endereço</label><input class="inp" id="c-addr" maxlength="120"></div>
       </fieldset>
-      <fieldset><legend>Serviços</legend>
+      <fieldset data-sec="servicos"><legend>Serviços</legend>
         <p class="small" style="margin:-4px 0 12px">Tempo reservado é o espaço que o serviço ocupa na agenda. Use o máximo para nunca atrasar o próximo cliente.</p>
         <div id="c-svcs"></div>
       </fieldset>
-      <fieldset><legend>Planos mensais</legend>
+      <fieldset data-sec="planos"><legend>Planos mensais</legend>
         <p class="small" style="margin:-4px 0 12px">Nome, preço, quantos atendimentos por mês e quais serviços o plano cobre.</p>
         <div id="c-planos"></div>
       </fieldset>
-      <fieldset><legend>Dias e horários</legend><div id="c-hours"></div>
+      <fieldset data-sec="horarios"><legend>Dias e horários</legend><div id="c-hours"></div>
         <label class="sw" style="margin-top:12px"><input type="checkbox" id="c-pz"> Intervalo de almoço</label>
         <div class="two"><input class="inp" type="time" id="c-pzi" aria-label="Início do intervalo"><input class="inp" type="time" id="c-pzf" aria-label="Fim do intervalo"></div>
       </fieldset>
-      <fieldset><legend>Regras do link</legend>
+      <fieldset data-sec="horarios"><legend>Regras do link</legend>
         <div class="two">
           <div class="field"><label for="c-ant">Antecedência mínima</label><select class="inp" id="c-ant">
             <option value="0">Sem mínimo</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hora</option><option value="120">2 horas</option><option value="240">4 horas</option></select></div>
+          <div class="field"><label for="c-cancel">Cliente pode cancelar até</label><select class="inp" id="c-cancel">
+            <option value="30">30 min antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option><option value="180">3 horas antes</option><option value="360">6 horas antes</option><option value="720">12 horas antes</option><option value="1440">24 horas antes</option></select></div>
           <div class="field"><label for="c-dias">Agenda aberta por</label><select class="inp" id="c-dias">
             <option value="7">7 dias</option><option value="14">14 dias</option><option value="21">21 dias</option><option value="30">30 dias</option><option value="60">60 dias</option></select></div>
         </div>
       </fieldset>
       <p class="err" id="cerr"></p>
-      <button class="btn full">Salvar ajustes</button>
+      <button class="btn full" id="cfgSave">Salvar ajustes</button>
     </form>
-    <button class="btn ghost full" id="logout" style="margin-top:28px">Sair deste celular</button>
+    <button class="btn ghost full" id="logout" style="margin-top:28px" hidden>Sair deste celular</button>
   </div></div>
 
   <nav><div class="in">
@@ -346,6 +357,8 @@ async function refresh() {
         try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) {}
       }
     }
+    if (known && window._stat) p.forEach(a => { if (a.status === 'cancelado' && a.cancelado_por === 'cliente' && _stat[a.id] && _stat[a.id] !== 'cancelado') { toast(`${a.client_name} cancelou o horário de ${fmtRel(dateOf(a.starts_at)).toLowerCase()} às ${hm(minOfDay(a.starts_at))}`); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} } });
+    window._stat = Object.fromEntries(p.map(a => [a.id, a.status]));
     known = ids;
     $('live').classList.remove('off'); $('live').lastElementChild.textContent = 'ao vivo';
     renderAgenda(); renderProx();
@@ -564,6 +577,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   const m = ev.data || {};
   if (m.type === 'novo' && m.data && m.data.id) { pendingPop = m.data.id; if (known) known.add(m.data.id); refresh(); }
   if (m.type === 'abrir' && m.id) { pendingPop = m.id; refresh(); }
+  if (m.type === 'cancelado') refresh();
 });
 
 /* ---------- avisos (push) ---------- */
@@ -788,6 +802,8 @@ function fillCfg() {
   editPlanos = JSON.parse(JSON.stringify(shop.planos || []));
   drawPlanos();
   whatsStatus();
+  let sec = 'loja'; try { sec = sessionStorage.getItem('barb_sec') || 'loja'; } catch (e) {}
+  showSec(sec);
   rpc('barb_admin_tem_senha', { p_token: TOKEN }).then(t => { $('senhaInfo').textContent = t ? 'Você já tem senha. Para entrar em outro celular, abra barbearia.login.nuvyq.com.br e digite a senha.' : 'Crie uma senha para entrar pelo endereço barbearia.login.nuvyq.com.br sem precisar da chave.'; }).catch(() => {});
   $('c-hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(w => {
     const h = shop.hours[String(w)];
@@ -798,43 +814,63 @@ function fillCfg() {
   const pz = shop.pausa && shop.pausa.inicio;
   $('c-pz').checked = !!pz; $('c-pzi').value = pz ? shop.pausa.inicio : '12:00'; $('c-pzf').value = pz ? shop.pausa.fim : '13:00';
   $('c-pzi').disabled = $('c-pzf').disabled = !pz;
-  $('c-ant').value = String(shop.antecedencia_min); $('c-dias').value = String(shop.dias_abertos);
+  $('c-ant').value = String(shop.antecedencia_min); $('c-cancel').value = String(shop.cancel_min || 60); $('c-dias').value = String(shop.dias_abertos);
 }
 let editPlanos = [];
+let planOpen = 0;
 function drawPlanos() {
-  $('c-planos').innerHTML = editPlanos.map((p, i) => `<div class="svcset">
+  $('c-planos').innerHTML = editPlanos.map((p, i) => i !== planOpen ? `<button type="button" class="plsum" data-open="${i}"><span><b>${esc(p.nome)}</b><span class="small">${p.limite} por mês · ${(p.cobre || []).length} serviço${(p.cobre || []).length === 1 ? '' : 's'}</span></span><span class="num" style="color:var(--brass2);font-weight:700">${money(p.preco)}</span></button>
+    <input type="hidden" id="pn${i}" value="${esc(p.nome)}"><input type="hidden" id="pp${i}" value="${p.preco != null ? String(p.preco).replace('.', ',') : ''}">` : `<div class="svcset">
     <div class="grid2" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px">
       <div class="field" style="margin:0"><label for="pn${i}">Nome do plano</label><input class="inp" id="pn${i}" value="${esc(p.nome)}" maxlength="40"></div>
       <div class="field" style="margin:0"><label for="pp${i}">Preço</label><input class="inp" id="pp${i}" inputmode="decimal" value="${p.preco != null ? String(p.preco).replace('.', ',') : ''}"></div></div>
     <p class="small" style="margin:12px 0 8px">Atendimentos por mês</p>
     <div class="chips">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<button type="button" class="chip" data-pi="${i}" data-lim="${n}" aria-pressed="${p.limite === n}">${n}</button>`).join('')}</div>
     <p class="small" style="margin:12px 0 8px">Serviços que o plano cobre</p>
-    <div class="chips">${shop.services.map(s => `<button type="button" class="chip" data-pi="${i}" data-cob="${esc(s.id)}" aria-pressed="${(p.cobre || []).includes(s.id)}">${esc(s.nome)}</button>`).join('')}</div>
+    <div class="cobgrid">${shop.services.map(s => `<button type="button" class="cob" data-pi="${i}" data-cob="${esc(s.id)}" aria-pressed="${(p.cobre || []).includes(s.id)}">${esc(s.nome)}</button>`).join('')}</div>
     <button type="button" class="btn warn full" data-pdel="${i}" style="margin-top:12px;min-height:44px">Excluir este plano</button></div>`).join('') +
     `<button type="button" class="btn ghost full" id="padd">Adicionar plano</button>`;
 }
 function readPlanos() {
   editPlanos.forEach((p, i) => { p.nome = $('pn' + i).value.trim() || p.nome; const v = $('pp' + i).value.replace(/[^\d,.]/g, '').replace(/\.(?=\d{3})/g, '').replace(',', '.'); p.preco = v === '' ? null : Number(v); });
 }
+function showSec(sec) {
+  document.querySelectorAll('#secnav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === sec));
+  document.querySelectorAll('#cfg fieldset').forEach(f => f.hidden = f.dataset.sec !== sec);
+  const form = ['loja', 'servicos', 'planos', 'horarios'].includes(sec);
+  $('cfgSave').hidden = !form; $('logout').hidden = sec !== 'senha';
+  try { sessionStorage.setItem('barb_sec', sec); } catch (e) {}
+}
+$('secnav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { showSec(b.dataset.go); b.scrollIntoView({ inline: 'center', block: 'nearest' }); } });
 $('c-planos').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   readPlanos();
-  if (b.id === 'padd') editPlanos.push({ id: 'p' + Date.now().toString(36), nome: 'Novo plano', preco: null, limite: 4, cobre: [] });
+  if (b.dataset.open) planOpen = +b.dataset.open;
+  else if (b.id === 'padd') { editPlanos.push({ id: 'p' + Date.now().toString(36), nome: 'Novo plano', preco: null, limite: 4, cobre: [] }); planOpen = editPlanos.length - 1; }
   else if (b.dataset.lim) editPlanos[+b.dataset.pi].limite = +b.dataset.lim;
   else if (b.dataset.cob) { const p = editPlanos[+b.dataset.pi], c = new Set(p.cobre || []); c.has(b.dataset.cob) ? c.delete(b.dataset.cob) : c.add(b.dataset.cob); p.cobre = [...c]; }
   else if (b.dataset.pdel) {
     if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Toque de novo para excluir'; return; }
-    editPlanos.splice(+b.dataset.pdel, 1);
+    editPlanos.splice(+b.dataset.pdel, 1); planOpen = 0;
   }
   drawPlanos();
 });
+let svcCat = null;
 function drawSvcs() {
-  $('c-svcs').innerHTML = editSvcs.map((s, i) => `<div class="svcset"><div class="h"><b>${esc(s.nome)}</b><span class="small">${durTxt(s.min)} a ${durTxt(s.max)}</span></div>
-    <p class="small" style="margin:0 0 8px">Tempo reservado</p>
-    <div class="chips">${Array.from({ length: (s.max - s.min) / 5 + 1 }, (_, k) => s.min + k * 5).map(d => `<button type="button" class="chip" data-si="${i}" data-r="${d}" aria-pressed="${s.reserva === d}">${durTxt(d)}</button>`).join('')}</div>
-    <div class="field" style="margin:12px 0 0"><label for="pr${i}">Preço (opcional)</label><input class="inp" id="pr${i}" inputmode="decimal" placeholder="R$ 0,00" value="${s.preco != null ? String(s.preco).replace('.', ',') : ''}"></div></div>`).join('');
+  editSvcs.forEach((s, i) => { const el = $('pr' + i); if (el) s._preco = el.value; });
+  const cats = [...new Set(editSvcs.map(s => s.cat || 'Serviços'))];
+  if (!cats.includes(svcCat)) svcCat = cats[0];
+  $('c-svcs').innerHTML = `<div class="catnav">${cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === svcCat}">${esc(c)}</button>`).join('')}</div>` + editSvcs.map((s, i) => {
+    if ((s.cat || 'Serviços') !== svcCat) return `<input type="hidden" id="pr${i}" value="${esc(s._preco != null ? s._preco : (s.preco != null ? String(s.preco).replace('.', ',') : ''))}">`;
+    const head = '';
+    const opts = Array.from({ length: (s.max - s.min) / 5 + 1 }, (_, k) => s.min + k * 5);
+    return head + `<div class="svcrow"><div class="nm"><b>${esc(s.nome)}</b><span class="small">${durTxt(s.min)} a ${durTxt(s.max)}</span></div>
+      <label class="mini"><span>Tempo</span><select class="inp" data-si="${i}" aria-label="Tempo reservado de ${esc(s.nome)}">${opts.map(d => `<option value="${d}" ${s.reserva === d ? 'selected' : ''}>${durTxt(d)}</option>`).join('')}</select></label>
+      <label class="mini"><span>Preço</span><input class="inp" id="pr${i}" inputmode="decimal" placeholder="R$" value="${esc(s._preco != null ? s._preco : (s.preco != null ? String(s.preco).replace('.', ',') : ''))}" aria-label="Preço de ${esc(s.nome)}"></label></div>`;
+  }).join('');
 }
-$('c-svcs').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; editSvcs[+b.dataset.si].reserva = +b.dataset.r; drawSvcs(); });
+$('c-svcs').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { svcCat = b.dataset.cat; drawSvcs(); } });
+$('c-svcs').addEventListener('change', e => { const el = e.target.closest('select[data-si]'); if (el) editSvcs[+el.dataset.si].reserva = +el.value; });
 $('c-hours').addEventListener('change', e => { const m = /^w(\d)$/.exec(e.target.id); if (m) { $('wa' + m[1]).disabled = $('wf' + m[1]).disabled = !e.target.checked; } });
 $('c-pz').onchange = () => { $('c-pzi').disabled = $('c-pzf').disabled = !$('c-pz').checked; };
 maskPhone($('c-phone'));
@@ -854,7 +890,7 @@ $('cfg').addEventListener('submit', async e => {
     pausa = { inicio: $('c-pzi').value, fim: $('c-pzf').value };
   }
   try {
-    shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: { name: $('c-name').value, phone: $('c-phone').value, address: $('c-addr').value, hours, pausa, services: editSvcs, planos: (readPlanos(), editPlanos), antecedencia_min: +$('c-ant').value, dias_abertos: +$('c-dias').value } });
+    shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: { name: $('c-name').value, phone: $('c-phone').value, address: $('c-addr').value, hours, pausa, services: editSvcs, planos: (readPlanos(), editPlanos), antecedencia_min: +$('c-ant').value, cancel_min: +$('c-cancel').value, dias_abertos: +$('c-dias').value } });
     $('shopName').textContent = shop.name; fillLink(); renderAgenda(); toast('Ajustes salvos');
   } catch (er) { $('cerr').textContent = er.message; }
 });

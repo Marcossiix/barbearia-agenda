@@ -92,3 +92,25 @@ dialog{background:#0d0d0d;border:1px solid var(--line2);border-radius:24px 24px 
 .paircode{font-size:34px;letter-spacing:.18em;text-align:center;color:var(--brass2);padding:16px;border:1px dashed var(--brass);border-radius:14px;margin-bottom:8px}
 .sw{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
 .sw input{width:22px;height:22px;accent-color:var(--brass)}
+/* ajustes em abas */
+.secnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:4px 16px 6px;position:sticky;top:0;z-index:4;background:linear-gradient(var(--bg) 80%,transparent)}
+.secnav::-webkit-scrollbar{display:none}
+.secnav button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:var(--panel);color:var(--mute);font-weight:600;font-size:14px}
+.secnav button[aria-pressed=true]{background:var(--gold-grad);color:#120d02;border-color:transparent}
+#cfg fieldset{margin-bottom:18px}
+.svccat{font-family:var(--disp);color:var(--brass2);font-size:15px;letter-spacing:.06em;margin:16px 0 8px}
+.svccat:first-child{margin-top:0}
+.svcrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 86px;gap:8px;align-items:end;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);margin-bottom:6px}
+.svcrow .nm b{display:block;font-size:15px;line-height:1.2}
+.svcrow .nm .small{font-size:12px}
+.svcrow .mini span{display:block;font-size:11px;color:var(--dim);margin-bottom:3px}
+.svcrow .inp{min-height:42px;padding:8px 10px;font-size:15px}
+.cobgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.cob{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600;text-align:left;line-height:1.2}
+.cob[aria-pressed=true]{background:rgba(212,175,55,.16);border-color:var(--brass);color:var(--brass2)}
+.cob[aria-pressed=true]::before{content:"✓ "}
+.catnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.catnav button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:var(--panel2);color:var(--mute);font-weight:600;font-size:13px}
+.catnav button[aria-pressed=true]{border-color:var(--brass);color:var(--brass2);background:rgba(212,175,55,.12)}
+.plsum{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:14px;margin-bottom:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);text-align:left}
+.plsum b{display:block}

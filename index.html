@@ -64,6 +64,20 @@ section h2 small{font:500 14px var(--body);color:var(--mute)}
 .ticket dt{color:var(--mute)}.ticket dd{margin:0}
 .acts{display:grid;gap:10px;margin-top:18px}
 .load{color:var(--mute);padding:40px 0}
+.mynext{display:grid;gap:8px;margin:0 0 16px}
+.topbar{display:flex;justify-content:flex-end;padding-top:12px;margin-bottom:-14px}
+.dash .dnext{margin:14px 0 12px;padding:18px;border-radius:16px;border:1px solid var(--brass);background:#14110a}
+.dash .dnext .when{font-family:var(--nums);font-weight:800;font-size:52px;line-height:1;color:var(--brass2);margin-top:4px}
+.dash .dnext .day{font-weight:600;margin-top:4px}
+.dstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
+.dstats div{padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line2)}
+.dstats b{display:block;font-size:30px;color:var(--brass2);line-height:1}
+.dstats span{font-size:13px;color:var(--mute)}
+.hrow{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);margin-bottom:6px;font-size:15px}
+.hrow b{color:var(--brass2);min-width:52px}
+.mynext>div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid var(--brass);background:#14110a;font-size:14px}
+.chipx{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font-weight:600;font-size:13px}
+.btn.warn{background:transparent;border:1px solid rgba(240,120,100,.35);color:#f2a194;box-shadow:none}
 </style>
 <link rel="stylesheet" href="css/tema.css">
 </head>
@@ -89,7 +103,7 @@ function header() {
   const s = st.shop;
   const info = [s.address ? `<span class="addr">${esc(s.address)}</span>` : '', s.phone ? `WhatsApp ${esc(phoneFmt(s.phone))}` : ''].filter(Boolean).join('');
   const logo = s.logo && /^data:image\//.test(s.logo);
-  return `<header class="${logo ? 'brandhead' : ''}">${logo ? `<img class="brand" src="${esc(s.logo)}" alt="${esc(s.name)}">` : `<h1>${esc(s.name)}</h1>`}<p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
+  return `<div class="topbar"><button class="chipx" id="goArea">${clientPhone() ? 'Minha área' : 'Entrar'}</button></div><header class="${logo ? 'brandhead' : ''}">${logo ? `<img class="brand" src="${esc(s.logo)}" alt="${esc(s.name)}">` : `<h1>${esc(s.name)}</h1>`}<p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
 }
 
 function ruler(v, scale) {
@@ -172,6 +186,91 @@ function render() {
   const sel = app.querySelector('.days [aria-pressed=true]'); if (sel) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 
+/* área do cliente: entra com o telefone */
+function clientPhone() { try { return localStorage.getItem('barb_tel') || ''; } catch (e) { return ''; } }
+function renderLogin(msg) {
+  app.innerHTML = header() + `<div class="ticket"><div class="b">
+    <h2 style="font-size:26px">Minha área</h2>
+    <p class="mute" style="margin:6px 0 16px">Entre com o telefone que você usa para marcar.</p>
+    <form id="cl" novalidate><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
+    <p class="err" id="clErr">${esc(msg || '')}</p>
+    <div class="acts"><button class="btn">Entrar</button><button type="button" class="btn ghost" id="cxBack">Marcar um horário</button></div></form></div></div>`;
+  const t = document.getElementById('clTel'); maskPhone(t);
+  try { const m = JSON.parse(localStorage.getItem('barb_cli') || '{}'); if (m.p) t.value = m.p; } catch (e) {}
+  document.getElementById('cl').onsubmit = async e => {
+    e.preventDefault(); const d = t.value.replace(/\D/g, '');
+    if (d.length < 10) { document.getElementById('clErr').textContent = 'Digite seu telefone com DDD.'; return; }
+    await openArea(d);
+  };
+  scrollTo(0, 0);
+}
+async function openArea(phone) {
+  app.innerHTML = header() + '<p class="mute">Carregando…</p>';
+  let r;
+  try { r = await rpc('barb_client_dashboard', { p_slug: slug, p_phone: phone }); }
+  catch (e) { renderLogin(e.message); return; }
+  try { localStorage.setItem('barb_tel', phone); } catch (e) {}
+  const prox = r.proximos || [], nx = prox[0], pl = r.plano;
+  const pct = pl ? Math.min(100, pl.usados / pl.limite * 100) : 0;
+  app.innerHTML = header() + `<section class="dash">
+    <h2 style="font-size:28px">Olá, ${esc(r.nome)}</h2>
+    <div class="dnext">${nx ? `<p class="mute" style="margin:0">Seu próximo horário</p><div class="when num">${hm(minOfDay(nx.starts_at))}</div><div class="day">${esc(fmtRel(dateOf(nx.starts_at)))}${fmtRel(dateOf(nx.starts_at)) !== fmtLong(dateOf(nx.starts_at)) ? ' · ' + esc(fmtLong(dateOf(nx.starts_at))) : ''}</div><p class="mute" style="margin:6px 0 0">${esc(nx.servico)}${nx.plano ? ' · pelo plano' : ''}</p>`
+      : `<p style="margin:0;font-weight:600">Você não tem horário marcado.</p>`}</div>
+    <div class="dstats">
+      <div><b class="num">${r.cortes_mes}</b><span>corte${r.cortes_mes === 1 ? '' : 's'} feito${r.cortes_mes === 1 ? '' : 's'} este mês</span></div>
+      <div><b class="num">${r.total}</b><span>atendimento${r.total === 1 ? '' : 's'} no total</span></div>
+    </div>
+    ${pl ? `<div class="planbox"><span class="tag-plano">Seu plano</span><p style="margin:8px 0 0;font-weight:600">${esc(pl.nome)}: <span class="num">${pl.usados} de ${pl.limite}</span> usados este mês</p><div class="meter${pl.usados >= pl.limite ? ' full' : ''}"><i style="width:${pct}%"></i></div><p class="small" style="margin:8px 0 0">${pl.usados >= pl.limite ? 'Os atendimentos do plano deste mês acabaram.' : `Restam ${pl.limite - pl.usados} este mês.`}</p></div>` : ''}
+    ${prox.length > 1 ? `<h3 class="cat">Próximos horários</h3>${prox.map(a => `<div class="hrow"><b class="num">${hm(minOfDay(a.starts_at))}</b><span>${esc(fmtRel(dateOf(a.starts_at)))} · ${esc(a.servico)}</span></div>`).join('')}` : ''}
+    ${(r.historico || []).length ? `<h3 class="cat">Últimos atendimentos</h3>${r.historico.map(a => `<div class="hrow"><b class="num">${esc(new Date(new Date(a.starts_at).getTime() - 3 * 3600e3).toISOString().slice(8, 10) + '/' + new Date(new Date(a.starts_at).getTime() - 3 * 3600e3).toISOString().slice(5, 7))}</b><span>${esc(a.servico)}</span></div>`).join('')}` : ''}
+    <div class="acts" style="margin-top:18px"><button class="btn" id="cxBack">Marcar novo horário</button>
+      ${nx ? `<p class="small" style="margin:0">Para cancelar, use o link que chegou no seu WhatsApp (até ${cancelTxt(60)} antes).</p>` : ''}
+      <button class="btn ghost" id="clOut">Sair</button></div>
+  </section>`;
+  scrollTo(0, 0);
+}
+
+/* cancelamento pelo cliente (até 1h antes) */
+const cancelTxt = m => m % 60 === 0 ? `${m / 60} hora${m === 60 ? '' : 's'}` : `${m} minutos`;
+let cx = null;
+function mine() { try { return JSON.parse(localStorage.getItem('barb_meus') || '[]'); } catch (e) { return []; } }
+function rememberMine(id) { try { localStorage.setItem('barb_meus', JSON.stringify([...new Set([id, ...mine()])].slice(0, 6))); } catch (e) {} }
+function forgetMine(id) { try { localStorage.setItem('barb_meus', JSON.stringify(mine().filter(x => x !== id))); } catch (e) {} }
+async function openCancel(id) {
+  app.innerHTML = header() + '<p class="mute">Carregando seu horário…</p>';
+  try { cx = await rpc('barb_client_appt', { p_id: id }); } catch (e) { cx = null; }
+  if (!cx) { app.innerHTML = header() + '<div class="ticket"><div class="b"><h2>Horário não encontrado</h2><p class="mute">Confira o link que você recebeu no WhatsApp.</p><div class="acts"><button class="btn ghost" id="cxBack">Marcar um horário</button></div></div></div>'; return; }
+  renderCancel(cx);
+}
+function renderCancel(a, msg) {
+  const d = dateOf(a.starts_at), m = minOfDay(a.starts_at), s = st.shop;
+  const passou = new Date(a.starts_at) < new Date();
+  let body;
+  if (a.status === 'cancelado') body = `<p style="margin:14px 0 0;font-weight:600">${esc(msg || 'Este horário já foi cancelado.')}</p>`;
+  else if (a.status !== 'marcado' || passou) body = `<p class="mute" style="margin:14px 0 0">Este horário já passou.</p>`;
+  else if (a.pode_cancelar) body = `<p class="mute" style="margin:14px 0 0">Você pode cancelar até ${cancelTxt(a.cancel_min)} antes do horário. O horário fica livre para outra pessoa.</p>
+      <div class="acts"><button class="btn warn" id="doCancel" data-id="${esc(a.id)}">Cancelar meu horário</button></div><p class="err" id="cxErr"></p>`;
+  else body = `<p style="margin:14px 0 0;font-weight:600">Não dá mais para cancelar pelo app.</p><p class="mute" style="margin:6px 0 0">O cancelamento só pode ser feito com pelo menos ${cancelTxt(a.cancel_min)} de antecedência. Fale direto com a barbearia.</p>
+      ${s.phone ? `<div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(s.phone, `Olá! Sou ${a.nome} e preciso falar sobre meu horário de ${fmtRel(d).toLowerCase() === 'hoje' ? 'hoje' : fmtLong(d)} às ${hm(m)}.`)}">Falar com a barbearia</a></div>` : ''}`;
+  app.innerHTML = header() + `<div class="ticket"><div class="pole"></div><div class="b">
+    <p class="mute" style="margin:0 0 6px">${a.status === 'cancelado' ? 'Horário cancelado' : 'Seu horário'}</p>
+    <div class="when num" style="${a.status === 'cancelado' ? 'text-decoration:line-through;opacity:.5' : ''}">${hm(m)}</div><div class="day">${esc(fmtLong(d))}</div>
+    <dl><dt>Serviço</dt><dd>${esc(a.servico)}</dd><dt>Nome</dt><dd>${esc(a.nome)}</dd></dl>
+    ${body}
+    <div class="acts"><button class="btn ghost" id="cxBack">${a.status === 'cancelado' ? 'Marcar outro horário' : 'Voltar'}</button></div>
+  </div></div>`;
+  scrollTo(0, 0);
+}
+async function myNext() {
+  const ids = mine(); if (!ids.length) return;
+  const list = (await Promise.all(ids.map(id => rpc('barb_client_appt', { p_id: id }).catch(() => null)))).filter(a => a && a.status === 'marcado' && new Date(a.ends_at) > new Date());
+  ids.forEach(id => { if (!list.find(a => a.id === id)) forgetMine(id); });
+  if (!list.length || st.done || cx) return;
+  const box = document.createElement('div'); box.className = 'mynext';
+  box.innerHTML = list.map(a => `<div><span><b>Seu horário:</b> ${esc(a.servico)}, ${esc(fmtRel(dateOf(a.starts_at)).toLowerCase())} às <b class="num">${hm(minOfDay(a.starts_at))}</b></span><button class="chipx" data-cx="${esc(a.id)}">Ver ou cancelar</button></div>`).join('');
+  app.querySelector('header')?.after(box);
+}
+
 /* plano mensal: libera a opção quando o telefone está cadastrado */
 let planT, planReq = 0;
 function checkPlan() {
@@ -207,8 +306,9 @@ function renderDone() {
       ${s.phone ? `<a class="btn wa" href="${waLink(s.phone, msg)}" target="_blank" rel="noopener">Avisar a barbearia no WhatsApp</a>` : ''}
       <button class="btn ghost" id="ics">Salvar na agenda do celular</button>
       <button class="btn ghost" id="again">Marcar outro horário</button>
+      <button class="btn warn" id="cancelMine">Cancelar este horário</button>
     </div>
-    <p class="mute" style="font-size:14px;margin:16px 0 0;text-align:left">Precisa desmarcar? Fale com a barbearia${s.phone ? ' pelo WhatsApp' : ''}.</p>
+    <p class="mute" style="font-size:14px;margin:16px 0 0;text-align:left">Dá para cancelar até ${cancelTxt(60)} antes do horário. Depois disso, fale com a barbearia${s.phone ? ' pelo WhatsApp' : ''}.</p>
   </div></div>`;
 }
 
@@ -239,6 +339,17 @@ app.addEventListener('click', async ev => {
     try { const sub = await pushSubscribe(); await rpc('barb_client_push_save', { p_appt: st.done.id, p_sub: sub }); b.textContent = 'Lembrete ativado'; toast('Você vai receber um aviso 20 minutos antes.'); }
     catch (e) { b.disabled = false; b.textContent = 'Me lembrar 20 min antes'; toast(e.message); }
   }
+  else if (b.id === 'cancelMine') { openCancel(st.done.id); }
+  else if (b.dataset.cx) { openCancel(b.dataset.cx); }
+  else if (b.id === 'doCancel') {
+    if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Toque de novo para confirmar o cancelamento'; return; }
+    b.disabled = true;
+    try { await rpc('barb_client_cancel', { p_id: b.dataset.id }); forgetMine(b.dataset.id); renderCancel({ ...cx, status: 'cancelado', pode_cancelar: false }, 'Seu horário foi cancelado.'); }
+    catch (e) { b.disabled = false; document.getElementById('cxErr').textContent = e.message; }
+  }
+  else if (b.id === 'goArea') { const t = clientPhone(); if (t) openArea(t); else renderLogin(); }
+  else if (b.id === 'clOut') { try { localStorage.removeItem('barb_tel'); } catch (e) {} st.done = null; render(); scrollTo(0, 0); }
+  else if (b.id === 'cxBack') { history.replaceState(null, '', location.pathname); st.done = null; st.busy = {}; render(); scrollTo(0, 0); }
   else if (b.id === 'again') { st.done = null; st.time = null; st.busy = {}; render(); scrollTo(0, 0); }
 });
 document.addEventListener('click', async ev => {
@@ -253,7 +364,7 @@ document.addEventListener('click', async ev => {
   try {
     const r = await rpc('barb_book', { p_slug: slug, p_service: st.svc, p_start: isoAt(st.date, st.time), p_name: name, p_phone: phone, p_plano: !!st.plano });
     try { localStorage.setItem('barb_cli', JSON.stringify({ n: nm.value.trim(), s: sn.value.trim(), p: ph.value })); } catch (e) {}
-    st.done = { ...r, cliente: name }; render(); scrollTo(0, 0);
+    st.done = { ...r, cliente: name }; rememberMine(r.id); try { localStorage.setItem('barb_tel', phone); } catch (e) {} render(); scrollTo(0, 0);
   } catch (e) {
     err.textContent = e.message; go.disabled = false; go.textContent = 'Confirmar horário';
     st.time = null; await loadBusy(st.date, true); document.getElementById('err') && (document.getElementById('err').textContent = e.message);
@@ -264,7 +375,9 @@ document.addEventListener('click', async ev => {
   try {
     const s = await rpc('barb_public_shop', { p_slug: slug });
     if (!s) { app.innerHTML = '<header><h1>Link inválido</h1><p>Confira o link com a barbearia.</p></header>'; return; }
-    st.shop = s; document.title = `Agendar · ${s.name}`; render();
+    st.shop = s; document.title = `Agendar · ${s.name}`;
+    const cid = new URLSearchParams(location.search).get('cancelar');
+    if (cid) openCancel(cid); else { render(); myNext(); }
   } catch (e) {
     app.innerHTML = `<header><h1>Sem conexão</h1><p>${esc(e.message)}</p></header><button class="btn" onclick="location.reload()">Tentar de novo</button>`;
   }
