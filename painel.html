@@ -145,12 +145,15 @@ dialog[open]{animation:up .22s ease-out}
 
 <section id="login" class="login" hidden>
   <div class="box">
-    <h1>Agenda do barbeiro</h1>
-    <p class="mute">Cole a chave de acesso que veio junto com o link do painel.</p>
+    <img class="brand" src="icons/icon-512.png" alt="" style="width:120px;border-radius:24px;margin:0 auto 18px">
+    <h1 style="text-align:center">Área do barbeiro</h1>
+    <p class="mute" style="text-align:center">Entre com a sua senha para ver a agenda.</p>
     <form id="lf">
-      <div class="field"><label for="key">Chave de acesso</label><input class="inp" id="key" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="pass">Senha</label><input class="inp" id="pass" type="password" autocomplete="current-password"></div>
+      <div class="field" id="keyBox" hidden><label for="key">Chave de acesso (do link que você recebeu)</label><input class="inp" id="key" autocomplete="off" spellcheck="false"></div>
       <p class="err" id="lerr"></p>
       <button class="btn full">Entrar</button>
+      <button type="button" class="btn ghost full" id="useKey" style="margin-top:10px">Primeiro acesso: entrar com a chave</button>
     </form>
   </div>
 </section>
@@ -213,6 +216,11 @@ dialog[open]{animation:up .22s ease-out}
   <div class="view" id="v-aj"><div class="wrap pg">
     <h1>Ajustes</h1>
     <form id="cfg" style="margin-top:18px">
+      <fieldset><legend>Senha de acesso</legend>
+        <p class="small" id="senhaInfo" style="margin:-4px 0 12px"></p>
+        <div class="field"><label for="novaSenha">Nova senha (mínimo 6 caracteres)</label><input class="inp" id="novaSenha" type="password" autocomplete="new-password"></div>
+        <button type="button" class="btn ghost full" id="salvaSenha">Salvar senha</button>
+      </fieldset>
       <fieldset><legend>Avisos no celular</legend>
         <p class="small" style="margin:-4px 0 12px">Receba uma notificação com o nome e o WhatsApp do cliente sempre que alguém marcar pelo link. Ative em cada celular que for usar.</p>
         <div class="two"><button type="button" class="btn" id="pushOn">Ativar avisos</button><button type="button" class="btn ghost" id="pushTest">Testar aviso</button></div>
@@ -309,10 +317,15 @@ async function enter(tok) {
   setInterval(drawNow, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 }
+$('useKey').onclick = () => { $('keyBox').hidden = false; $('useKey').hidden = true; $('key').focus(); };
 $('lf').addEventListener('submit', async e => {
   e.preventDefault(); $('lerr').textContent = '';
   const k = $('key').value.trim().replace(/^.*#k=/, '');
-  try { await enter(k); } catch (er) { $('lerr').textContent = 'Chave não reconhecida. Confira e cole de novo.'; }
+  if (k) { try { await enter(k); } catch (er) { $('lerr').textContent = 'Chave não reconhecida. Confira e cole de novo.'; } return; }
+  const pw = $('pass').value;
+  if (!pw) { $('lerr').textContent = 'Digite a sua senha.'; return; }
+  try { const r = await rpc('barb_login', { p_slug: 'barbearia', p_senha: pw }); await enter(r.token); $('pass').value = ''; }
+  catch (er) { $('lerr').textContent = er.message === 'Senha incorreta' ? 'Senha incorreta. Se ainda não criou uma senha, use "Primeiro acesso".' : er.message; }
 });
 $('logout').onclick = () => { try { localStorage.removeItem('barb_token'); } catch (e) {} location.reload(); };
 
@@ -734,6 +747,11 @@ $('copyLink').onclick = async () => {
   catch (e) { toast('Segure o link acima para copiar'); }
 };
 
+$('salvaSenha').onclick = async () => {
+  try { await rpc('barb_admin_senha', { p_token: TOKEN, p_senha: $('novaSenha').value }); $('novaSenha').value = ''; toast('Senha salva'); $('senhaInfo').textContent = 'Você já tem senha. Para entrar em outro celular, abra barbearia.login.nuvyq.com.br e digite a senha.'; }
+  catch (er) { toast(er.message); }
+};
+
 /* ---------- logo ---------- */
 const BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000"/><text x="50" y="58" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#ffd34d">SUA LOGO</text></svg>');
 function showLogo() {
@@ -761,6 +779,7 @@ function fillCfg() {
   editPlanos = JSON.parse(JSON.stringify(shop.planos || []));
   drawPlanos();
   whatsStatus();
+  rpc('barb_admin_tem_senha', { p_token: TOKEN }).then(t => { $('senhaInfo').textContent = t ? 'Você já tem senha. Para entrar em outro celular, abra barbearia.login.nuvyq.com.br e digite a senha.' : 'Crie uma senha para entrar pelo endereço barbearia.login.nuvyq.com.br sem precisar da chave.'; }).catch(() => {});
   $('c-hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(w => {
     const h = shop.hours[String(w)];
     return `<div class="wk"><label><input type="checkbox" id="w${w}" ${h ? 'checked' : ''}> ${DIAS3[w]}</label>
