@@ -771,7 +771,7 @@ $('copyLink').onclick = async () => {
 };
 
 $('salvaSenha').onclick = async () => {
-  try { await rpc('barb_admin_senha', { p_token: TOKEN, p_senha: $('novaSenha').value }); $('novaSenha').value = ''; toast('Senha salva'); $('senhaInfo').textContent = 'Você já tem senha. Para entrar em outro celular, abra barbearia.login.nuvyq.com.br e digite a senha.'; }
+  try { await rpc('barb_admin_senha', { p_token: TOKEN, p_senha: $('novaSenha').value }); $('novaSenha').value = ''; toast('Senha salva'); $('senhaInfo').textContent = 'Você já tem senha. Para entrar em outro celular, abra login-barbearia.nuvyq.com.br e digite a senha.'; }
   catch (er) { toast(er.message); }
 };
 
@@ -804,7 +804,7 @@ function fillCfg() {
   whatsStatus();
   let sec = 'loja'; try { sec = sessionStorage.getItem('barb_sec') || 'loja'; } catch (e) {}
   showSec(sec);
-  rpc('barb_admin_tem_senha', { p_token: TOKEN }).then(t => { $('senhaInfo').textContent = t ? 'Você já tem senha. Para entrar em outro celular, abra barbearia.login.nuvyq.com.br e digite a senha.' : 'Crie uma senha para entrar pelo endereço barbearia.login.nuvyq.com.br sem precisar da chave.'; }).catch(() => {});
+  rpc('barb_admin_tem_senha', { p_token: TOKEN }).then(t => { $('senhaInfo').textContent = t ? 'Você já tem senha. Para entrar em outro celular, abra login-barbearia.nuvyq.com.br e digite a senha.' : 'Crie uma senha para entrar pelo endereço login-barbearia.nuvyq.com.br sem precisar da chave.'; }).catch(() => {});
   $('c-hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(w => {
     const h = shop.hours[String(w)];
     return `<div class="wk"><label><input type="checkbox" id="w${w}" ${h ? 'checked' : ''}> ${DIAS3[w]}</label>
