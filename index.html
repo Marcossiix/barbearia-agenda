@@ -159,6 +159,7 @@ function renderDone() {
     <div class="when num">${hm(m)}</div><div class="day">${esc(fmtLong(date))}</div>
     <dl><dt>Serviço</dt><dd>${esc(d.servico)}</dd><dt>Reservado</dt><dd class="num">${hm(m)} até ${hm(e)}</dd><dt>Nome</dt><dd>${esc(d.cliente)}</dd></dl>
     <div class="acts">
+      <button class="btn" id="lembrar">Me lembrar 20 min antes</button>
       ${s.phone ? `<a class="btn wa" href="${waLink(s.phone, msg)}" target="_blank" rel="noopener">Avisar a barbearia no WhatsApp</a>` : ''}
       <button class="btn ghost" id="ics">Salvar na agenda do celular</button>
       <button class="btn ghost" id="again">Marcar outro horário</button>
@@ -171,7 +172,7 @@ function ics() {
   const d = st.done, f = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barbearia//Agenda//PT', 'BEGIN:VEVENT', `UID:${d.id}@barbearia`,
     `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d.starts_at)}`, `DTEND:${f(d.ends_at)}`, `SUMMARY:${d.servico} - ${st.shop.name}`,
-    st.shop.address ? `LOCATION:${st.shop.address}` : '', 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Seu horário na barbearia', 'END:VALARM',
+    st.shop.address ? `LOCATION:${st.shop.address}` : '', 'BEGIN:VALARM', 'TRIGGER:-PT20M', 'ACTION:DISPLAY', 'DESCRIPTION:Seu horário na barbearia', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'horario-barbearia.ics'; a.click();
 }
@@ -189,6 +190,11 @@ app.addEventListener('click', async ev => {
   else if (b.dataset.d) { st.date = b.dataset.d; st.time = null; render(); loadBusy(st.date, true); }
   else if (b.dataset.t) { st.time = +b.dataset.t; render(); document.getElementById('dados')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (b.id === 'ics') ics();
+  else if (b.id === 'lembrar') {
+    b.disabled = true; b.textContent = 'Ativando…';
+    try { const sub = await pushSubscribe(); await rpc('barb_client_push_save', { p_appt: st.done.id, p_sub: sub }); b.textContent = 'Lembrete ativado'; toast('Você vai receber um aviso 20 minutos antes.'); }
+    catch (e) { b.disabled = false; b.textContent = 'Me lembrar 20 min antes'; toast(e.message); }
+  }
   else if (b.id === 'again') { st.done = null; st.time = null; st.busy = {}; render(); scrollTo(0, 0); }
 });
 document.addEventListener('click', async ev => {

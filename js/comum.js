@@ -72,6 +72,25 @@ function maskPhone(el) {
   });
 }
 
+// Notificações no celular (Web Push)
+function b64ToU8(s) { const p = '='.repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+async function pushSubscribe() {
+  if (!pushOk()) throw new Error(isIOS() && !isStandalone() ? 'No iPhone, primeiro adicione o app à tela inicial (Compartilhar › Adicionar à Tela de Início) e abra por lá.' : 'Este navegador não aceita notificações.');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') throw new Error('Notificações bloqueadas. Libere nas configurações do navegador para este site.');
+  const reg = await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    const key = await rpc('barb_vapid_public', {});
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
+  }
+  return sub.toJSON();
+}
+
 // Horários livres de um dia para um serviço (em minutos do dia)
 function slotsFor(shop, date, reserva, busy, step = 10) {
   const h = shop.hours && shop.hours[String(dow(date))];
