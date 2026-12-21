@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agendar horário</title>
+<meta name="description" content="Escolha o serviço, o dia e o horário e marque seu corte em menos de um minuto.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+main{max-width:560px;margin:0 auto;padding:0 18px 120px}
+.pole{height:10px;background:repeating-linear-gradient(-45deg,var(--brass) 0 12px,#000 12px 24px)}
+header{padding:30px 0 22px}
+header h1{font-size:clamp(44px,13vw,64px);text-transform:none}
+header p{margin:8px 0 0;color:var(--mute);font-size:15px}
+header .addr{display:block;margin-top:2px}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
+section h2 small{font:500 14px var(--body);color:var(--mute)}
+.svc{display:grid;gap:12px}
+.svc button{display:block;width:100%;text-align:left;padding:16px 16px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.svc button[aria-pressed=true]{border-color:var(--brass);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--brass)}
+.svc .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.svc b{font-family:var(--disp);font-size:27px;font-weight:800;line-height:1.05}
+.svc .price{color:var(--brass2);font-weight:700;white-space:nowrap}
+.svc .dur{color:var(--mute);font-size:15px;margin-top:2px}
+.ruler{position:relative;height:26px;margin-top:12px}
+.ruler .ticks{position:absolute;inset:0 0 auto 0;height:12px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);background-size:calc(100%/18) 100%;opacity:.9}
+.ruler .ticks::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 100%);background-size:calc(100%/6) 100%;height:16px}
+.ruler .fill{position:absolute;top:0;height:12px;border-radius:2px;background:var(--brass)}
+.ruler .fill.max{background:repeating-linear-gradient(-45deg,var(--brass) 0 3px,transparent 3px 6px);border:1px solid var(--brass)}
+.ruler .lbl{position:absolute;top:14px;font-size:11px;color:var(--dim);transform:translateX(-50%)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;scroll-snap-align:start;width:64px;padding:10px 0 9px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);text-align:center}
+.days button span{display:block;font-size:13px;color:var(--mute)}
+.days button b{display:block;font-family:var(--disp);font-size:30px;font-weight:800;line-height:1.05}
+.days button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#000}
+.days button[aria-pressed=true] span{color:#3a2e0a}
+.days button:disabled{opacity:.32}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.times button{min-height:48px;border-radius:var(--rs);background:var(--panel);border:1px solid var(--line);font-family:var(--disp);font-size:22px;font-weight:700}
+.times button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.empty{padding:18px;border-radius:var(--r);border:1px dashed var(--line);color:var(--mute);font-size:15px}
+.period{grid-column:1/-1;font-size:13px;color:var(--dim);margin-top:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
+.bar .in{max-width:560px;margin:0 auto}
+.sum{font-size:14px;color:var(--mute);margin-bottom:8px;text-align:center;min-height:21px}
+.ticket{margin-top:26px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.ticket .pole{height:8px}
+.ticket .b{padding:22px 20px 20px}
+.ticket .when{font-family:var(--disp);font-weight:900;font-size:clamp(56px,18vw,84px);line-height:.95;color:var(--brass2)}
+.ticket .day{font-size:19px;font-weight:600;margin-top:6px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:15px}
+.ticket dt{color:var(--mute)}.ticket dd{margin:0}
+.acts{display:grid;gap:10px;margin-top:18px}
+.load{color:var(--mute);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<main id="app">
+  <header>
+    <h1 id="shopName">Agende seu horário</h1>
+    <p id="shopInfo">Carregando a agenda…</p>
+  </header>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/comum.js"></script>
+<script>
+{
+const slug = new URLSearchParams(location.search).get('b') || 'barbearia';
+const app = document.getElementById('app');
+const st = { shop: null, svc: null, date: null, time: null, busy: {}, done: null };
+let toastT;
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); };
+
+function header() {
+  const s = st.shop;
+  const info = [s.address ? `<span class="addr">${esc(s.address)}</span>` : '', s.phone ? `WhatsApp ${esc(phoneFmt(s.phone))}` : ''].filter(Boolean).join('');
+  return `<header><h1>${esc(s.name)}</h1><p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
+}
+
+function ruler(v) {
+  const scale = 90, pct = m => (m / scale * 100);
+  return `<div class="ruler" aria-hidden="true"><div class="ticks"></div>
+    <div class="fill" style="left:0;width:${pct(v.min)}%"></div>
+    <div class="fill max" style="left:${pct(v.min)}%;width:${pct(v.max - v.min)}%"></div>
+    ${[30, 60, 90].map(m => `<span class="lbl" style="left:${Math.min(pct(m), 97)}%">${m === 60 ? '1h' : m === 90 ? '1h30' : '30'}</span>`).join('')}</div>`;
+}
+
+function days() {
+  const t = todaySP(), out = [];
+  for (let i = 0; i < (st.shop.dias_abertos || 21); i++) {
+    const d = addDays(t, i), w = dow(d), open = !!st.shop.hours[String(w)];
+    out.push({ d, w, open });
+  }
+  return out;
+}
+
+function render() {
+  if (st.done) return renderDone();
+  const s = st.shop, svc = s.services.find(x => x.id === st.svc);
+  let timesHtml = '';
+  if (svc && st.date) {
+    const busy = st.busy[st.date];
+    if (!busy) timesHtml = '<div class="empty">Buscando horários livres…</div>';
+    else {
+      const sl = slotsFor(s, st.date, svc.reserva, busyRanges(busy, st.date));
+      if (!sl.length) timesHtml = '<div class="empty">Sem horário livre nesse dia. Tente outro dia.</div>';
+      else {
+        let last = '';
+        timesHtml = '<div class="times">' + sl.map(m => {
+          const per = m < 720 ? 'Manhã' : m < 1080 ? 'Tarde' : 'Noite';
+          const lab = per !== last ? `<div class="period">${per}</div>` : ''; last = per;
+          return lab + `<button type="button" class="num" data-t="${m}" aria-pressed="${st.time === m}">${hm(m)}</button>`;
+        }).join('') + '</div>';
+      }
+    }
+  }
+  const ready = svc && st.date && st.time != null;
+  app.innerHTML = header() + `
+  <section><h2>Serviço</h2><div class="svc">${s.services.map(v => `
+    <button type="button" data-s="${esc(v.id)}" aria-pressed="${st.svc === v.id}">
+      <div class="top"><b>${esc(v.nome)}</b>${v.preco ? `<span class="price">${money(v.preco)}</span>` : ''}</div>
+      <div class="dur">De ${durTxt(v.min)} a ${durTxt(v.max)}</div>${ruler(v)}
+    </button>`).join('')}</div></section>
+  ${svc ? `<section><h2>Dia</h2><div class="days" id="days">${days().map(x => {
+      const dd = new Date(x.d + 'T12:00:00Z');
+      return `<button type="button" data-d="${x.d}" aria-pressed="${st.date === x.d}" ${x.open ? '' : 'disabled'} aria-label="${esc(fmtLong(x.d))}${x.open ? '' : ', fechado'}"><span>${x.d === todaySP() ? 'hoje' : DIAS3[x.w]}</span><b class="num">${dd.getUTCDate()}</b><span>${MES3[dd.getUTCMonth()]}</span></button>`;
+    }).join('')}</div></section>` : ''}
+  ${svc && st.date ? `<section><h2>Horário <small>${esc(fmtRel(st.date))}</small></h2>${timesHtml}</section>` : ''}
+  ${ready ? `<section id="dados"><h2>Seus dados</h2>
+    <form id="f" novalidate>
+      <div class="field"><label for="nm">Nome</label><input class="inp" id="nm" autocomplete="name" maxlength="60" required></div>
+      <div class="field"><label for="ph">WhatsApp com DDD</label><input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999" required></div>
+      <p class="err" id="err"></p>
+    </form></section>` : ''}
+  <div class="bar"><div class="in"><div class="sum">${ready ? `${esc(svc.nome)} · ${esc(fmtRel(st.date))} às ${hm(st.time)}` : !svc ? 'Escolha um serviço' : !st.date ? 'Escolha o dia' : 'Escolha o horário'}</div>
+  <button class="btn full" id="go" ${ready ? '' : 'disabled'}>Confirmar horário</button></div></div>`;
+  if (ready) {
+    const nm = document.getElementById('nm'), ph = document.getElementById('ph');
+    try { const m = JSON.parse(localStorage.getItem('barb_cli') || '{}'); nm.value = m.n || ''; ph.value = m.p || ''; } catch (e) {}
+    maskPhone(ph);
+  }
+  const sel = app.querySelector('.days [aria-pressed=true]'); if (sel) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+function renderDone() {
+  const d = st.done, s = st.shop;
+  const date = dateOf(d.starts_at), m = minOfDay(d.starts_at), e = minOfDay(d.ends_at);
+  const msg = `Olá! Marquei ${d.servico} para ${fmtRel(date).toLowerCase() === 'hoje' ? 'hoje' : fmtLong(date)} às ${hm(m)}. Nome: ${d.cliente}.`;
+  app.innerHTML = header() + `<div class="ticket"><div class="pole"></div><div class="b">
+    <p class="mute" style="margin:0 0 6px">Horário marcado</p>
+    <div class="when num">${hm(m)}</div><div class="day">${esc(fmtLong(date))}</div>
+    <dl><dt>Serviço</dt><dd>${esc(d.servico)}</dd><dt>Reservado</dt><dd class="num">${hm(m)} até ${hm(e)}</dd><dt>Nome</dt><dd>${esc(d.cliente)}</dd></dl>
+    <div class="acts">
+      ${s.phone ? `<a class="btn wa" href="${waLink(s.phone, msg)}" target="_blank" rel="noopener">Avisar a barbearia no WhatsApp</a>` : ''}
+      <button class="btn ghost" id="ics">Salvar na agenda do celular</button>
+      <button class="btn ghost" id="again">Marcar outro horário</button>
+    </div>
+    <p class="mute" style="font-size:14px;margin:16px 0 0">Precisa desmarcar? Fale com a barbearia${s.phone ? ' pelo WhatsApp' : ''}.</p>
+  </div></div>`;
+}
+
+function ics() {
+  const d = st.done, f = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barbearia//Agenda//PT', 'BEGIN:VEVENT', `UID:${d.id}@barbearia`,
+    `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d.starts_at)}`, `DTEND:${f(d.ends_at)}`, `SUMMARY:${d.servico} - ${st.shop.name}`,
+    st.shop.address ? `LOCATION:${st.shop.address}` : '', 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Seu horário na barbearia', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'horario-barbearia.ics'; a.click();
+}
+
+async function loadBusy(date, force) {
+  if (st.busy[date] && !force) return;
+  try { st.busy[date] = await rpc('barb_busy', { p_slug: slug, p_day: date }); }
+  catch (e) { st.busy[date] = []; toast(e.message); }
+  if (st.date === date) render();
+}
+
+app.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { st.svc = b.dataset.s; st.time = null; render(); if (st.date) loadBusy(st.date); else document.getElementById('days')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else if (b.dataset.d) { st.date = b.dataset.d; st.time = null; render(); loadBusy(st.date, true); }
+  else if (b.dataset.t) { st.time = +b.dataset.t; render(); document.getElementById('dados')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (b.id === 'ics') ics();
+  else if (b.id === 'again') { st.done = null; st.time = null; st.busy = {}; render(); scrollTo(0, 0); }
+});
+document.addEventListener('click', async ev => {
+  if (ev.target.id !== 'go') return;
+  const go = ev.target, nm = document.getElementById('nm'), ph = document.getElementById('ph'), err = document.getElementById('err');
+  const name = nm.value.trim(), phone = ph.value.replace(/\D/g, '');
+  if (name.length < 2) { err.textContent = 'Escreva seu nome.'; nm.focus(); return; }
+  if (phone.length < 10) { err.textContent = 'Escreva seu WhatsApp com DDD.'; ph.focus(); return; }
+  err.textContent = ''; go.disabled = true; go.textContent = 'Marcando…';
+  try {
+    const r = await rpc('barb_book', { p_slug: slug, p_service: st.svc, p_start: isoAt(st.date, st.time), p_name: name, p_phone: phone });
+    try { localStorage.setItem('barb_cli', JSON.stringify({ n: name, p: ph.value })); } catch (e) {}
+    st.done = { ...r, cliente: name }; render(); scrollTo(0, 0);
+  } catch (e) {
+    err.textContent = e.message; go.disabled = false; go.textContent = 'Confirmar horário';
+    st.time = null; await loadBusy(st.date, true); document.getElementById('err') && (document.getElementById('err').textContent = e.message);
+  }
+});
+
+(async () => {
+  try {
+    const s = await rpc('barb_public_shop', { p_slug: slug });
+    if (!s) { app.innerHTML = '<header><h1>Link inválido</h1><p>Confira o link com a barbearia.</p></header>'; return; }
+    st.shop = s; document.title = `Agendar · ${s.name}`; render();
+  } catch (e) {
+    app.innerHTML = `<header><h1>Sem conexão</h1><p>${esc(e.message)}</p></header><button class="btn" onclick="location.reload()">Tentar de novo</button>`;
+  }
+})();
+}
+</script>
+</body>
+</html>
