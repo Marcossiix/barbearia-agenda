@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 main{max-width:560px;margin:0 auto;padding:0 18px 120px}
@@ -60,6 +60,7 @@ section h2 small{font:500 14px var(--body);color:var(--mute)}
 .acts{display:grid;gap:10px;margin-top:18px}
 .load{color:var(--mute);padding:40px 0}
 </style>
+<link rel="stylesheet" href="css/neon.css">
 </head>
 <body>
 <div class="pole" aria-hidden="true"></div>
@@ -82,7 +83,7 @@ const toast = m => { const t = document.getElementById('toast'); t.textContent =
 function header() {
   const s = st.shop;
   const info = [s.address ? `<span class="addr">${esc(s.address)}</span>` : '', s.phone ? `WhatsApp ${esc(phoneFmt(s.phone))}` : ''].filter(Boolean).join('');
-  return `<header><h1>${esc(s.name)}</h1><p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
+  return `<header>${s.logo && /^data:image\//.test(s.logo) ? `<div class="logo"><img src="${esc(s.logo)}" alt="Logo da ${esc(s.name)}"></div>` : ''}<h1>${esc(s.name)}</h1><p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
 }
 
 function ruler(v) {

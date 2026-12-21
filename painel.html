@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
@@ -138,6 +138,7 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
+<link rel="stylesheet" href="css/neon.css">
 </head>
 <body>
 <div class="pole" style="height:3px;background:linear-gradient(90deg,#8c7424,var(--brass2) 50%,#8c7424)" aria-hidden="true"></div>
@@ -158,7 +159,7 @@ dialog[open]{animation:up .22s ease-out}
   <!-- AGENDA -->
   <div class="view on" id="v-agenda">
     <div class="top"><div class="wrap">
-      <div class="shop"><span id="shopName"></span><span class="live" id="live"><i></i><span>ao vivo</span></span></div>
+      <div class="shop"><span style="display:flex;gap:8px;align-items:center"><span class="logo sm" id="topLogo" hidden><img alt=""></span><span id="shopName"></span></span><span class="live" id="live"><i></i><span>ao vivo</span></span></div>
       <div class="dnav">
         <button class="ib" id="prev" aria-label="Dia anterior">‹</button>
         <h1 id="dayTitle"></h1>
@@ -209,6 +210,14 @@ dialog[open]{animation:up .22s ease-out}
         <p class="small" id="pushMsg" style="margin:8px 0 0"></p>
       </fieldset>
       <fieldset><legend>Barbearia</legend>
+        <div class="logoset" style="margin-bottom:16px">
+          <div class="logo" id="logoPrev"><img alt="Logo da barbearia"></div>
+          <div style="display:grid;gap:8px;flex:1">
+            <label class="btn ghost" for="logoFile" style="cursor:pointer">Enviar logo</label>
+            <input type="file" id="logoFile" accept="image/*" hidden>
+            <button type="button" class="btn ghost" id="logoDel" style="min-height:44px;font-size:15px">Remover logo</button>
+          </div>
+        </div>
         <div class="field"><label for="c-name">Nome</label><input class="inp" id="c-name" maxlength="50"></div>
         <div class="field"><label for="c-phone">WhatsApp da barbearia</label><input class="inp" id="c-phone" type="tel" inputmode="tel"></div>
         <div class="field"><label for="c-addr">Endereço</label><input class="inp" id="c-addr" maxlength="120"></div>
@@ -272,7 +281,7 @@ async function enter(tok) {
   try { localStorage.setItem('barb_token', tok); } catch (e) {}
   $('login').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
-  await refresh(); fillLink(); updNbox();
+  showLogo(); await refresh(); fillLink(); updNbox();
   setInterval(() => { if (!document.hidden) refresh(); }, 30000);
   setInterval(drawNow, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
@@ -572,6 +581,26 @@ $('copyLink').onclick = async () => {
   try { await navigator.clipboard.writeText(pubUrl()); toast('Link copiado'); }
   catch (e) { toast('Segure o link acima para copiar'); }
 };
+
+/* ---------- logo ---------- */
+const BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000"/><text x="50" y="58" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#ffd34d">SUA LOGO</text></svg>');
+function showLogo() {
+  const ok = shop.logo && /^data:image\//.test(shop.logo);
+  $('topLogo').hidden = !ok; if (ok) $('topLogo').firstElementChild.src = shop.logo;
+  $('logoPrev').firstElementChild.src = ok ? shop.logo : BLANK;
+}
+$('logoFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const img = await createImageBitmap(f);
+    const S = 320, c = document.createElement('canvas'); c.width = c.height = S;
+    const k = Math.max(S / img.width, S / img.height), w = img.width * k, h = img.height * k;
+    const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, S, S); x.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+    let url = c.toDataURL('image/webp', .86); if (!url.startsWith('data:image/webp')) url = c.toDataURL('image/jpeg', .86);
+    shop = await rpc('barb_admin_logo', { p_token: TOKEN, p_logo: url }); showLogo(); toast('Logo salva');
+  } catch (er) { toast(er.message || 'Não deu para usar essa imagem.'); }
+});
+$('logoDel').onclick = async () => { try { shop = await rpc('barb_admin_logo', { p_token: TOKEN, p_logo: null }); showLogo(); toast('Logo removida'); } catch (er) { toast(er.message); } };
 
 /* ---------- ajustes ---------- */
 function fillCfg() {
