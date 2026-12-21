@@ -21,11 +21,16 @@ header .addr{display:block;margin-top:2px}
 section{padding:22px 0;border-top:1px solid var(--line)}
 section h2{font-size:28px;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
 section h2 small{font:500 14px var(--body);color:var(--mute)}
-.svc{display:grid;gap:12px}
+.svc{display:grid;gap:10px}
+.cat{font-size:20px;color:var(--brass2);margin:18px 0 10px}
+.cat:first-of-type{margin-top:0}
+.planos{display:grid;gap:8px}
+.planos div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.planos b{color:var(--brass2);font-family:var(--disp)}
 .svc button{display:block;width:100%;text-align:left;padding:16px 16px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
 .svc button[aria-pressed=true]{border-color:var(--brass);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--brass)}
 .svc .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.svc b{font-family:var(--disp);font-size:27px;font-weight:800;line-height:1.05}
+.svc b{font-family:var(--disp);font-size:22px;font-weight:800;line-height:1.05}
 .svc .price{color:var(--brass2);font-weight:700;white-space:nowrap}
 .svc .dur{color:var(--mute);font-size:15px;margin-top:2px}
 .ruler{position:relative;height:26px;margin-top:12px}
@@ -86,14 +91,21 @@ function header() {
   return `<header>${s.logo && /^data:image\//.test(s.logo) ? `<div class="logo"><img src="${esc(s.logo)}" alt="Logo da ${esc(s.name)}"></div>` : ''}<h1>${esc(s.name)}</h1><p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
 }
 
-function ruler(v) {
-  const scale = 90, pct = m => (m / scale * 100);
-  return `<div class="ruler" aria-hidden="true"><div class="ticks"></div>
+function ruler(v, scale) {
+  const pct = m => (m / scale * 100), marks = [];
+  for (let m = 30; m <= scale; m += 30) marks.push(m);
+  return `<div class="ruler" aria-hidden="true"><div class="ticks" style="background-size:calc(100%/${scale / 5}) 100%"></div>
     <div class="fill" style="left:0;width:${pct(v.min)}%"></div>
     <div class="fill max" style="left:${pct(v.min)}%;width:${pct(v.max - v.min)}%"></div>
-    ${[30, 60, 90].map(m => `<span class="lbl" style="left:${Math.min(pct(m), 97)}%">${m === 60 ? '1h' : m === 90 ? '1h30' : '30'}</span>`).join('')}</div>`;
+    ${marks.map(m => `<span class="lbl" style="left:${Math.min(pct(m), 96)}%">${m < 60 ? m : durTxt(m)}</span>`).join('')}</div>`;
 }
 
+function groups() {
+  const g = [];
+  st.shop.services.forEach(v => { const c = v.cat || ''; let e = g.find(x => x[0] === c); if (!e) g.push(e = [c, []]); e[1].push(v); });
+  return g;
+}
+const scaleMax = () => Math.max(90, Math.ceil(Math.max(...st.shop.services.map(v => v.max)) / 30) * 30);
 function days() {
   const t = todaySP(), out = [];
   for (let i = 0; i < (st.shop.dias_abertos || 21); i++) {
@@ -125,11 +137,11 @@ function render() {
   }
   const ready = svc && st.date && st.time != null;
   app.innerHTML = header() + `
-  <section><h2>Serviço</h2><div class="svc">${s.services.map(v => `
+  <section><h2>Serviço</h2>${groups().map(([cat, list]) => `${cat ? `<h3 class="cat">${esc(cat)}</h3>` : ''}<div class="svc">${list.map(v => `
     <button type="button" data-s="${esc(v.id)}" aria-pressed="${st.svc === v.id}">
-      <div class="top"><b>${esc(v.nome)}</b>${v.preco ? `<span class="price">${money(v.preco)}</span>` : ''}</div>
-      <div class="dur">De ${durTxt(v.min)} a ${durTxt(v.max)}</div>${ruler(v)}
-    </button>`).join('')}</div></section>
+      <div class="top"><b>${esc(v.nome)}</b>${v.preco ? `<span class="price num">${money(v.preco)}</span>` : ''}</div>
+      <div class="dur">${v.min === v.max ? durTxt(v.min) : `De ${durTxt(v.min)} a ${durTxt(v.max)}`}</div>${ruler(v, scaleMax())}
+    </button>`).join('')}</div>`).join('')}</section>
   ${svc ? `<section><h2>Dia</h2><div class="days" id="days">${days().map(x => {
       const dd = new Date(x.d + 'T12:00:00Z');
       return `<button type="button" data-d="${x.d}" aria-pressed="${st.date === x.d}" ${x.open ? '' : 'disabled'} aria-label="${esc(fmtLong(x.d))}${x.open ? '' : ', fechado'}"><span>${x.d === todaySP() ? 'hoje' : DIAS3[x.w]}</span><b class="num">${dd.getUTCDate()}</b><span>${MES3[dd.getUTCMonth()]}</span></button>`;
@@ -141,6 +153,8 @@ function render() {
       <div class="field"><label for="ph">WhatsApp com DDD</label><input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999" required></div>
       <p class="err" id="err"></p>
     </form></section>` : ''}
+  ${(s.planos || []).length ? `<section><h2>Planos mensais</h2><div class="planos">${s.planos.map(p => `<div><span>${esc(p.nome)}</span><b class="num">${money(p.preco)}</b></div>`).join('')}</div>
+    ${s.phone ? `<a class="btn ghost full" style="margin-top:12px" target="_blank" rel="noopener" href="${waLink(s.phone, 'Olá! Quero saber dos planos mensais.')}">Assinar pelo WhatsApp</a>` : ''}</section>` : ''}
   <div class="bar"><div class="in"><div class="sum">${ready ? `${esc(svc.nome)} · ${esc(fmtRel(st.date))} às ${hm(st.time)}` : !svc ? 'Escolha um serviço' : !st.date ? 'Escolha o dia' : 'Escolha o horário'}</div>
   <button class="btn full" id="go" ${ready ? '' : 'disabled'}>Confirmar horário</button></div></div>`;
   if (ready) {
@@ -187,7 +201,7 @@ async function loadBusy(date, force) {
 
 app.addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.s) { st.svc = b.dataset.s; st.time = null; render(); if (st.date) loadBusy(st.date); else document.getElementById('days')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  if (b.dataset.s) { st.svc = b.dataset.s; st.time = null; render(); if (st.date) loadBusy(st.date); document.getElementById('days')?.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (b.dataset.d) { st.date = b.dataset.d; st.time = null; render(); loadBusy(st.date, true); }
   else if (b.dataset.t) { st.time = +b.dataset.t; render(); document.getElementById('dados')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (b.id === 'ics') ics();

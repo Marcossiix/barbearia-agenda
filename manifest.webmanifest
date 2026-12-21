@@ -1,6 +1,6 @@
 {
-  "name": "Agenda do barbeiro",
-  "short_name": "Agenda",
+  "name": "Vasconcellos Barbearia",
+  "short_name": "Vasconcellos",
   "start_url": "painel.html",
   "scope": "./",
   "display": "standalone",
