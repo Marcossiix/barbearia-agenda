@@ -641,10 +641,11 @@ function renderAss() {
   const list = assList.filter(a => !q || a.nome.toLowerCase().includes(q) || (qd && a.telefone.includes(qd)));
   if (!assList.length) { $('assList').innerHTML = '<div class="closed">Nenhum cliente no plano ainda. Toque em "Cadastrar cliente do plano".</div>'; return; }
   if (!list.length) { $('assList').innerHTML = '<div class="closed">Ninguém encontrado com essa busca.</div>'; return; }
-  $('assList').innerHTML = list.map(a => {
+  const ativos = assList.filter(a => a.ativo), total = ativos.reduce((t, a) => t + (Number(a.preco != null ? a.preco : (planoOf(a.plano_id) || {}).preco) || 0), 0);
+  $('assList').innerHTML = `<p class="small" style="margin:0 0 10px">${ativos.length} cliente${ativos.length === 1 ? '' : 's'} ativo${ativos.length === 1 ? '' : 's'} · <b style="color:var(--brass2)">${money(total)}</b> por mês</p>` + list.map(a => {
     const pl = planoOf(a.plano_id), lim = pl ? pl.limite : 0, full = a.usados >= lim;
     return `<button class="pcard${full ? ' full' : ''}${a.ativo ? '' : ' off'}" data-ass="${a.id}">
-      <span class="who"><span class="n">${esc(a.nome)}</span><br><span class="s">${esc(pl ? pl.nome : 'Plano removido')} · ${esc(phoneFmt(a.telefone))}${a.ativo ? '' : ' · pausado'}</span>
+      <span class="who"><span class="n">${esc(a.nome)}</span><br><span class="s">${esc(pl ? pl.nome : 'Plano removido')} · ${money(a.preco != null ? a.preco : pl && pl.preco)}${a.preco != null ? ' (preço especial)' : ''}<br>${esc(phoneFmt(a.telefone))}${a.ativo ? '' : ' · pausado'}</span>
         <span class="meter${full ? ' full' : ''}"><i style="width:${lim ? Math.min(100, a.usados / lim * 100) : 0}%"></i></span></span>
       <span class="use num">${a.usados}/${lim}<small>${full ? 'limite atingido' : 'no mês'}</small></span></button>`;
   }).join('');
@@ -664,13 +665,20 @@ function openAss(a) {
         <div class="field"><label for="as">Sobrenome</label><input class="inp" id="as" maxlength="30" value="${esc(parts.slice(1).join(' '))}"></div></div>
       <div class="field"><label for="at">Telefone (WhatsApp) com DDD</label><input class="inp" id="at" type="tel" inputmode="tel" value="${esc(a ? phoneFmt(a.telefone) : '')}"></div>
       <div class="sec"><p>Plano</p><div class="chips" id="apl"></div></div>
+      <div class="field" style="margin-top:14px"><label for="apr">Preço para este cliente (R$ por mês)</label>
+        <input class="inp" id="apr" inputmode="decimal" value="${a && a.preco != null ? String(a.preco).replace('.', ',') : ''}" placeholder="">
+        <span class="small" id="aprHint"></span></div>
       ${a ? `<label class="sw" style="margin-top:14px"><input type="checkbox" id="aat" ${ativo ? 'checked' : ''}> Plano ativo (desmarque para pausar)</label>
         <div class="planbox"><p style="margin:0;font-weight:600">Uso neste mês: <span class="num">${a.usados} de ${(planoOf(a.plano_id) || {}).limite || 0}</span></p><p class="small" style="margin:4px 0 0">${a.feitos} já concluído${a.feitos === 1 ? '' : 's'}; o resto está marcado na agenda.</p></div>` : ''}
       <p class="err" id="aerr2"></p>
       <button class="btn full">${a ? 'Salvar' : 'Cadastrar no plano'}</button>
       ${a ? '<button type="button" class="btn warn full" id="adel" style="margin-top:10px">Remover do plano</button>' : ''}
     </form>`;
-  const drawPl = () => { $('apl').innerHTML = planos.map(p => `<button type="button" class="chip" data-pl="${esc(p.id)}" aria-pressed="${p.id === plano}">${esc(p.nome)} · ${money(p.preco)}</button>`).join(''); };
+  const drawPl = () => {
+    $('apl').innerHTML = planos.map(p => `<button type="button" class="chip" data-pl="${esc(p.id)}" aria-pressed="${p.id === plano}">${esc(p.nome)} · ${money(p.preco)}</button>`).join('');
+    const pp = planoOf(plano); $('apr').placeholder = pp && pp.preco != null ? money(pp.preco) + ' (preço do plano)' : '';
+    $('aprHint').textContent = 'Deixe vazio para cobrar o preço normal do plano.';
+  };
   drawPl(); maskPhone($('at'));
   const sh = $('sheet'); sh.showModal();
   sh.onclick = async e => {
@@ -687,7 +695,8 @@ function openAss(a) {
     const nome = ($('an').value.trim() + ' ' + $('as').value.trim()).trim();
     if ($('an').value.trim().length < 2) return $('aerr2').textContent = 'Escreva o nome.';
     try {
-      await rpc('barb_admin_assinante_save', { p_token: TOKEN, p_id: a ? a.id : null, p_nome: nome, p_tel: $('at').value, p_plano: plano, p_ativo: a ? $('aat').checked : true });
+      const pv = $('apr').value.replace(/[^\d,.]/g, '').replace(/\.(?=\d{3})/g, '').replace(',', '.');
+      await rpc('barb_admin_assinante_save', { p_token: TOKEN, p_id: a ? a.id : null, p_nome: nome, p_tel: $('at').value, p_plano: plano, p_ativo: a ? $('aat').checked : true, p_preco: pv === '' ? null : Number(pv) });
       sh.close(); toast(a ? 'Cliente atualizado' : 'Cliente cadastrado no plano'); loadAss(); refresh();
     } catch (er) { $('aerr2').textContent = er.message; }
   };
