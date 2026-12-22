@@ -1,0 +1,51 @@
+/* Painel do barbeiro no layout do app */
+#v-agenda .top{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:18px 0 0}
+.top .shop{align-items:center}
+.mark{width:46px;height:46px;border-radius:50%}
+.hi2{line-height:1.25}.hi2 small{display:block;font-size:13px;color:var(--mute)}.hi2 b{font-size:16px;font-weight:600;color:var(--ink)}
+.outb{min-height:44px;padding:0 16px;border:0;background:var(--panel);color:var(--ink);font-size:14px}
+.dnav{margin-top:18px}
+.dnav h1,.mhead h1,.pg>h1{font-size:25px!important}
+.dnav h1 small{font-size:14px}
+.ib{border:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 4px}
+.week button{border:0;border-radius:99px;background:var(--panel);color:var(--mute);font-size:13px;padding:10px 3px 3px;display:grid;justify-items:center;gap:7px}
+.week b{width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:600;color:var(--ink)}
+.week [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.week [aria-pressed=true] b{background:#fff;color:#141005}
+.week .off:not([aria-pressed=true]){opacity:.45}
+.stats div{padding:14px}
+.stats b{font-size:21px!important;white-space:nowrap}
+.nbox{border:0;background:linear-gradient(110deg,#17130a 45%,#5d4715);border-radius:22px;padding:14px 16px}
+.ap{border:0!important;border-radius:16px!important;background:#2b2412!important;padding-left:14px}
+.ap.cb{background:#4a3a14!important}
+.ap.bl{background:repeating-linear-gradient(-45deg,#1f1f1f 0 8px,#161616 8px 16px)!important}
+.ap.st-faltou{background:#3a1c17!important}
+.ap .t{font-size:16px}.ap .tag{background:rgba(0,0,0,.5);color:var(--ink)}
+.hr,.tl{border-color:rgba(255,255,255,.08)}
+.fab{bottom:calc(94px + env(safe-area-inset-bottom))}
+.view{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#v-agenda.view{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+legend{font-size:20px}
+.secnav button,.catnav button{border:0;border-radius:99px;min-height:44px;padding:0 18px;background:var(--panel);font-weight:500}
+.secnav [aria-pressed=true],.catnav [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.chip,.cob{border:0;border-radius:99px}.cob{border-radius:16px;min-height:44px}
+.svcrow,.svcset,.plsum,.wastate{border-radius:20px}
+.svcrow .inp{border-radius:14px}
+.cal button{border-radius:14px!important}
+.cal button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--brass)}
+.calday h2{font-size:19px}
+#pop{border:0;border-radius:28px}
+#pop .when{font-size:58px}
+/* login */
+.login{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 22px calc(28px + env(safe-area-inset-bottom));background:none}
+.login .box{max-width:400px}
+.login .brand{width:112%;max-width:none;margin:0 -6% 4px}
+.lt{text-align:left;font-size:32px!important}
+.eye{border-radius:99px}
+nav.pillnav{gap:5px;padding:6px}
+nav.pillnav i{width:46px;height:46px}nav.pillnav button{min-height:46px;font-size:14px}
+nav.pillnav button[aria-current=page] span{padding:0 14px 0 8px}
+@media(max-width:359px){nav.pillnav button[aria-current=page] span{display:none}}
+#secnav button[aria-pressed=true],.catnav button[aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.login .brand{width:100%;margin:0 0 8px}

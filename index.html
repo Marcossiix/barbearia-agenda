@@ -9,266 +9,254 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Cinzel:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
-<style>
-main{max-width:560px;margin:0 auto;padding:0 18px 120px}
-.pole{height:3px;background:linear-gradient(90deg,#8c7424,var(--brass2) 50%,#8c7424)}
-header{padding:30px 0 22px}
-header h1{font-size:clamp(44px,13vw,64px);text-transform:none}
-header p{margin:8px 0 0;color:var(--mute);font-size:15px}
-header .addr{display:block;margin-top:2px}
-section{padding:22px 0;border-top:1px solid var(--line)}
-section h2{font-size:28px;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
-section h2 small{font:500 14px var(--body);color:var(--mute)}
-.svc{display:grid;gap:10px}
-.cat{font-size:20px;color:var(--brass2);margin:18px 0 10px}
-.cat:first-of-type{margin-top:0}
-.planos{display:grid;gap:8px}
-.planos div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.planos b{color:var(--brass2);font-family:var(--disp)}
-.svc button{display:block;width:100%;text-align:left;padding:16px 16px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
-.svc button[aria-pressed=true]{border-color:var(--brass);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--brass)}
-.svc .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.svc b{font-family:var(--disp);font-size:22px;font-weight:800;line-height:1.05}
-.svc .price{color:var(--brass2);font-weight:700;white-space:nowrap}
-.svc .dur{color:var(--mute);font-size:15px;margin-top:2px}
-.ruler{position:relative;height:26px;margin-top:12px}
-.ruler .ticks{position:absolute;inset:0 0 auto 0;height:12px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%);background-size:calc(100%/18) 100%;opacity:.9}
-.ruler .ticks::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 100%);background-size:calc(100%/6) 100%;height:16px}
-.ruler .fill{position:absolute;top:0;height:12px;border-radius:2px;background:var(--brass)}
-.ruler .fill.max{background:repeating-linear-gradient(-45deg,var(--brass) 0 3px,transparent 3px 6px);border:1px solid var(--brass)}
-.ruler .lbl{position:absolute;top:14px;font-size:11px;color:var(--dim);transform:translateX(-50%)}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.days button{flex:none;scroll-snap-align:start;width:64px;padding:10px 0 9px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);text-align:center}
-.days button span{display:block;font-size:13px;color:var(--mute)}
-.days button b{display:block;font-family:var(--disp);font-size:30px;font-weight:800;line-height:1.05}
-.days button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#000}
-.days button[aria-pressed=true] span{color:#3a2e0a}
-.days button:disabled{opacity:.32}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.times button{min-height:48px;border-radius:var(--rs);background:var(--panel);border:1px solid var(--line);font-family:var(--disp);font-size:22px;font-weight:700}
-.times button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
-.empty{padding:18px;border-radius:var(--r);border:1px dashed var(--line);color:var(--mute);font-size:15px}
-.period{grid-column:1/-1;font-size:13px;color:var(--dim);margin-top:6px}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
-.bar .in{max-width:560px;margin:0 auto}
-.sum{font-size:14px;color:var(--mute);margin-bottom:8px;text-align:center;min-height:21px}
-.ticket{margin-top:26px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden}
-.ticket .pole{height:3px}
-.ticket .b{padding:22px 20px 20px}
-.ticket .when{font-family:var(--disp);font-weight:900;font-size:clamp(56px,18vw,84px);line-height:.95;color:var(--brass2)}
-.ticket .day{font-size:19px;font-weight:600;margin-top:6px}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0 0;font-size:15px}
-.ticket dt{color:var(--mute)}.ticket dd{margin:0}
-.acts{display:grid;gap:10px;margin-top:18px}
-.load{color:var(--mute);padding:40px 0}
-.mynext{display:grid;gap:8px;margin:0 0 16px}
-.topbar{display:flex;justify-content:flex-end;padding-top:12px;margin-bottom:-14px}
-.dash .dnext{margin:14px 0 12px;padding:18px;border-radius:16px;border:1px solid var(--brass);background:#14110a}
-.dash .dnext .when{font-family:var(--nums);font-weight:800;font-size:52px;line-height:1;color:var(--brass2);margin-top:4px}
-.dash .dnext .day{font-weight:600;margin-top:4px}
-.dstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
-.dstats div{padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line2)}
-.dstats b{display:block;font-size:30px;color:var(--brass2);line-height:1}
-.dstats span{font-size:13px;color:var(--mute)}
-.hrow{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);margin-bottom:6px;font-size:15px}
-.hrow b{color:var(--brass2);min-width:52px}
-.mynext>div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid var(--brass);background:#14110a;font-size:14px}
-.chipx{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font-weight:600;font-size:13px}
-.btn.warn{background:transparent;border:1px solid rgba(240,120,100,.35);color:#f2a194;box-shadow:none}
-</style>
 <link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/layout.css">
+<style>
+main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
+main.full{padding:0}
+/* boas-vindas */
+.hi{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden}
+.hi img{position:absolute;top:24px;left:50%;width:100%;max-width:none;transform:translateX(-50%)}
+.hi h1{font-size:clamp(36px,10.500vw,44px);line-height:1.12;position:relative}
+.hi p{color:var(--mute);margin:12px 0 26px;max-width:34ch;position:relative}
+.start{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-weight:600;text-align:left}
+.start i{width:54px;height:54px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center;flex:none}
+.start i svg{width:25px}.start>svg{width:24px;margin-left:auto;margin-right:16px;color:var(--mute)}
+.lnk{position:relative;background:none;border:0;min-height:48px;margin-top:8px;color:var(--mute);width:100%}
+.lnk b{color:var(--brass2);font-weight:600}
+/* início */
+.hey{display:flex;align-items:center;gap:12px;padding:20px 0 16px}
+.hey .av{width:48px;height:48px;border-radius:50%;background:#000;object-fit:cover;border:1px solid var(--line)}
+.hey div{flex:1;line-height:1.25}.hey span{font-size:13px;color:var(--mute);display:block}.hey b{font-size:17px;font-weight:600}
+.rnd{width:48px;height:48px;border-radius:50%;border:0;background:var(--panel);display:grid;place-items:center;color:var(--ink);flex:none}
+.rnd svg{width:21px}
+.find{position:relative;margin-bottom:18px}
+.find svg{position:absolute;left:18px;top:15px;width:20px;color:var(--mute)}
+.find input{padding-left:48px;border-radius:99px;border-color:transparent;background:var(--panel)}
+.ban{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(110deg,#17130a 45%,#5d4715);min-height:158px;padding:20px 140px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.ban strong{font-size:21px;line-height:1.22;font-weight:600}
+.ban small{display:block;font-size:14px;color:#cfc4a8;font-weight:400;margin-top:4px}
+.ban>svg{position:absolute;right:-26px;bottom:-8px;width:196px}
+.ban .btn{min-height:44px;padding:0 20px;font-size:15px}
+.h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.h h2{font-size:19px}.h span{font-size:14px;color:var(--mute)}
+.pills{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 22px;padding:0 18px;scrollbar-width:none}
+.pills::-webkit-scrollbar,.dd::-webkit-scrollbar{display:none}
+.pills button,.seg button{flex:none;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--panel);color:var(--mute);font-size:15px;font-weight:500}
+.pills [aria-pressed=true],.seg [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:0;border-radius:22px;background:var(--panel);padding:8px 8px 12px;text-align:left;display:flex;flex-direction:column}
+.card .pic{display:block;border-radius:16px;background:linear-gradient(160deg,#4a3913,#1d170b);overflow:hidden;padding-top:10px}
+.card .pic svg{display:block;width:100%}
+.card .nm{font-weight:600;font-size:15px;line-height:1.25;padding:10px 6px 0}
+.card .du{font-size:13px;color:var(--mute);padding:2px 6px 8px}
+.card .ft{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 6px;margin-top:auto;font-weight:700;font-size:17px}
+.card .ft i{width:34px;height:34px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center}
+.card .ft i svg{width:18px}
+/* agendar */
+.cover{position:relative;height:250px;background:linear-gradient(160deg,#5d4715,#17120a 75%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:26px}
+.cover>svg{height:206px}
+.cover .rnd{position:absolute;top:18px;background:rgba(10,10,10,.6)}
+.sheetp{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--bg);padding:24px 18px 200px}
+.ttl{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.ttl h1{font-size:24px}.ttl p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.ttl b{font-size:22px;color:var(--brass2);white-space:nowrap}
+.seg{display:flex;gap:8px;margin:20px 0 22px}.seg button{flex:1;padding:0 8px}
+.dd{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 24px;padding:0 18px;scrollbar-width:none}
+.dd button{flex:none;width:54px;padding:12px 5px 5px;border:0;border-radius:99px;background:var(--panel);display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.dd button b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--ink);font-weight:600}
+.dd [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.dd [aria-pressed=true] b{background:#fff;color:#141005}
+.dd button:disabled{opacity:.35}
+.tt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tt button{min-height:46px;border-radius:99px;border:0;background:var(--panel);font-size:15px;font-weight:500}
+.tt [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:700}
+.foot{position:fixed;z-index:6;left:0;right:0;bottom:0;background:#141414;border-radius:26px 26px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.5)}
+.foot .in{max-width:480px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.foot .ln{display:flex;gap:10px;align-items:center;font-size:15px;margin-bottom:12px}
+.foot .ln svg{width:20px;color:var(--brass2);flex:none}.foot .ln span:last-child{margin-left:auto;color:var(--mute)}
+.info{display:grid;gap:10px}.info div{background:var(--panel);border-radius:18px;padding:14px 16px}
+.info span{display:block;font-size:13px;color:var(--mute)}
+.none{padding:22px 18px;border-radius:20px;background:var(--panel);color:var(--mute)}
+/* confirmação, planos e perfil */
+.pt{display:flex;align-items:center;gap:12px;padding:20px 0}.pt h1{font-size:22px}
+.tk{border-radius:26px;background:var(--panel);padding:22px 20px}
+.tk .when,.big{font-size:64px;font-weight:700;line-height:1;color:var(--brass2);letter-spacing:-.03em}
+.tk .day{font-size:18px;font-weight:600;margin-top:8px}
+.tk dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0 0;padding-top:16px;border-top:1px dashed rgba(255,255,255,.16);font-size:15px}
+.tk dt{color:var(--mute)}.tk dd{margin:0;text-align:right}
+.acts{display:grid;gap:10px;margin-top:18px}
+.pl{position:relative;overflow:hidden;border-radius:24px;padding:20px 130px 20px 20px;background:linear-gradient(110deg,#17130a 45%,#5d4715);margin-bottom:12px}
+.pl>svg{position:absolute;right:-22px;bottom:-6px;width:166px}
+.pl b{display:block;font-size:18px;font-weight:600}.pl .v{font-size:26px;font-weight:700;color:var(--brass2);margin-top:12px}.pl small{color:#cfc4a8;font-size:14px}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.two2 div{background:var(--panel);border-radius:20px;padding:16px}.two2 b{display:block;font-size:32px;line-height:1.1;color:var(--brass2)}.two2 span{font-size:14px;color:var(--mute)}
+.hrow{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--panel);margin-bottom:8px;font-size:15px}
+.hrow b{color:var(--brass2);min-width:48px}.hrow button{margin-left:auto}
+.mini2{border:0;border-radius:99px;background:rgba(212,175,55,.16);color:var(--brass2);font-weight:600;font-size:14px;min-height:44px;padding:0 16px;flex:none}
+.fld2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+</style>
 </head>
 <body>
-<div class="pole" aria-hidden="true"></div>
-<main id="app">
-  <header>
-    <h1 id="shopName">Agende seu horário</h1>
-    <p id="shopInfo">Carregando a agenda…</p>
-  </header>
-</main>
+<main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
+<div id="navbox"></div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/comum.js"></script>
+<script src="js/arte.js"></script>
 <script>
 {
+const $ = id => document.getElementById(id);
 const slug = new URLSearchParams(location.search).get('b') || 'barbearia';
-const app = document.getElementById('app');
-const st = { shop: null, svc: null, date: null, time: null, busy: {}, done: null };
+const app = $('app'), dlg = $('dlg');
+const st = { shop: null, svc: null, date: null, time: null, per: null, tab: 'hora', cat: null, q: '', busy: {}, done: null, next: [], plano: false, auto: 0 };
 let toastT;
-const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); };
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); };
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ''; };
+const saved = () => { try { return JSON.parse(store('barb_cli') || '{}'); } catch (e) { return {}; } };
+const cancelTxt = m => m % 60 === 0 ? `${m / 60} hora${m === 60 ? '' : 's'}` : `${m} minutos`;
+const svcOf = id => st.shop.services.find(x => x.id === id);
+const durOf = v => v.min === v.max ? durTxt(v.min) : `${durTxt(v.min)} a ${durTxt(v.max)}`;
+const ddmm = t => { const d = dateOf(t); return d.slice(8) + '/' + d.slice(5, 7); };
 
-function header() {
-  const s = st.shop;
-  const info = [s.address ? `<span class="addr">${esc(s.address)}</span>` : '', s.phone ? `WhatsApp ${esc(phoneFmt(s.phone))}` : ''].filter(Boolean).join('');
-  const logo = s.logo && /^data:image\//.test(s.logo);
-  return `<div class="topbar"><button class="chipx" id="goArea">${clientPhone() ? 'Minha área' : 'Entrar'}</button></div><header class="${logo ? 'brandhead' : ''}">${logo ? `<img class="brand" src="${esc(s.logo)}" alt="${esc(s.name)}">` : `<h1>${esc(s.name)}</h1>`}<p>Escolha o serviço, o dia e o horário.${info ? ' ' + info : ''}</p></header>`;
+/* ---------- navegação entre telas (o voltar do celular funciona) ---------- */
+let view = null;
+const V = {};
+function go(v, push = true) {
+  if (dlg.open) dlg.close();
+  if (push && v !== view) history.pushState({ v }, '', location.pathname + (slug === 'barbearia' ? '' : '?b=' + encodeURIComponent(slug)));
+  view = v; V[v](); scrollTo(0, 0);
 }
+addEventListener('popstate', e => { const v = (e.state && e.state.v) || 'home'; go(v === 'book' && !st.svc || v === 'done' && !st.done ? 'home' : v, false); });
+function put(html, nav, full) {
+  app.classList.toggle('full', !!full); app.innerHTML = html;
+  $('navbox').innerHTML = nav ? `<nav class="pillnav" aria-label="Menu">${[['home', 'home', 'Início'], ['planos', 'star', 'Planos'], ['perfil', 'user', 'Perfil']].map(([v, i, l]) => `<button data-nav="${v}" aria-label="${l}" ${nav === v ? 'aria-current="page"' : ''}><i>${ICO[i]}</i><span>${l}</span></button>`).join('')}</nav>` : '';
+}
+const logo = () => /^data:image\//.test(st.shop.logo || '') ? esc(st.shop.logo) : 'icons/hero.webp';
+const title = t => `<div class="pt"><button class="rnd" data-nav="home" aria-label="Voltar para o início">${ICO.back}</button><h1>${esc(t)}</h1></div>`;
 
-function ruler(v, scale) {
-  const pct = m => (m / scale * 100), marks = [];
-  for (let m = 30; m <= scale; m += 30) marks.push(m);
-  return `<div class="ruler" aria-hidden="true"><div class="ticks" style="background-size:calc(100%/${scale / 5}) 100%"></div>
-    <div class="fill" style="left:0;width:${pct(v.min)}%"></div>
-    <div class="fill max" style="left:${pct(v.min)}%;width:${pct(v.max - v.min)}%"></div>
-    ${marks.map(m => `<span class="lbl" style="left:${Math.min(pct(m), 96)}%">${m < 60 ? m : durTxt(m)}</span>`).join('')}</div>`;
-}
+/* ---------- boas-vindas ---------- */
+V.oi = () => put(`<div class="hi"><img src="${logo()}" alt="${esc(st.shop.name)}">
+  <h1>Seu corte com hora marcada</h1><p>Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.</p>
+  <button class="start" data-nav="home"><i>${ICO.cut}</i>Começar${ICO.go}</button>
+  <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button></div>`, null, true);
 
-function groups() {
-  const g = [];
-  st.shop.services.forEach(v => { const c = v.cat || ''; let e = g.find(x => x[0] === c); if (!e) g.push(e = [c, []]); e[1].push(v); });
-  return g;
+/* ---------- início ---------- */
+function cats() { return [...new Set(st.shop.services.map(v => v.cat || 'Serviços'))]; }
+function cardsHtml() {
+  const q = st.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const l = st.shop.services.filter(v => q ? v.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q) : (v.cat || 'Serviços') === st.cat);
+  return `<div class="h"><h2>${q ? 'Resultado da busca' : esc(st.cat)}</h2><span>${l.length} serviço${l.length === 1 ? '' : 's'}</span></div>` +
+    (l.length ? `<div class="cards">${l.map(v => `<button class="card" data-s="${esc(v.id)}"><span class="pic">${ARTE(v.id)}</span><span class="nm">${esc(v.nome)}</span><span class="du">${durOf(v)}</span><span class="ft num">${v.preco ? money(v.preco) : 'Consultar'}<i>${ICO.plus}</i></span></button>`).join('')}</div>` : '<p class="none">Nenhum serviço com esse nome. Tente "corte" ou "barba".</p>');
 }
-const scaleMax = () => Math.max(90, Math.ceil(Math.max(...st.shop.services.map(v => v.max)) / 30) * 30);
+function banner() {
+  const a = st.next[0];
+  if (a) return `<div class="ban"><strong>${esc(fmtRel(dateOf(a.starts_at)))} às ${hm(minOfDay(a.starts_at))}<small>${esc(a.servico)}</small></strong><button class="btn" data-cx="${esc(a.id)}">Ver horário</button>${ARTE('cabelo-barba')}</div>`;
+  const v = svcOf('cabelo-barba') || st.shop.services[0];
+  return `<div class="ban"><strong>${esc(v.id === 'cabelo-barba' ? 'Cabelo e barba no mesmo horário' : v.nome)}${v.preco ? `<small>${money(v.preco)}</small>` : ''}</strong><button class="btn" data-s="${esc(v.id)}">Agendar</button>${ARTE(v.id)}</div>`;
+}
+V.home = () => {
+  const s = st.shop, c = cats(), h = Math.floor(nowMin() / 60), n = saved().n;
+  if (!c.includes(st.cat)) st.cat = c[0];
+  st.q = '';
+  put(`<div class="hey"><img class="av" src="icons/emblema-96.png" alt=""><div><span>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${n ? ', ' + esc(n) : ''}</span><b>${esc(s.name)}</b></div>
+    ${s.phone ? `<a class="rnd" href="${waLink(s.phone, 'Olá!')}" target="_blank" rel="noopener" aria-label="Falar com a barbearia no WhatsApp">${ICO.chat}</a>` : ''}</div>
+    <div class="find">${ICO.search}<input class="inp" id="q" type="search" placeholder="Buscar serviço" aria-label="Buscar serviço"></div>
+    <div id="ban">${banner()}</div>
+    <div class="h"><h2>Categorias</h2></div>
+    <div class="pills" id="cats">${c.map(x => `<button data-cat="${esc(x)}" aria-pressed="${x === st.cat}">${esc(x)}</button>`).join('')}</div>
+    <div id="cards">${cardsHtml()}</div>`, 'home');
+  $('q').oninput = e => { st.q = e.target.value.trim(); $('cards').innerHTML = cardsHtml(); };
+  loadNext();
+};
+
+/* ---------- agendar ---------- */
 function days() {
   const t = todaySP(), out = [];
-  for (let i = 0; i < (st.shop.dias_abertos || 21); i++) {
-    const d = addDays(t, i), w = dow(d), open = !!st.shop.hours[String(w)];
-    out.push({ d, w, open });
-  }
+  for (let i = 0; i < (st.shop.dias_abertos || 21); i++) { const d = addDays(t, i); out.push({ d, w: dow(d), open: !!st.shop.hours[String(dow(d))] }); }
   return out;
 }
-
-function render() {
-  if (st.done) return renderDone();
-  const s = st.shop, svc = s.services.find(x => x.id === st.svc);
-  let timesHtml = '';
-  if (svc && st.date) {
-    const busy = st.busy[st.date];
-    if (!busy) timesHtml = '<div class="empty">Buscando horários livres…</div>';
-    else {
-      const sl = slotsFor(s, st.date, svc.reserva, busyRanges(busy, st.date));
-      if (!sl.length) timesHtml = '<div class="empty">Sem horário livre nesse dia. Tente outro dia.</div>';
-      else {
-        let last = '';
-        timesHtml = '<div class="times">' + sl.map(m => {
-          const per = m < 720 ? 'Manhã' : m < 1080 ? 'Tarde' : 'Noite';
-          const lab = per !== last ? `<div class="period">${per}</div>` : ''; last = per;
-          return lab + `<button type="button" class="num" data-t="${m}" aria-pressed="${st.time === m}">${hm(m)}</button>`;
-        }).join('') + '</div>';
-      }
-    }
+const slots = () => { const b = st.busy[st.date]; return b ? slotsFor(st.shop, st.date, svcOf(st.svc).reserva, busyRanges(b, st.date)) : null; };
+const PER = [['Manhã', 0, 720], ['Tarde', 720, 1080], ['Noite', 1080, 1440]];
+function openService(id) {
+  st.svc = id; st.time = null; st.per = null; st.tab = 'hora';
+  const d = days().filter(x => x.open);
+  if (!st.date) { st.date = d[0] && d[0].d; st.auto = 6; }
+  go('book'); if (st.date) loadBusy(st.date);
+}
+V.book = () => {
+  const s = st.shop, v = svcOf(st.svc), dt = st.date, sl = dt ? slots() : [];
+  let hora = '';
+  if (!dt) hora = '<p class="none">A agenda não tem dias abertos agora.</p>';
+  else if (sl === null) hora = st.busy[dt] === null ? '<div class="none">Não foi possível carregar os horários. <button class="mini2" id="retry">Tentar de novo</button></div>' : '<p class="none">Buscando horários livres…</p>';
+  else if (!sl.length) hora = '<p class="none">Sem horário livre nesse dia. Escolha outro dia.</p>';
+  else {
+    const ps = PER.filter(p => sl.some(m => m >= p[1] && m < p[2]));
+    const p = ps.find(x => x[0] === st.per) || ps[0]; st.per = p[0];
+    hora = `<div class="seg" style="margin:0 0 14px">${ps.map(x => `<button data-per="${x[0]}" aria-pressed="${x === p}">${x[0]}</button>`).join('')}</div><div class="tt">${sl.filter(m => m >= p[1] && m < p[2]).map(m => `<button class="num" data-t="${m}" aria-pressed="${m === st.time}">${hm(m)}</button>`).join('')}</div>`;
   }
-  const ready = svc && st.date && st.time != null;
-  app.innerHTML = header() + `
-  <section><h2>Serviço</h2>${groups().map(([cat, list]) => `${cat ? `<h3 class="cat">${esc(cat)}</h3>` : ''}<div class="svc">${list.map(v => `
-    <button type="button" data-s="${esc(v.id)}" aria-pressed="${st.svc === v.id}">
-      <div class="top"><b>${esc(v.nome)}</b>${v.preco ? `<span class="price num">${money(v.preco)}</span>` : ''}</div>
-      <div class="dur">${v.min === v.max ? durTxt(v.min) : `De ${durTxt(v.min)} a ${durTxt(v.max)}`}</div>${ruler(v, scaleMax())}
-    </button>`).join('')}</div>`).join('')}</section>
-  ${svc ? `<section><h2>Dia</h2><div class="days" id="days">${days().map(x => {
-      const dd = new Date(x.d + 'T12:00:00Z');
-      return `<button type="button" data-d="${x.d}" aria-pressed="${st.date === x.d}" ${x.open ? '' : 'disabled'} aria-label="${esc(fmtLong(x.d))}${x.open ? '' : ', fechado'}"><span>${x.d === todaySP() ? 'hoje' : DIAS3[x.w]}</span><b class="num">${dd.getUTCDate()}</b><span>${MES3[dd.getUTCMonth()]}</span></button>`;
-    }).join('')}</div></section>` : ''}
-  ${svc && st.date ? `<section><h2>Horário <small>${esc(fmtRel(st.date))}</small></h2>${timesHtml}</section>` : ''}
-  ${ready ? `<section id="dados"><h2>Seus dados</h2>
-    <form id="f" novalidate>
-      <div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
-        <div class="field"><label for="nm">Nome</label><input class="inp" id="nm" autocomplete="given-name" maxlength="30" required></div>
-        <div class="field"><label for="sn">Sobrenome</label><input class="inp" id="sn" autocomplete="family-name" maxlength="30" required></div>
-      </div>
-      <div class="field"><label for="ph">Telefone (WhatsApp) com DDD</label><input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999" required></div>
-      <div id="planArea"></div>
-      <p class="err" id="err"></p>
-    </form></section>` : ''}
-  ${(s.planos || []).length ? `<section><h2>Planos mensais</h2><div class="planos">${s.planos.map(p => `<div><span>${esc(p.nome)}</span><b class="num">${money(p.preco)}</b></div>`).join('')}</div>
-    ${s.phone ? `<a class="btn ghost full" style="margin-top:12px" target="_blank" rel="noopener" href="${waLink(s.phone, 'Olá! Quero saber dos planos mensais.')}">Assinar pelo WhatsApp</a>` : ''}</section>` : ''}
-  <div class="bar"><div class="in"><div class="sum">${ready ? `${esc(svc.nome)} · ${esc(fmtRel(st.date))} às ${hm(st.time)}` : !svc ? 'Escolha um serviço' : !st.date ? 'Escolha o dia' : 'Escolha o horário'}</div>
-  <button class="btn full" id="go" ${ready ? '' : 'disabled'}>Confirmar horário</button></div></div>`;
-  if (ready) {
-    const nm = document.getElementById('nm'), sn = document.getElementById('sn'), ph = document.getElementById('ph');
-    try { const m = JSON.parse(localStorage.getItem('barb_cli') || '{}'); nm.value = m.n || ''; sn.value = m.s || ''; ph.value = m.p || ''; } catch (e) {}
-    maskPhone(ph);
-    ph.addEventListener('input', checkPlan);
-    checkPlan();
+  const keep = app.querySelector('.dd'), x = keep ? keep.scrollLeft : null;
+  put(`<div class="cover">${ARTE(v.id)}<button class="rnd" data-nav="home" style="left:18px" aria-label="Voltar">${ICO.back}</button>
+    ${s.phone ? `<a class="rnd" style="right:18px" href="${waLink(s.phone, `Olá! Quero saber sobre ${v.nome}.`)}" target="_blank" rel="noopener" aria-label="Perguntar no WhatsApp">${ICO.chat}</a>` : ''}</div>
+  <div class="sheetp"><div class="ttl"><div><h1>${esc(v.nome)}</h1><p>${durOf(v)}, ${esc(s.name)}</p></div>${v.preco ? `<b class="num">${money(v.preco)}</b>` : ''}</div>
+    <div class="seg"><button data-tab="hora" aria-pressed="${st.tab === 'hora'}">Horário</button><button data-tab="sobre" aria-pressed="${st.tab === 'sobre'}">Sobre</button></div>
+    ${st.tab === 'hora' ? `<div class="h"><h2>${dt ? MESES[+dt.slice(5, 7) - 1].replace(/^./, c => c.toUpperCase()) + ' ' + dt.slice(0, 4) : 'Dia'}</h2></div>
+    <div class="dd">${days().map(k => `<button data-d="${k.d}" aria-pressed="${k.d === dt}" ${k.open ? '' : 'disabled'} aria-label="${esc(fmtLong(k.d))}${k.open ? '' : ', fechado'}">${k.d === todaySP() ? 'hoje' : DIAS3[k.w]}<b class="num">${+k.d.slice(8)}</b></button>`).join('')}</div>
+    <div class="h"><h2>Horário</h2></div>${hora}` : `<div class="info">
+      ${s.address ? `<div><span>Endereço</span>${esc(s.address)}</div>` : ''}${s.phone ? `<div><span>WhatsApp</span>${esc(phoneFmt(s.phone))}</div>` : ''}
+      <div><span>Funcionamento</span>${[1, 2, 3, 4, 5, 6, 0].map(w => { const h = s.hours[String(w)]; return `${DIAS[w]}: ${h ? `${h.abre} às ${h.fecha}` : 'fechado'}`; }).join('<br>')}</div>
+      <div><span>Aviso</span>Você recebe a confirmação e um lembrete 20 minutos antes pelo WhatsApp.</div></div>`}</div>
+  <div class="foot"><div class="in"><div class="ln">${ICO.cal}<span>${dt ? esc(fmtRel(dt)) : 'Escolha o dia'}</span><span class="num">${st.time != null ? `${hm(st.time)} às ${hm(st.time + v.reserva)}` : 'Escolha o horário'}</span></div>
+    <button class="btn full" id="next" ${st.time == null ? 'disabled' : ''}>Agendar</button></div></div>`, null, true);
+  const dd = app.querySelector('.dd'), on = dd && dd.querySelector('[aria-pressed=true]');
+  if (dd) dd.scrollLeft = x != null ? x : on ? on.offsetLeft - dd.offsetLeft - 60 : 0;
+};
+async function loadBusy(date, force) {
+  if (st.busy[date] && !force) return;
+  delete st.busy[date];
+  try { st.busy[date] = await rpc('barb_busy', { p_slug: slug, p_day: date }); }
+  catch (e) { st.busy[date] = null; }
+  if (st.date !== date || view !== 'book') return;
+  const sl = slots();
+  if (sl && !sl.length && st.auto > 0) { // abre já no primeiro dia com vaga
+    const d = days().filter(x => x.open), n = d[d.findIndex(x => x.d === date) + 1]; st.auto--;
+    if (n) { st.date = n.d; V.book(); return loadBusy(n.d); }
   }
-  const sel = app.querySelector('.days [aria-pressed=true]'); if (sel) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+  st.auto = 0; V.book();
 }
 
-/* área do cliente: entra com o telefone */
-function clientPhone() { try { return localStorage.getItem('barb_tel') || ''; } catch (e) { return ''; } }
-function renderLogin(msg) {
-  app.innerHTML = header() + `<div class="ticket"><div class="b">
-    <h2 style="font-size:26px">Minha área</h2>
-    <p class="mute" style="margin:6px 0 16px">Entre com o telefone que você usa para marcar.</p>
-    <form id="cl" novalidate><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
-    <p class="err" id="clErr">${esc(msg || '')}</p>
-    <div class="acts"><button class="btn">Entrar</button><button type="button" class="btn ghost" id="cxBack">Marcar um horário</button></div></form></div></div>`;
-  const t = document.getElementById('clTel'); maskPhone(t);
-  try { const m = JSON.parse(localStorage.getItem('barb_cli') || '{}'); if (m.p) t.value = m.p; } catch (e) {}
-  document.getElementById('cl').onsubmit = async e => {
-    e.preventDefault(); const d = t.value.replace(/\D/g, '');
-    if (d.length < 10) { document.getElementById('clErr').textContent = 'Digite seu telefone com DDD.'; return; }
-    await openArea(d);
-  };
-  scrollTo(0, 0);
+/* ---------- seus dados (folha) ---------- */
+function openForm(msg) {
+  const v = svcOf(st.svc), m = saved();
+  $('dlgB').innerHTML = `<div class="grab"></div><h2 id="dlgT">Seus dados</h2><p class="meta">${esc(v.nome)}, ${esc(fmtRel(st.date).toLowerCase())} às ${hm(st.time)}</p>
+    <form id="f" novalidate><div class="fld2"><div class="field"><label for="nm">Nome</label><input class="inp" id="nm" autocomplete="given-name" maxlength="28"></div>
+      <div class="field"><label for="sn">Sobrenome</label><input class="inp" id="sn" autocomplete="family-name" maxlength="28"></div></div>
+      <div class="field"><label for="ph">Telefone (WhatsApp) com DDD</label><input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
+      <div id="planArea"></div><p class="err" id="err" role="alert">${esc(msg || '')}</p>
+      <button class="btn full" id="go">Confirmar horário</button></form>`;
+  $('nm').value = m.n || ''; $('sn').value = m.s || ''; $('ph').value = m.p || '';
+  maskPhone($('ph')); $('ph').addEventListener('input', checkPlan); st.plano = false; checkPlan();
+  $('f').onsubmit = confirmBook;
+  dlg.showModal();
 }
-async function openArea(phone) {
-  app.innerHTML = header() + '<p class="mute">Carregando…</p>';
-  let r;
-  try { r = await rpc('barb_client_dashboard', { p_slug: slug, p_phone: phone }); }
-  catch (e) { renderLogin(e.message); return; }
-  try { localStorage.setItem('barb_tel', phone); } catch (e) {}
-  const prox = r.proximos || [], nx = prox[0], pl = r.plano;
-  const pct = pl ? Math.min(100, pl.usados / pl.limite * 100) : 0;
-  app.innerHTML = header() + `<section class="dash">
-    <h2 style="font-size:28px">Olá, ${esc(r.nome)}</h2>
-    <div class="dnext">${nx ? `<p class="mute" style="margin:0">Seu próximo horário</p><div class="when num">${hm(minOfDay(nx.starts_at))}</div><div class="day">${esc(fmtRel(dateOf(nx.starts_at)))}${fmtRel(dateOf(nx.starts_at)) !== fmtLong(dateOf(nx.starts_at)) ? ' · ' + esc(fmtLong(dateOf(nx.starts_at))) : ''}</div><p class="mute" style="margin:6px 0 0">${esc(nx.servico)}${nx.plano ? ' · pelo plano' : ''}</p>`
-      : `<p style="margin:0;font-weight:600">Você não tem horário marcado.</p>`}</div>
-    <div class="dstats">
-      <div><b class="num">${r.cortes_mes}</b><span>corte${r.cortes_mes === 1 ? '' : 's'} feito${r.cortes_mes === 1 ? '' : 's'} este mês</span></div>
-      <div><b class="num">${r.total}</b><span>atendimento${r.total === 1 ? '' : 's'} no total</span></div>
-    </div>
-    ${pl ? `<div class="planbox"><span class="tag-plano">Seu plano</span><p style="margin:8px 0 0;font-weight:600">${esc(pl.nome)}: <span class="num">${pl.usados} de ${pl.limite}</span> usados este mês</p><div class="meter${pl.usados >= pl.limite ? ' full' : ''}"><i style="width:${pct}%"></i></div><p class="small" style="margin:8px 0 0">${pl.usados >= pl.limite ? 'Os atendimentos do plano deste mês acabaram.' : `Restam ${pl.limite - pl.usados} este mês.`}</p></div>` : ''}
-    ${prox.length > 1 ? `<h3 class="cat">Próximos horários</h3>${prox.map(a => `<div class="hrow"><b class="num">${hm(minOfDay(a.starts_at))}</b><span>${esc(fmtRel(dateOf(a.starts_at)))} · ${esc(a.servico)}</span></div>`).join('')}` : ''}
-    ${(r.historico || []).length ? `<h3 class="cat">Últimos atendimentos</h3>${r.historico.map(a => `<div class="hrow"><b class="num">${esc(new Date(new Date(a.starts_at).getTime() - 3 * 3600e3).toISOString().slice(8, 10) + '/' + new Date(new Date(a.starts_at).getTime() - 3 * 3600e3).toISOString().slice(5, 7))}</b><span>${esc(a.servico)}</span></div>`).join('')}` : ''}
-    <div class="acts" style="margin-top:18px"><button class="btn" id="cxBack">Marcar novo horário</button>
-      ${nx ? `<p class="small" style="margin:0">Para cancelar, use o link que chegou no seu WhatsApp (até ${cancelTxt(60)} antes).</p>` : ''}
-      <button class="btn ghost" id="clOut">Sair</button></div>
-  </section>`;
-  scrollTo(0, 0);
-}
-
-/* cancelamento pelo cliente (até 1h antes) */
-const cancelTxt = m => m % 60 === 0 ? `${m / 60} hora${m === 60 ? '' : 's'}` : `${m} minutos`;
-let cx = null;
-function mine() { try { return JSON.parse(localStorage.getItem('barb_meus') || '[]'); } catch (e) { return []; } }
-function rememberMine(id) { try { localStorage.setItem('barb_meus', JSON.stringify([...new Set([id, ...mine()])].slice(0, 6))); } catch (e) {} }
-function forgetMine(id) { try { localStorage.setItem('barb_meus', JSON.stringify(mine().filter(x => x !== id))); } catch (e) {} }
-async function openCancel(id) {
-  app.innerHTML = header() + '<p class="mute">Carregando seu horário…</p>';
-  try { cx = await rpc('barb_client_appt', { p_id: id }); } catch (e) { cx = null; }
-  if (!cx) { app.innerHTML = header() + '<div class="ticket"><div class="b"><h2>Horário não encontrado</h2><p class="mute">Confira o link que você recebeu no WhatsApp.</p><div class="acts"><button class="btn ghost" id="cxBack">Marcar um horário</button></div></div></div>'; return; }
-  renderCancel(cx);
-}
-function renderCancel(a, msg) {
-  const d = dateOf(a.starts_at), m = minOfDay(a.starts_at), s = st.shop;
-  const passou = new Date(a.starts_at) < new Date();
-  let body;
-  if (a.status === 'cancelado') body = `<p style="margin:14px 0 0;font-weight:600">${esc(msg || 'Este horário já foi cancelado.')}</p>`;
-  else if (a.status !== 'marcado' || passou) body = `<p class="mute" style="margin:14px 0 0">Este horário já passou.</p>`;
-  else if (a.pode_cancelar) body = `<p class="mute" style="margin:14px 0 0">Você pode cancelar até ${cancelTxt(a.cancel_min)} antes do horário. O horário fica livre para outra pessoa.</p>
-      <div class="acts"><button class="btn warn" id="doCancel" data-id="${esc(a.id)}">Cancelar meu horário</button></div><p class="err" id="cxErr"></p>`;
-  else body = `<p style="margin:14px 0 0;font-weight:600">Não dá mais para cancelar pelo app.</p><p class="mute" style="margin:6px 0 0">O cancelamento só pode ser feito com pelo menos ${cancelTxt(a.cancel_min)} de antecedência. Fale direto com a barbearia.</p>
-      ${s.phone ? `<div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(s.phone, `Olá! Sou ${a.nome} e preciso falar sobre meu horário de ${fmtRel(d).toLowerCase() === 'hoje' ? 'hoje' : fmtLong(d)} às ${hm(m)}.`)}">Falar com a barbearia</a></div>` : ''}`;
-  app.innerHTML = header() + `<div class="ticket"><div class="pole"></div><div class="b">
-    <p class="mute" style="margin:0 0 6px">${a.status === 'cancelado' ? 'Horário cancelado' : 'Seu horário'}</p>
-    <div class="when num" style="${a.status === 'cancelado' ? 'text-decoration:line-through;opacity:.5' : ''}">${hm(m)}</div><div class="day">${esc(fmtLong(d))}</div>
-    <dl><dt>Serviço</dt><dd>${esc(a.servico)}</dd><dt>Nome</dt><dd>${esc(a.nome)}</dd></dl>
-    ${body}
-    <div class="acts"><button class="btn ghost" id="cxBack">${a.status === 'cancelado' ? 'Marcar outro horário' : 'Voltar'}</button></div>
-  </div></div>`;
-  scrollTo(0, 0);
-}
-async function myNext() {
-  const ids = mine(); if (!ids.length) return;
-  const list = (await Promise.all(ids.map(id => rpc('barb_client_appt', { p_id: id }).catch(() => null)))).filter(a => a && a.status === 'marcado' && new Date(a.ends_at) > new Date());
-  ids.forEach(id => { if (!list.find(a => a.id === id)) forgetMine(id); });
-  if (!list.length || st.done || cx) return;
-  const box = document.createElement('div'); box.className = 'mynext';
-  box.innerHTML = list.map(a => `<div><span><b>Seu horário:</b> ${esc(a.servico)}, ${esc(fmtRel(dateOf(a.starts_at)).toLowerCase())} às <b class="num">${hm(minOfDay(a.starts_at))}</b></span><button class="chipx" data-cx="${esc(a.id)}">Ver ou cancelar</button></div>`).join('');
-  app.querySelector('header')?.after(box);
+async function confirmBook(ev) {
+  ev.preventDefault();
+  const n = $('nm').value.trim(), s = $('sn').value.trim(), phone = $('ph').value.replace(/\D/g, ''), err = $('err'), b = $('go');
+  if (n.length < 2) { err.textContent = 'Escreva seu nome.'; return $('nm').focus(); }
+  if (s.length < 2) { err.textContent = 'Escreva seu sobrenome.'; return $('sn').focus(); }
+  if (phone.length < 10) { err.textContent = 'Escreva seu WhatsApp com DDD.'; return $('ph').focus(); }
+  err.textContent = ''; b.disabled = true; b.textContent = 'Marcando…';
+  try {
+    const name = `${n} ${s}`.replace(/\s+/g, ' ');
+    const r = await rpc('barb_book', { p_slug: slug, p_service: st.svc, p_start: isoAt(st.date, st.time), p_name: name, p_phone: phone, p_plano: !!st.plano });
+    store('barb_cli', JSON.stringify({ n, s, p: $('ph').value })); store('barb_tel', phone); rememberMine(r.id);
+    st.done = { ...r, cliente: name }; st.time = null; st.busy = {}; go('done');
+  } catch (e) {
+    b.disabled = false; b.textContent = 'Confirmar horário'; err.textContent = e.message;
+    if (/ocupado/.test(e.message)) { dlg.close(); toast(e.message); st.time = null; loadBusy(st.date, true); }
+  }
 }
 
 /* plano mensal: libera a opção quando o telefone está cadastrado */
@@ -293,25 +281,17 @@ function checkPlan() {
   }, 350);
 }
 
-function renderDone() {
-  const d = st.done, s = st.shop;
-  const date = dateOf(d.starts_at), m = minOfDay(d.starts_at), e = minOfDay(d.ends_at);
-  const msg = `Olá! Marquei ${d.servico} para ${fmtRel(date).toLowerCase() === 'hoje' ? 'hoje' : fmtLong(date)} às ${hm(m)}. Nome: ${d.cliente}.`;
-  app.innerHTML = header() + `<div class="ticket"><div class="pole"></div><div class="b">
-    <p class="mute" style="margin:0 0 6px">Horário marcado</p>
-    <div class="when num">${hm(m)}</div><div class="day">${esc(fmtLong(date))}</div>
-    <dl><dt>Serviço</dt><dd>${esc(d.servico)}${d.plano ? ' <span class="tag-plano">pelo plano</span>' : ''}</dd><dt>Reservado</dt><dd class="num">${hm(m)} até ${hm(e)}</dd><dt>Nome</dt><dd>${esc(d.cliente)}</dd></dl>
-    <div class="acts">
-      <button class="btn" id="lembrar">Me lembrar 20 min antes</button>
+/* ---------- confirmado ---------- */
+V.done = () => {
+  const d = st.done, s = st.shop, date = dateOf(d.starts_at), m = minOfDay(d.starts_at), e = minOfDay(d.ends_at);
+  const msg = `Olá! Marquei ${d.servico} para ${date === todaySP() ? 'hoje' : fmtLong(date)} às ${hm(m)}. Nome: ${d.cliente}.`;
+  put(title('Horário marcado') + `<div class="tk"><div class="when num">${hm(m)}</div><div class="day">${esc(fmtLong(date))}</div>
+    <dl><dt>Serviço</dt><dd>${esc(d.servico)}${d.plano ? ' <span class="tag-plano">pelo plano</span>' : ''}</dd><dt>Reservado</dt><dd class="num">${hm(m)} até ${hm(e)}</dd><dt>Nome</dt><dd>${esc(d.cliente)}</dd></dl></div>
+    <div class="acts"><button class="btn" id="lembrar">Me lembrar 20 min antes</button>
       ${s.phone ? `<a class="btn wa" href="${waLink(s.phone, msg)}" target="_blank" rel="noopener">Avisar a barbearia no WhatsApp</a>` : ''}
-      <button class="btn ghost" id="ics">Salvar na agenda do celular</button>
-      <button class="btn ghost" id="again">Marcar outro horário</button>
-      <button class="btn warn" id="cancelMine">Cancelar este horário</button>
-    </div>
-    <p class="mute" style="font-size:14px;margin:16px 0 0;text-align:left">Dá para cancelar até ${cancelTxt(60)} antes do horário. Depois disso, fale com a barbearia${s.phone ? ' pelo WhatsApp' : ''}.</p>
-  </div></div>`;
-}
-
+      <button class="btn ghost" id="ics">Salvar na agenda do celular</button><button class="btn ghost" data-nav="home">Marcar outro horário</button>
+      <button class="btn warn" data-cx="${esc(d.id)}">Cancelar este horário</button></div>`, 'home');
+};
 function ics() {
   const d = st.done, f = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barbearia//Agenda//PT', 'BEGIN:VEVENT', `UID:${d.id}@barbearia`,
@@ -321,65 +301,114 @@ function ics() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'horario-barbearia.ics'; a.click();
 }
 
-async function loadBusy(date, force) {
-  if (st.busy[date] && !force) return;
-  try { st.busy[date] = await rpc('barb_busy', { p_slug: slug, p_day: date }); }
-  catch (e) { st.busy[date] = []; toast(e.message); }
-  if (st.date === date) render();
+
+/* ---------- planos ---------- */
+V.planos = () => {
+  const s = st.shop, p = s.planos || [];
+  put(title('Planos mensais') + (p.length ? p.map(x => `<div class="pl"><b>${esc(x.nome)}</b><small>${x.limite ? `${x.limite} atendimentos por mês` : 'Por mês'}</small><div class="v num">${money(x.preco)}</div>${ARTE((x.cobre || []).includes('cabelo-barba') ? 'cabelo-barba' : 'disfarcado')}</div>`).join('') + (s.phone ? `<a class="btn full" target="_blank" rel="noopener" href="${waLink(s.phone, 'Olá! Quero assinar um plano mensal.')}">Assinar pelo WhatsApp</a>` : '') + '<p class="mute" style="font-size:14px;margin-top:14px">Quem já tem plano marca normalmente. O plano aparece quando você digita seu telefone.</p>' : '<p class="none">Nenhum plano disponível agora.</p>'), 'planos');
+};
+
+/* ---------- perfil: entra com o telefone ---------- */
+V.perfil = () => { const t = store('barb_tel'); if (t) openArea(t); else login(); };
+function login(msg) {
+  put(`<div class="hi" style="min-height:calc(100dvh - 110px);padding-inline:0"><img src="${logo()}" alt="${esc(st.shop.name)}" style="width:100%">
+    <h1 style="font-size:32px">Entre na sua conta</h1><p style="margin-bottom:18px">Use o telefone que você informa ao marcar. Não precisa de senha.</p>
+    <form id="cl" novalidate style="position:relative"><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
+    <p class="err" id="clErr" role="alert">${esc(msg || '')}</p><button class="btn full">Entrar</button><button type="button" class="lnk" data-nav="home">Primeira vez? <b>Marcar um horário</b></button></form></div>`, 'perfil');
+  const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
+  $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (d.length < 10) { $('clErr').textContent = 'Digite seu telefone com DDD.'; return; } openArea(d); };
+}
+async function openArea(phone) {
+  put(title('Perfil') + '<p class="none">Carregando…</p>', 'perfil');
+  let r;
+  try { r = await rpc('barb_client_dashboard', { p_slug: slug, p_phone: phone }); }
+  catch (e) { if (view === 'perfil') login(e.message); return; }
+  store('barb_tel', phone);
+  if (view !== 'perfil') return;
+  const px = r.proximos || [], nx = px[0], pl = r.plano;
+  put(title('Olá, ' + r.nome) + `<div class="tk">${nx ? `<p class="mute" style="margin:0 0 6px">Próximo horário</p><div class="when num">${hm(minOfDay(nx.starts_at))}</div><div class="day">${esc(fmtRel(dateOf(nx.starts_at)))}</div><p class="mute" style="margin:2px 0 0">${esc(nx.servico)}${nx.plano ? ', pelo plano' : ''}</p>` : '<b>Você não tem horário marcado.</b>'}
+      <div id="myCx"></div></div>
+    <div class="two2"><div><b class="num">${r.cortes_mes}</b><span>${r.cortes_mes === 1 ? 'atendimento' : 'atendimentos'} este mês</span></div><div><b class="num">${r.total}</b><span>no total</span></div></div>
+    ${pl ? `<div class="tk" style="margin-bottom:12px"><span class="tag-plano">Seu plano</span><p style="margin:10px 0 0;font-weight:600">${esc(pl.nome)}: ${pl.usados} de ${pl.limite} usados este mês</p><div class="meter${pl.usados >= pl.limite ? ' full' : ''}"><i style="width:${Math.min(100, pl.usados / pl.limite * 100)}%"></i></div><p class="mute" style="margin:8px 0 0;font-size:14px">${pl.usados >= pl.limite ? 'Os atendimentos do plano deste mês acabaram.' : `Restam ${pl.limite - pl.usados} este mês.`}</p></div>` : ''}
+    ${px.length > 1 ? `<div class="h" style="margin-top:22px"><h2>Depois desse</h2></div>${px.slice(1).map(a => `<div class="hrow"><b class="num">${hm(minOfDay(a.starts_at))}</b><span>${esc(fmtRel(dateOf(a.starts_at)))}, ${esc(a.servico)}</span></div>`).join('')}` : ''}
+    ${(r.historico || []).length ? `<div class="h" style="margin-top:22px"><h2>Últimos atendimentos</h2></div>${r.historico.map(a => `<div class="hrow"><b class="num">${ddmm(a.starts_at)}</b><span>${esc(a.servico)}</span></div>`).join('')}` : ''}
+    <div class="acts"><button class="btn" data-nav="home">Marcar novo horário</button><button class="btn ghost" id="clOut">Sair</button></div>`, 'perfil');
+  if (nx) { await loadNext(); const box = $('myCx'), a = st.next.find(x => x.starts_at && +new Date(x.starts_at) === +new Date(nx.starts_at)); if (box) box.innerHTML = a ? `<button class="mini2" style="margin-top:14px" data-cx="${esc(a.id)}">Ver ou cancelar</button>` : '<p class="mute" style="font-size:14px;margin:12px 0 0">Para cancelar, use o link que chegou no seu WhatsApp.</p>'; }
 }
 
-app.addEventListener('click', async ev => {
+/* ---------- cancelamento pelo cliente ---------- */
+let cx = null;
+function mine() { try { return JSON.parse(store('barb_meus') || '[]'); } catch (e) { return []; } }
+function rememberMine(id) { store('barb_meus', JSON.stringify([...new Set([id, ...mine()])].slice(0, 6))); }
+function forgetMine(id) { store('barb_meus', JSON.stringify(mine().filter(x => x !== id))); st.next = st.next.filter(x => x.id !== id); }
+async function loadNext() {
+  const ids = mine(); if (!ids.length) { st.next = []; return; }
+  const all = await Promise.all(ids.map(id => rpc('barb_client_appt', { p_id: id }).catch(() => undefined)));
+  all.forEach((a, i) => { if (a === null || a && (a.status !== 'marcado' || new Date(a.ends_at) <= new Date())) forgetMine(ids[i]); });
+  st.next = all.filter(a => a && a.status === 'marcado' && new Date(a.ends_at) > new Date()).sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+  if (view === 'home' && $('ban')) $('ban').innerHTML = banner();
+}
+let cxId = null;
+V.cancel = async () => {
+  put(title('Seu horário') + '<p class="none">Carregando seu horário…</p>', 'home');
+  const id = cxId; let falhou = false;
+  try { cx = await rpc('barb_client_appt', { p_id: id }); } catch (e) { cx = null; falhou = true; }
+  if (view !== 'cancel' || id !== cxId) return;
+  if (!cx) return put(title('Seu horário') + `<p class="none">${falhou ? 'Não foi possível abrir agora. Confira o link do WhatsApp ou tente de novo.' : 'Horário não encontrado. Confira o link que você recebeu no WhatsApp.'}</p><div class="acts"><button class="btn" data-nav="home">Ir para o início</button></div>`, 'home');
+  showCancel(cx);
+};
+function showCancel(a, msg) {
+  const d = dateOf(a.starts_at), m = minOfDay(a.starts_at), s = st.shop, off = a.status === 'cancelado';
+  let body;
+  if (off) body = `<p style="font-weight:600">${esc(msg || 'Este horário já foi cancelado.')}</p>`;
+  else if (a.status !== 'marcado' || new Date(a.starts_at) < new Date()) body = '<p class="mute">Este horário já passou.</p>';
+  else if (a.pode_cancelar) body = `<p class="mute">Você pode cancelar até ${cancelTxt(a.cancel_min)} antes. O horário fica livre para outra pessoa.</p><div class="acts"><button class="btn warn" id="doCancel" data-id="${esc(a.id)}">Cancelar meu horário</button></div><p class="err" id="cxErr" role="alert"></p>`;
+  else body = `<p style="font-weight:600;margin-bottom:4px">Não dá mais para cancelar pelo app.</p><p class="mute" style="margin-top:0">O cancelamento precisa de pelo menos ${cancelTxt(a.cancel_min)} de antecedência. Fale direto com a barbearia.</p>
+      ${s.phone ? `<div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(s.phone, `Olá! Sou ${a.nome} e preciso falar sobre meu horário de ${d === todaySP() ? 'hoje' : fmtLong(d)} às ${hm(m)}.`)}">Falar com a barbearia</a></div>` : ''}`;
+  put(title(off ? 'Horário cancelado' : 'Seu horário') + `<div class="tk"><div class="when num" style="${off ? 'text-decoration:line-through;opacity:.5' : ''}">${hm(m)}</div><div class="day">${esc(fmtLong(d))}</div>
+    <dl><dt>Serviço</dt><dd>${esc(a.servico)}</dd><dt>Nome</dt><dd>${esc(a.nome)}</dd></dl></div>${body}<div class="acts"><button class="btn ghost" data-nav="home">${off ? 'Marcar outro horário' : 'Voltar'}</button></div>`, 'home');
+}
+
+/* ---------- toques ---------- */
+document.addEventListener('click', async ev => {
+  if (ev.target === dlg) return dlg.close();
   const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.s) { st.svc = b.dataset.s; st.time = null; render(); if (st.date) loadBusy(st.date); document.getElementById('days')?.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  else if (b.dataset.d) { st.date = b.dataset.d; st.time = null; render(); loadBusy(st.date, true); }
-  else if (b.dataset.t) { st.time = +b.dataset.t; st.plano = false; render(); document.getElementById('dados')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  const D = b.dataset;
+  if (D.nav) go(D.nav);
+  else if (D.s) openService(D.s);
+  else if (D.cat) { st.cat = D.cat; st.q = ''; $('q').value = ''; $('cats').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('cards').innerHTML = cardsHtml(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
+  else if (D.tab) { st.tab = D.tab; V.book(); }
+  else if (D.per) { st.per = D.per; V.book(); }
+  else if (D.d) { st.date = D.d; st.time = null; st.auto = 0; delete st.busy[D.d]; V.book(); loadBusy(D.d, true); }
+  else if (D.t) { st.time = +D.t; V.book(); }
+  else if (D.cx) { cxId = D.cx; go('cancel'); }
+  else if (b.id === 'retry') { delete st.busy[st.date]; V.book(); loadBusy(st.date, true); }
+  else if (b.id === 'next') openForm();
   else if (b.id === 'ics') ics();
+  else if (b.id === 'clOut') { store('barb_tel', null); store('barb_cli', null); store('barb_meus', null); st.next = []; go('oi'); }
   else if (b.id === 'lembrar') {
     b.disabled = true; b.textContent = 'Ativando…';
     try { const sub = await pushSubscribe(); await rpc('barb_client_push_save', { p_appt: st.done.id, p_sub: sub }); b.textContent = 'Lembrete ativado'; toast('Você vai receber um aviso 20 minutos antes.'); }
     catch (e) { b.disabled = false; b.textContent = 'Me lembrar 20 min antes'; toast(e.message); }
   }
-  else if (b.id === 'cancelMine') { openCancel(st.done.id); }
-  else if (b.dataset.cx) { openCancel(b.dataset.cx); }
   else if (b.id === 'doCancel') {
-    if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Toque de novo para confirmar o cancelamento'; return; }
+    if (!D.c) { D.c = 1; b.textContent = 'Toque de novo para confirmar'; return; }
     b.disabled = true;
-    try { await rpc('barb_client_cancel', { p_id: b.dataset.id }); forgetMine(b.dataset.id); renderCancel({ ...cx, status: 'cancelado', pode_cancelar: false }, 'Seu horário foi cancelado.'); }
-    catch (e) { b.disabled = false; document.getElementById('cxErr').textContent = e.message; }
-  }
-  else if (b.id === 'goArea') { const t = clientPhone(); if (t) openArea(t); else renderLogin(); }
-  else if (b.id === 'clOut') { try { localStorage.removeItem('barb_tel'); } catch (e) {} st.done = null; render(); scrollTo(0, 0); }
-  else if (b.id === 'cxBack') { history.replaceState(null, '', location.pathname); st.done = null; st.busy = {}; render(); scrollTo(0, 0); }
-  else if (b.id === 'again') { st.done = null; st.time = null; st.busy = {}; render(); scrollTo(0, 0); }
-});
-document.addEventListener('click', async ev => {
-  if (ev.target.id !== 'go') return;
-  const go = ev.target, nm = document.getElementById('nm'), ph = document.getElementById('ph'), err = document.getElementById('err');
-  const sn = document.getElementById('sn');
-  const name = (nm.value.trim() + ' ' + sn.value.trim()).replace(/\s+/g, ' ').trim(), phone = ph.value.replace(/\D/g, '');
-  if (nm.value.trim().length < 2) { err.textContent = 'Escreva seu nome.'; nm.focus(); return; }
-  if (sn.value.trim().length < 2) { err.textContent = 'Escreva seu sobrenome.'; sn.focus(); return; }
-  if (phone.length < 10) { err.textContent = 'Escreva seu WhatsApp com DDD.'; ph.focus(); return; }
-  err.textContent = ''; go.disabled = true; go.textContent = 'Marcando…';
-  try {
-    const r = await rpc('barb_book', { p_slug: slug, p_service: st.svc, p_start: isoAt(st.date, st.time), p_name: name, p_phone: phone, p_plano: !!st.plano });
-    try { localStorage.setItem('barb_cli', JSON.stringify({ n: nm.value.trim(), s: sn.value.trim(), p: ph.value })); } catch (e) {}
-    st.done = { ...r, cliente: name }; rememberMine(r.id); try { localStorage.setItem('barb_tel', phone); } catch (e) {} render(); scrollTo(0, 0);
-  } catch (e) {
-    err.textContent = e.message; go.disabled = false; go.textContent = 'Confirmar horário';
-    st.time = null; await loadBusy(st.date, true); document.getElementById('err') && (document.getElementById('err').textContent = e.message);
+    try { await rpc('barb_client_cancel', { p_id: D.id }); forgetMine(D.id); st.busy = {}; showCancel({ ...cx, status: 'cancelado' }, 'Seu horário foi cancelado.'); }
+    catch (e) { b.disabled = false; $('cxErr').textContent = e.message; }
   }
 });
 
 (async () => {
   try {
     const s = await rpc('barb_public_shop', { p_slug: slug });
-    if (!s) { app.innerHTML = '<header><h1>Link inválido</h1><p>Confira o link com a barbearia.</p></header>'; return; }
-    st.shop = s; document.title = `Agendar · ${s.name}`;
-    const cid = new URLSearchParams(location.search).get('cancelar');
-    if (cid) openCancel(cid); else { render(); myNext(); }
+    if (!s) { app.innerHTML = '<div class="pt"><h1>Link inválido</h1></div><p class="none">Confira o link com a barbearia.</p>'; return; }
+    st.shop = s; document.title = `Agendar na ${s.name}`;
+    cxId = new URLSearchParams(location.search).get('cancelar');
+    const v = cxId ? 'cancel' : store('barb_tel') ? 'home' : 'oi';
+    history.replaceState({ v: cxId ? 'home' : v }, ''); go(v, !!cxId);
   } catch (e) {
-    app.innerHTML = `<header><h1>Sem conexão</h1><p>${esc(e.message)}</p></header><button class="btn" onclick="location.reload()">Tentar de novo</button>`;
+    app.innerHTML = `<div class="pt"><h1>Sem conexão</h1></div><p class="none">${esc(e.message)}</p><div class="acts"><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`;
   }
 })();
 }

@@ -114,3 +114,11 @@ dialog{background:#0d0d0d;border:1px solid var(--line2);border-radius:24px 24px 
 .catnav button[aria-pressed=true]{border-color:var(--brass);color:var(--brass2);background:rgba(212,175,55,.12)}
 .plsum{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:14px;margin-bottom:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);text-align:left}
 .plsum b{display:block}
+.login{min-height:100dvh;display:grid;place-items:center;padding:28px 20px;background:radial-gradient(80% 50% at 50% 0%,rgba(212,175,55,.14),transparent 70%)}
+.login .box{width:100%;max-width:400px}
+.login .brand{display:block;margin:0 auto 10px}
+.lt{text-align:center;font-size:30px!important;margin:6px 0 6px}
+.pw{position:relative}
+.pw .inp{padding-right:78px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:var(--mute);font-weight:600;font-size:13px}
+.outb{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mute);font-size:13px;font-weight:600}

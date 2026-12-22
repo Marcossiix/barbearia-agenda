@@ -1,0 +1,26 @@
+/* Layout do app (cliente e barbeiro): superfícies lisas, tudo em pílulas, menu flutuante. Preto e dourado. */
+:root{--bg:#0a0a0a;--panel:#1a1a1a;--panel2:#232323;--brass:#dcb350;--brass2:#edcd7e;--ink:#f7f4ec;--mute:#aaa59a;--dim:#8a857a;
+  --gold-grad:var(--brass);--line2:transparent;--disp:"Figtree",system-ui,sans-serif;--r:22px;--rs:18px}
+body{background:var(--bg)}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+h1{background:none;color:var(--ink)}
+.btn{border-radius:99px;box-shadow:none;font-weight:600}
+.inp{border-radius:18px;background:#141414;border-color:rgba(255,255,255,.1)}
+.planbox{border-radius:20px}
+dialog{background:#141414;border:0;border-radius:28px 28px 0 0}
+.sh h2{font-size:24px}
+.toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+.pillnav{position:fixed;z-index:8;left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;padding:7px;border-radius:99px;background:#000;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(0,0,0,.6);width:max-content;max-width:calc(100% - 20px)}
+.pillnav button{display:flex;align-items:center;min-height:50px;padding:0;border:0;border-radius:99px;background:#1d1d1d;color:var(--mute);font-size:15px;font-weight:600}
+.pillnav i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pillnav svg{width:22px;height:22px}
+.pillnav button span{display:none}
+.pillnav button[aria-current=page]{background:#fff;color:#141005}
+.pillnav button[aria-current=page] i{background:var(--brass)}
+.pillnav button[aria-current=page] span{display:block;padding:0 18px 0 10px}
+/* folha que sobe de baixo */
+dialog{padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.sh{padding:10px 20px calc(22px + env(safe-area-inset-bottom))}
+.sh .meta{color:var(--mute);margin:4px 0 16px}
+.grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 14px}

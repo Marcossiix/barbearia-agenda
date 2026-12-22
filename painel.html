@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Cinzel:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
@@ -139,21 +139,40 @@ dialog[open]{animation:up .22s ease-out}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
 <link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/painel.css">
 </head>
 <body>
-<div class="pole" style="height:3px;background:linear-gradient(90deg,#8c7424,var(--brass2) 50%,#8c7424)" aria-hidden="true"></div>
+
 
 <section id="login" class="login" hidden>
   <div class="box">
-    <img class="brand" src="icons/icon-512.png" alt="" style="width:120px;border-radius:24px;margin:0 auto 18px">
-    <h1 style="text-align:center">Área do barbeiro</h1>
-    <p class="mute" style="text-align:center">Entre com a sua senha para ver a agenda.</p>
-    <form id="lf">
-      <div class="field"><label for="pass">Senha</label><input class="inp" id="pass" type="password" autocomplete="current-password"></div>
+    <img class="brand" src="icons/hero.webp" alt="Vasconcellos Barbearia">
+    <h1 class="lt">Área do barbeiro</h1>
+    <p class="mute" style="margin:0 0 20px">Entre com a sua senha para ver a agenda.</p>
+    <form id="lf" novalidate>
+      <div class="field"><label for="pass">Senha</label>
+        <div class="pw"><input class="inp" id="pass" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pass" aria-label="Mostrar senha">Ver</button></div></div>
       <div class="field" id="keyBox" hidden><label for="key">Chave de acesso (do link que você recebeu)</label><input class="inp" id="key" autocomplete="off" spellcheck="false"></div>
+      <label class="sw"><input type="checkbox" id="keep" checked> Manter conectado neste celular</label>
       <p class="err" id="lerr"></p>
-      <button class="btn full">Entrar</button>
-      <button type="button" class="btn ghost full" id="useKey" style="margin-top:10px">Primeiro acesso: entrar com a chave</button>
+      <button class="btn full" id="loginBtn">Entrar</button>
+      <button type="button" class="btn ghost full" id="useKey" style="margin-top:10px">Primeiro acesso: tenho a chave</button>
+    </form>
+  </div>
+</section>
+
+<section id="criar" class="login" hidden>
+  <div class="box">
+    <img class="brand" src="icons/hero.webp" alt="Vasconcellos Barbearia">
+    <h1 class="lt">Crie sua senha</h1>
+    <p class="mute" style="margin:0 0 20px">É o seu primeiro acesso. Crie uma senha para entrar depois por login-barbearia.nuvyq.com.br em qualquer celular.</p>
+    <form id="cf" novalidate>
+      <div class="field"><label for="np1">Nova senha (mínimo 6 caracteres)</label>
+        <div class="pw"><input class="inp" id="np1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="np1" aria-label="Mostrar senha">Ver</button></div></div>
+      <div class="field"><label for="np2">Repita a senha</label><input class="inp" id="np2" type="password" autocomplete="new-password"></div>
+      <p class="err" id="cerr2"></p>
+      <button class="btn full">Criar senha e entrar</button>
     </form>
   </div>
 </section>
@@ -162,12 +181,13 @@ dialog[open]{animation:up .22s ease-out}
   <!-- AGENDA -->
   <div class="view on" id="v-agenda">
     <div class="top"><div class="wrap">
-      <div class="shop"><span style="display:flex;gap:8px;align-items:center"><img class="mark" src="icons/emblema-96.png" alt=""><span id="shopName"></span></span><span class="live" id="live"><i></i><span>ao vivo</span></span></div>
+      <div class="shop"><span style="display:flex;gap:8px;align-items:center"><img class="mark" src="icons/emblema-96.png" alt=""><span class="hi2"><small id="oi"></small><b id="shopName"></b></span></span><span style="display:flex;gap:12px;align-items:center"><span class="live" id="live"><i></i><span>ao vivo</span></span><button class="outb" id="topOut" aria-label="Sair">Sair</button></span></div>
       <div class="dnav">
         <button class="ib" id="prev" aria-label="Dia anterior">‹</button>
         <h1 id="dayTitle"></h1>
         <button class="ib" id="next" aria-label="Próximo dia">›</button>
       </div>
+      <div class="week" id="week"></div>
       <div class="stats" id="stats"></div>
       <div class="nbox" id="nbox" hidden><p>Ative os avisos para saber na hora quando um cliente marcar.</p><button class="btn" id="nboxBtn">Ativar</button></div>
     </div></div>
@@ -286,13 +306,13 @@ dialog[open]{animation:up .22s ease-out}
     <button class="btn ghost full" id="logout" style="margin-top:28px" hidden>Sair deste celular</button>
   </div></div>
 
-  <nav><div class="in">
-    <button data-v="agenda" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 13h10M7 17h6"/></svg>Agenda</button>
-    <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>Calendário</button>
-    <button data-v="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Planos</button>
-    <button data-v="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Link</button>
-    <button data-v="aj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg>Ajustes</button>
-  </div></nav>
+  <nav class="pillnav" aria-label="Menu">
+    <button data-v="agenda" aria-label="Agenda" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 13h10M7 17h6"/></svg></i><span>Agenda</span></button>
+    <button data-v="cal" aria-label="Calendário"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></i><span>Calendário</span></button>
+    <button data-v="planos" aria-label="Planos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></i><span>Planos</span></button>
+    <button data-v="link" aria-label="Link"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></i><span>Link</span></button>
+    <button data-v="aj" aria-label="Ajustes"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></i><span>Ajustes</span></button>
+  </nav>
 </div>
 
 <dialog id="pop"><div class="sh" id="popBody"></div></dialog>
@@ -312,33 +332,54 @@ const svcOf = id => (shop.services || []).find(s => s.id === id);
 const active = a => a.status === 'marcado';
 
 /* ---------- acesso ---------- */
-function readToken() {
-  const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get('k')) { try { localStorage.setItem('barb_token', h.get('k')); } catch (e) {} history.replaceState(null, '', location.pathname); return h.get('k'); }
-  try { return localStorage.getItem('barb_token'); } catch (e) { return null; }
+/* sessão: só entra com senha (ou chave no primeiro acesso, quando ainda não há senha) */
+function sessGet() { try { return localStorage.getItem('barb_sess') || sessionStorage.getItem('barb_sess'); } catch (e) { return null; } }
+function sessSet(tok, keep) { try { localStorage.removeItem('barb_token'); localStorage.removeItem('barb_sess'); sessionStorage.removeItem('barb_sess'); (keep ? localStorage : sessionStorage).setItem('barb_sess', tok); } catch (e) {} }
+function sessClear() { try { localStorage.removeItem('barb_sess'); localStorage.removeItem('barb_token'); sessionStorage.removeItem('barb_sess'); } catch (e) {} }
+function showLogin(msg) { $('criar').hidden = true; $('appv').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; setTimeout(() => $('pass').focus(), 50); }
+let firstKey = null;
+async function firstAccess(k) {
+  let tem;
+  try { tem = await rpc('barb_admin_tem_senha', { p_token: k }); } catch (e) { return showLogin('Não foi possível conferir a chave. Tente de novo.'); }
+  if (tem === null) return showLogin('Chave não reconhecida. Confira e cole de novo.');
+  if (tem) return showLogin('Você já tem senha. Entre com ela.');
+  firstKey = k; $('login').hidden = true; $('criar').hidden = false; setTimeout(() => $('np1').focus(), 50);
 }
-async function enter(tok) {
+let started = false;
+async function enter(tok, keep = true) {
   shop = await rpc('barb_admin_get', { p_token: tok });
-  TOKEN = tok;
-  try { localStorage.setItem('barb_token', tok); } catch (e) {}
-  $('login').hidden = true; $('appv').hidden = false;
+  TOKEN = tok; sessSet(tok, keep);
+  $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+  if (started) return; started = true;
+  setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
   setInterval(drawNow, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) refresh(); });
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-eye]'); if (!b) return; const i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? 'Ver' : 'Ocultar'; });
 $('useKey').onclick = () => { $('keyBox').hidden = false; $('useKey').hidden = true; $('key').focus(); };
 $('lf').addEventListener('submit', async e => {
   e.preventDefault(); $('lerr').textContent = '';
   const k = $('key').value.trim().replace(/^.*#k=/, '');
-  if (k) { try { await enter(k); } catch (er) { $('lerr').textContent = 'Chave não reconhecida. Confira e cole de novo.'; } return; }
+  if (k) return firstAccess(k);
   const pw = $('pass').value;
   if (!pw) { $('lerr').textContent = 'Digite a sua senha.'; return; }
-  try { const r = await rpc('barb_login', { p_slug: 'barbearia', p_senha: pw }); await enter(r.token); $('pass').value = ''; }
-  catch (er) { $('lerr').textContent = er.message === 'Senha incorreta' ? 'Senha incorreta. Se ainda não criou uma senha, use "Primeiro acesso".' : er.message; }
+  $('loginBtn').disabled = true; $('loginBtn').textContent = 'Entrando…';
+  try { const r = await rpc('barb_login', { p_slug: 'barbearia', p_senha: pw }); $('pass').value = ''; await enter(r.token, $('keep').checked); }
+  catch (er) { $('lerr').textContent = er.message === 'Senha incorreta' ? 'Senha incorreta. No primeiro acesso, use "Primeiro acesso: tenho a chave".' : er.message; }
+  $('loginBtn').disabled = false; $('loginBtn').textContent = 'Entrar';
 });
-$('logout').onclick = () => { try { localStorage.removeItem('barb_token'); } catch (e) {} location.reload(); };
+$('cf').addEventListener('submit', async e => {
+  e.preventDefault(); $('cerr2').textContent = '';
+  const a = $('np1').value, b = $('np2').value;
+  if (a.length < 6) { $('cerr2').textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  if (a !== b) { $('cerr2').textContent = 'As duas senhas não são iguais.'; return; }
+  try { await rpc('barb_admin_senha', { p_token: firstKey, p_senha: a }); $('np1').value = $('np2').value = ''; await enter(firstKey, true); toast('Senha criada. Bem-vindo!'); }
+  catch (er) { $('cerr2').textContent = er.message; }
+});
+$('topOut').onclick = () => { sessClear(); location.replace(location.pathname); };
+$('logout').onclick = () => { sessClear(); location.replace(location.pathname); };
 
 /* ---------- dados ---------- */
 async function refresh() {
@@ -378,6 +419,9 @@ function dayRange() {
 }
 function renderAgenda() {
   $('dayTitle').innerHTML = `${esc(fmtRel(day))}${fmtRel(day) !== fmtLong(day) ? `<small>${esc(fmtLong(day))}</small>` : ''}`;
+  const h = Math.floor(nowMin() / 60); $('oi').textContent = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const w0 = addDays(day, -((dow(day) + 6) % 7));
+  $('week').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(w0, i); return `<button data-wd="${d}" aria-pressed="${d === day}" class="${shop.hours[String(dow(d))] ? '' : 'off'}" aria-label="${esc(fmtLong(d))}">${d === todaySP() ? 'hoje' : DIAS3[dow(d)]}<b class="num">${+d.slice(8)}</b></button>`; }).join('');
   const live = dayList.filter(a => active(a) && a.service_id !== 'bloqueio');
   const done = dayList.filter(a => a.status === 'concluido');
   const val = [...live, ...done].reduce((t, a) => t + (Number(a.preco) || 0), 0);
@@ -421,6 +465,7 @@ $('timeline').addEventListener('click', e => {
   const m = +$('timeline').dataset.s + Math.floor((e.clientY - tl.getBoundingClientRect().top) / PX / 10) * 10;
   openNew(day, m);
 });
+$('week').onclick = e => { const b = e.target.closest('[data-wd]'); if (b && b.dataset.wd !== day) { day = b.dataset.wd; dayList = []; renderAgenda(); refresh(); } };
 $('prev').onclick = () => { day = addDays(day, -1); dayList = []; renderAgenda(); refresh(); };
 $('next').onclick = () => { day = addDays(day, 1); dayList = []; renderAgenda(); refresh(); };
 $('dayTitle').onclick = () => { if (day !== todaySP()) { day = todaySP(); refresh(); } };
@@ -785,9 +830,8 @@ $('logoFile').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const img = await createImageBitmap(f);
-    const S = 320, c = document.createElement('canvas'); c.width = c.height = S;
-    const k = Math.max(S / img.width, S / img.height), w = img.width * k, h = img.height * k;
-    const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, S, S); x.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+    const k = Math.min(1, 720 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    const x = c.getContext('2d'); x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
     let url = c.toDataURL('image/webp', .86); if (!url.startsWith('data:image/webp')) url = c.toDataURL('image/jpeg', .86);
     shop = await rpc('barb_admin_logo', { p_token: TOKEN, p_logo: url }); showLogo(); toast('Logo salva');
   } catch (er) { toast(er.message || 'Não deu para usar essa imagem.'); }
@@ -909,9 +953,15 @@ document.querySelector('nav').addEventListener('click', e => { const b = e.targe
 /* ---------- início ---------- */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 checkHashPop();
-const tok = readToken();
-if (tok) enter(tok).catch(() => { $('login').hidden = false; $('lerr').textContent = 'Sua chave não funcionou. Cole de novo.'; });
-else $('login').hidden = false;
+{
+  const hk = new URLSearchParams(location.hash.slice(1)).get('k');
+  if (hk) history.replaceState(null, '', location.pathname);
+  addEventListener('hashchange', () => { const k = new URLSearchParams(location.hash.slice(1)).get('k'); if (k) { history.replaceState(null, '', location.pathname); if (!TOKEN) firstAccess(k); } });
+  const sess = sessGet();
+  if (sess && !hk) enter(sess).catch(() => { sessClear(); showLogin('Sua sessão expirou. Entre de novo.'); });
+  else if (hk) firstAccess(hk);
+  else showLogin();
+}
 }
 </script>
 </body>
