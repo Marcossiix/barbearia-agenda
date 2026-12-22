@@ -163,6 +163,24 @@ function tentaAtualizar() {
   if (!document.hidden && Date.now() - mexeu < 5000) return;
   // o servidor pode demorar a entregar a versão nova: não insiste em seguida
   try { const u = JSON.parse(sessionStorage.getItem('barb_upd') || '{}'); if (u.v === novaV && Date.now() - u.t < 120000) return; sessionStorage.setItem('barb_upd', JSON.stringify({ v: novaV, t: Date.now() })); if (window.guardaTela) window.guardaTela(); } catch (e) { return; }
+  // instala a versão nova antes de recarregar, senão abriria de novo a que está guardada
+  trocaVersao();
+}
+async function trocaVersao() {
+  const v = novaV;
+  try {
+    const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration();
+    if (reg) {
+      const pronto = async () => (await caches.keys()).includes('agenda-v' + v) && !!(await (await caches.open('agenda-v' + v)).match(new URL('painel.html', location.href).href));
+      await reg.update().catch(() => {});
+      for (let i = 0; i < 40 && !(await pronto() && reg.active && !reg.installing && !reg.waiting); i++) await new Promise(k => setTimeout(k, 250));
+      if (!(await pronto())) { sessionStorage.removeItem('barb_volta'); return; } // servidor ainda não entregou: tenta depois
+      // enquanto baixava, a pessoa pode ter começado a digitar ou marcar
+      if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) || (window.podeAtualizar && !window.podeAtualizar())) { sessionStorage.removeItem('barb_upd'); return; }
+      sessionStorage.setItem('barb_upd', JSON.stringify({ v, t: Date.now() }));
+    }
+  } catch (e) {}
+  if (window.guardaTela) try { window.guardaTela(); } catch (e) {}
   location.reload();
 }
 async function checaVersao() {

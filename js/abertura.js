@@ -40,7 +40,7 @@
   let pronto = false, contou = false, saiu = false;
   const sai = () => {
     if (saiu) return; saiu = true;
-    G.timeline({ onComplete: () => { el.remove(); css.remove(); } })
+    G.timeline({ onComplete: () => { el.remove(); css.remove(); } }).timeScale(rapida ? 1.6 : 1)
       .to(n, { v: 100, duration: .35, ease: 'power1.out', onUpdate: pinta })
       .to([q('.pc'), q('.bx')], { opacity: 0, y: 10, duration: .22, ease: 'power2.in' }, '>.05')
       .to(fr, { x: i => px(i) * 2.6, y: i => py(i) * 1.9, rotation: '+=70', opacity: 0, duration: .45, ease: 'power2.in' }, '<')
@@ -50,8 +50,10 @@
   const tenta = () => { if (pronto && contou) sai(); };
   window.abriu = () => { pronto = true; tenta(); };
   setTimeout(() => { pronto = contou = true; sai(); }, 9000); // internet ruim: nunca prende na abertura
+  // nas próximas vezes a abertura passa mais rápida
+  let rapida = false; try { rapida = !!localStorage.getItem('barb_viu'); localStorage.setItem('barb_viu', '1'); } catch (e) {}
   const comeca = () => {
-    const t = G.timeline();
+    const t = G.timeline(); if (rapida) t.timeScale(1.8);
     t.to([q('.pc'), q('.bx')], { opacity: 1, duration: .3 }, .3)
       .to(n, { v: 90, duration: 1.6, ease: 'power1.inOut', onUpdate: pinta, onComplete: () => { contou = true; tenta(); } }, 0);
     G.set(fr, { xPercent: -50, yPercent: -50 });

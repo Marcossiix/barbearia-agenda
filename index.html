@@ -29,9 +29,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=36">
-<link rel="stylesheet" href="css/tema.css?v=36">
-<link rel="stylesheet" href="css/layout.css?v=36">
+<link rel="stylesheet" href="css/base.css?v=37">
+<link rel="stylesheet" href="css/tema.css?v=37">
+<link rel="stylesheet" href="css/layout.css?v=37">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -142,14 +142,14 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 </style>
 </head>
 <body>
-<script src="js/gsap.min.js?v=36"></script>
-<script src="js/abertura.js?v=36"></script>
+<script src="js/gsap.min.js?v=37"></script>
+<script src="js/abertura.js?v=37"></script>
 <main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=36"></script>
-<script src="js/arte.js?v=36"></script>
+<script src="js/comum.js?v=37"></script>
+<script src="js/arte.js?v=37"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -545,7 +545,12 @@ document.addEventListener('visibilitychange', async () => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 (async () => {
   try {
-    const s = await rpc('barb_public_shop', { p_slug: slug });
+    // abre com o que já está no aparelho e confere preços e fotos em seguida
+    let s = null; const kS = 'barb_loja_' + slug;
+    try { const g = JSON.parse(localStorage.getItem(kS) || 'null'); if (g && Date.now() - g.t < 30 * 864e5) s = g.s; } catch (e) {}
+    const nova = rpc('barb_public_shop', { p_slug: slug }).then(n => { try { n ? localStorage.setItem(kS, JSON.stringify({ t: Date.now(), s: n })) : localStorage.removeItem(kS); } catch (e) {} return n; });
+    if (s) nova.then(n => { if (n && JSON.stringify(n) !== JSON.stringify(st.shop)) { st.shop = n; if (window.podeAtualizar() && view !== 'perfil') V[view](); } }).catch(() => {});
+    else s = await nova;
     if (!s) { app.innerHTML = '<div class="pt"><h1>Link inválido</h1></div><p class="none">Confira o link com a barbearia.</p>'; return abriu(); }
     st.shop = s; document.title = `Agendar na ${s.name}`;
     cxId = new URLSearchParams(location.search).get('cancelar');
