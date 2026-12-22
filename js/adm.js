@@ -46,7 +46,10 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
   function wa() {
     const w = info.whats || {};
     body.innerHTML = `<p class="small" style="margin:0 0 12px">Evolution API que envia a confirmação e o lembrete. O QR code continua em Ajustes, WhatsApp.</p>` + F('wUrl', 'Endereço', w.url, 'inputmode="url"') + F('wIns', 'Instância', w.instancia) + F('wKey', 'Chave (vazio mantém a atual)', '', 'autocomplete="off"') +
-      `<p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="wSalva">Salvar conexão</button>`;
+      `<p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="wSalva">Salvar conexão</button>` +
+      `<div class="dc" style="margin-top:22px"><h3>Criar a conexão certa</h3><p style="margin:8px 0 14px">Cria uma instância nova no canal Baileys, que gera QR code e código, e já troca aqui no app. A chave geral é usada uma vez e não fica guardada.</p>` +
+      F('wNova', 'Nome da instância nova', 'VASCONCELLOS-BARBEARIA', 'maxlength="40" autocapitalize="characters" autocorrect="off" spellcheck="false"') + F('wGeral', 'Chave geral da Evolution', '', 'type="password" autocomplete="off"') +
+      `<p class="err" id="wErr" role="alert"></p><button type="button" class="btn full" id="wCria">Criar e conectar no app</button></div>`;
   }
   let copia = null;
   // conexão caiu no meio: espera e tenta de novo (zerar duas vezes dá no mesmo)
@@ -114,6 +117,15 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
         $('aCopia').onclick = ev => { ev.stopPropagation(); navigator.clipboard.writeText(u).then(() => toast('Link copiado'), () => toast('Segure o link para copiar')); };
       }
       else if (b.id === 'wSalva') { await rpc('barb_adm_whats', { p_token: token(), p_url: $('wUrl').value, p_instancia: $('wIns').value, p_chave: $('wKey').value }); $('wKey').value = ''; $('admErr').textContent = ''; toast('Conexão salva'); }
+      else if (b.id === 'wCria') {
+        const g = $('wGeral').value.trim(), er = $('wErr'); er.textContent = ''; if (!g) { er.textContent = 'Cole a chave geral da Evolution.'; return; }
+        b.disabled = true; b.textContent = 'Criando…';
+        let d; try { d = await (await fetch(SB_URL + '/functions/v1/barb-evo-criar', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ token: token(), nome: $('wNova').value.trim(), chave: g }) })).json(); } catch (e) { d = { error: 'Sem conexão com a internet. Tente de novo.' }; }
+        b.disabled = false; b.textContent = 'Criar e conectar no app';
+        if (!d.ok) { er.textContent = d.error || 'Não foi possível criar.'; return; }
+        info = await rpc('barb_adm_info', { p_token: token() }); toast('Instância criada. Agora conecte o número.');
+        document.querySelector('nav [data-v=aj]').click(); document.querySelector('[data-go=whats]').click(); $('waRe').click();
+      }
       else if (b.id === 'bFaz') await guardaCopia();
       else if (b.id === 'zVai') {
         const cli = !!($('zCli') && $('zCli').checked), txt = b.textContent; b.disabled = true; b.textContent = 'Apagando…';

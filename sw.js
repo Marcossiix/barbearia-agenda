@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir na hora (mesmo com internet ruim) + notificações
-const V = 38, C = 'agenda-v' + V, FIXO = 'agenda-fixo';
+const V = 39, C = 'agenda-v' + V, FIXO = 'agenda-fixo';
 const q = f => f + '?v=' + V;
 const SHELL = ['./', 'painel.html', ...['css/base.css', 'css/tema.css', 'css/layout.css', 'css/painel.css', 'js/gsap.min.js', 'js/abertura.js', 'js/comum.js', 'js/arte.js'].map(q), 'icons/logo-ouro.webp', 'icons/inicio3.webp', 'icons/emblema-96.png', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
