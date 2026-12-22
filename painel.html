@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=17">
+<link rel="stylesheet" href="css/base.css?v=18">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=17">
-<link rel="stylesheet" href="css/layout.css?v=17">
-<link rel="stylesheet" href="css/painel.css?v=17">
+<link rel="stylesheet" href="css/tema.css?v=18">
+<link rel="stylesheet" href="css/layout.css?v=18">
+<link rel="stylesheet" href="css/painel.css?v=18">
 </head>
 <body>
 
@@ -311,7 +311,7 @@ dialog[open]{animation:up .22s ease-out}
             <option value="0">Sem mínimo</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hora</option><option value="120">2 horas</option><option value="240">4 horas</option></select></div>
           <div class="field"><label for="c-cancel">Cliente pode cancelar até</label><select class="inp" id="c-cancel">
             <option value="30">30 min antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option><option value="180">3 horas antes</option><option value="360">6 horas antes</option><option value="720">12 horas antes</option><option value="1440">24 horas antes</option></select></div>
-          <div class="field"><label for="c-dias">Agenda aberta por</label><select class="inp" id="c-dias">
+          <div class="field" style="grid-column:1/-1"><label for="c-dias">Agenda aberta por</label><select class="inp" id="c-dias">
             <option value="7">7 dias</option><option value="14">14 dias</option><option value="21">21 dias</option><option value="30">30 dias</option><option value="60">60 dias</option></select></div>
         </div>
       </fieldset>
@@ -335,8 +335,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=17"></script>
-<script src="js/arte.js?v=17"></script>
+<script src="js/comum.js?v=18"></script>
+<script src="js/arte.js?v=18"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -370,7 +370,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=17'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=18'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
   setInterval(drawNow, 60000);
@@ -724,7 +724,7 @@ function renderMonth() {
   if (!sel) { $('calDay').innerHTML = '<p class="small">Toque num dia para ver quem marcou.</p>'; return; }
   const list = (byDay[sel] || []);
   $('calDay').innerHTML = `<h2>${esc(fmtRel(sel))}${fmtRel(sel) !== fmtLong(sel) ? ` <small class="small" style="font-family:var(--body);font-weight:500">${esc(fmtLong(sel))}</small>` : ''}</h2>` +
-    (list.length ? list.map(a => `<button class="row" data-id="${a.id}"><span class="t num">${hm(minOfDay(a.starts_at))}</span><span><span class="n">${esc(a.client_name)}</span><br><span class="s">${esc(a.service_nome)}${a.client_phone ? ' · ' + esc(phoneFmt(a.client_phone)) : ''}</span></span><span class="badge">${a.status === 'concluido' ? 'feito' : a.origem === 'link' ? 'pelo link' : ''}</span></button>`).join('')
+    (list.length ? list.map(a => `<button class="row" data-id="${a.id}"><span class="t num">${hm(minOfDay(a.starts_at))}</span><span><span class="n">${esc(a.client_name)}</span><br><span class="s">${esc(a.service_nome)}${a.client_phone ? '<br>' + esc(phoneFmt(a.client_phone)) : ''}</span></span><span class="badge">${a.status === 'concluido' ? 'feito' : a.origem === 'link' ? 'pelo link' : ''}</span></button>`).join('')
       : '<div class="closed" style="margin:0 0 10px">Ninguém marcou nesse dia.</div>') +
     `<button class="btn ghost full" id="calOpen" style="margin-top:6px">Abrir o dia na agenda</button>`;
 }

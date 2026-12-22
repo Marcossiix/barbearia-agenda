@@ -74,3 +74,13 @@ nav.pillnav.seis button[aria-current=page] span{padding:0 12px 0 6px}
 .svcset{scroll-margin-top:110px}
 .sega{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border-radius:99px;padding:4px;margin:4px 0 14px}.sega button{border:0;background:none;min-height:44px;border-radius:99px;color:var(--mute);font-weight:500;font-size:15px}.sega [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
 .dpe{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+/* alinhamento */
+.dnav,.mhead{display:grid!important;grid-template-columns:48px minmax(0,1fr) 48px!important;align-items:center;gap:8px}.dnav h1,.mhead h1{text-align:center!important;margin:0!important}.dnav .ib,.mhead .ib{width:48px;height:48px}
+.sega{margin-top:12px}
+.sw input,.wk input[type=checkbox]{margin-left:0!important}
+.catnav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.catnav button{width:100%;padding:0 8px}
+#c-planos .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#c-planos .chip{width:100%}
+.svcset,.plsum,.wastate,.liga,.nbox,.stats div,.pcard,.row{padding-left:16px!important;padding-right:16px!important}.plsum.svs{padding-left:8px!important}
+.logoset{display:grid!important;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:center}.logoset .btn{width:100%}
+.logoset img{width:140px!important}
+.shop b,.live{white-space:nowrap}@media(max-width:430px){.shop .live span{display:none}}@media(max-width:345px){.shop b{font-size:14px}}
