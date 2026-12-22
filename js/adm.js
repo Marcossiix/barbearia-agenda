@@ -5,7 +5,7 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
   nav.classList.add('seis');
   $('v-aj').insertAdjacentHTML('afterend', `<div class="view" id="v-adm"><div class="wrap pg"><h1>Administração</h1>
     <p class="mute" style="margin:0">Só o seu usuário vê esta aba.</p>
-    <div class="secnav" id="admnav">${[['serv', 'Serviços'], ['txt', 'Tela do cliente'], ['ace', 'Acessos'], ['wa', 'WhatsApp'], ['zer', 'Zerar dados']].map(([k, l], i) => `<button type="button" data-adm="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+    <div class="secnav" id="admnav">${[['serv', 'Serviços'], ['txt', 'Tela do cliente'], ['ace', 'Acessos'], ['wa', 'WhatsApp'], ['zer', 'Zerar agendamentos']].map(([k, l], i) => `<button type="button" data-adm="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
     <div id="admBody" style="margin-top:14px"></div></div></div>`);
   const body = $('admBody');
   let tab = 'serv', info = null, sv = [], aberto = -1;
@@ -53,12 +53,16 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
     body.innerHTML = '<p class="small">Contando o que existe hoje…</p>';
     try { copia = await rpc('barb_adm_copia', { p_token: token() }); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
     if (tab !== 'zer') return;
-    const li = (t, l) => `<li><span>${t}</span><b class="num">${(l || []).length}</b></li>`, tot = ['agendamentos', 'clientes', 'plano_mensal'].reduce((n, k) => n + (copia[k] || []).length, 0);
-    body.innerHTML = `<div class="dc"><h3>Vai apagar</h3><ul class="dleg" style="border:0;margin-top:6px;padding:0">${li('Agendamentos e histórico', copia.agendamentos)}${li('Clientes cadastrados', copia.clientes)}${li('Clientes no plano mensal', copia.plano_mensal)}</ul></div>
-      <div class="dc"><h3>Continua como está</h3><p style="margin-top:8px">Serviços, preços, fotos, planos, horários, logo, textos, WhatsApp e os acessos seu e do barbeiro.</p></div>
-      ${tot ? `<p class="small" style="margin:14px 0">Não dá para desfazer. Antes de apagar, uma cópia é baixada neste aparelho.</p>${F('zPal', 'Digite ZERAR para liberar o botão', '', 'autocomplete="off" autocapitalize="characters" maxlength="10"')}
-      <p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="zVai" disabled style="--gold-grad:#c8402f;color:#fff">Apagar todos os dados</button>` : '<div class="closed">Já está zerado. Pronto para entregar.</div>'}`;
-    if (tot) $('zPal').oninput = () => { $('zVai').disabled = $('zPal').value.trim().toUpperCase() !== 'ZERAR'; };
+    const ag = (copia.agendamentos || []).length, cl = (copia.clientes || []).length, pl = (copia.plano_mensal || []).length;
+    body.innerHTML = `<div class="dc"><h3>Zerar agendamentos</h3><p class="gr num">${ag}</p><p>${ag === 1 ? 'agendamento, contando' : 'agendamentos, contando'} o histórico e os números do Dashboard</p></div>
+      <div class="dc"><h3>Continua como está</h3><p style="margin-top:8px">Preços, serviços, fotos, planos, horários, clientes, logo, textos, WhatsApp e acessos.</p></div>
+      ${ag || cl || pl ? `${cl || pl ? `<label class="planbox" style="display:flex;gap:12px;align-items:center;margin:14px 0"><input type="checkbox" id="zCli" style="width:22px;height:22px;flex:none;accent-color:#f5b01b"><span>Apagar também os clientes de teste<small style="display:block;opacity:.7">${cl} na aba Clientes, ${pl} no plano mensal</small></span></label>` : ''}
+      <p class="small" style="margin:14px 0">Não dá para desfazer. Antes de apagar, uma cópia é baixada neste aparelho.</p>${F('zPal', 'Digite ZERAR para liberar o botão', '', 'autocomplete="off" autocapitalize="characters" maxlength="10"')}
+      <p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="zVai" disabled style="--gold-grad:#c8402f;color:#fff">Zerar agendamentos</button>` : '<div class="closed">Já está zerado. Pronto para entregar.</div>'}`;
+    if (!$('zPal')) return;
+    const comCli = () => !!($('zCli') && $('zCli').checked);
+    const conf = () => { $('zVai').disabled = $('zPal').value.trim().toUpperCase() !== 'ZERAR' || !(ag || comCli()); $('zVai').textContent = comCli() ? 'Zerar agendamentos e clientes' : 'Zerar agendamentos'; };
+    $('zPal').oninput = conf; if ($('zCli')) $('zCli').onchange = conf;
   }
   const draw = () => ({ serv, txt, ace, wa, zer })[tab]();
   async function abre() {
@@ -92,13 +96,13 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
       }
       else if (b.id === 'wSalva') { await rpc('barb_adm_whats', { p_token: token(), p_url: $('wUrl').value, p_instancia: $('wIns').value, p_chave: $('wKey').value }); $('wKey').value = ''; $('admErr').textContent = ''; toast('Conexão salva'); }
       else if (b.id === 'zVai') {
-        b.disabled = true; b.textContent = 'Apagando…';
+        const cli = !!($('zCli') && $('zCli').checked), txt = b.textContent; b.disabled = true; b.textContent = 'Apagando…';
         try {
           copia = await rpc('barb_adm_copia', { p_token: token() });
           const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 2)], { type: 'application/json' })); a.download = `copia-barbearia-${new Date().toISOString().slice(0, 10)}.json`; document.body.append(a); a.click(); a.remove();
-          const r = await rpc('barb_adm_zerar', { p_token: token(), p_palavra: $('zPal').value });
-          toast(`Tudo zerado: ${r.agendamentos} agendamentos e ${r.clientes} clientes apagados`); await zer(); document.dispatchEvent(new Event('visibilitychange'));
-        } catch (er) { b.disabled = false; b.textContent = 'Apagar todos os dados'; throw er; }
+          const r = await rpc('barb_adm_zerar', { p_token: token(), p_palavra: $('zPal').value, p_clientes: cli });
+          toast(`Agenda zerada: ${r.agendamentos} agendamentos${cli ? ` e ${r.clientes} clientes` : ''} apagados`); await zer(); document.dispatchEvent(new Event('visibilitychange'));
+        } catch (er) { b.disabled = false; b.textContent = txt; throw er; }
       }
     } catch (er) { falha(er); }
   };
