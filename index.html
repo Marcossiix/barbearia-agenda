@@ -27,9 +27,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=24">
-<link rel="stylesheet" href="css/tema.css?v=24">
-<link rel="stylesheet" href="css/layout.css?v=24">
+<link rel="stylesheet" href="css/base.css?v=25">
+<link rel="stylesheet" href="css/tema.css?v=25">
+<link rel="stylesheet" href="css/layout.css?v=25">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -144,8 +144,8 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=24"></script>
-<script src="js/arte.js?v=24"></script>
+<script src="js/comum.js?v=25"></script>
+<script src="js/arte.js?v=25"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -303,7 +303,9 @@ function openForm(msg) {
       <div class="field"><label for="ph">Telefone (WhatsApp) com DDD</label><input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
       <div id="planArea"></div><p class="err" id="err" role="alert">${esc(msg || '')}</p>
       <button class="btn full" id="go">Confirmar horário</button></form>`;
-  $('nm').value = m.n || ''; $('sn').value = m.s || ''; $('ph').value = m.p || '';
+  // quem entrou com o telefone marca com o mesmo telefone
+  const lt = store('barb_tel'), igual = !lt || (m.p || '').replace(/\D/g, '') === lt;
+  $('nm').value = (igual && m.n) || store('barb_nome') || ''; $('sn').value = (igual && m.s) || ''; $('ph').value = lt ? phoneFmt(lt) : m.p || '';
   maskPhone($('ph')); $('ph').addEventListener('input', checkPlan); st.plano = false; checkPlan();
   $('f').onsubmit = confirmBook;
   dlg.showModal();
@@ -377,7 +379,7 @@ V.planos = () => {
 V.perfil = () => { const t = store('barb_tel'); if (t) openArea(t); else login(); };
 function login(msg) {
   put(`<div class="hi" style="min-height:calc(100dvh - 110px);padding-inline:0"><img src="${logo()}" alt="${esc(st.shop.name)}">
-    <h1 style="font-size:32px;margin-top:18px">Entre na sua conta</h1><p style="margin-bottom:18px">Use o telefone que você informa ao marcar. Não precisa de senha.</p>
+    <h1 style="font-size:32px;margin-top:18px">Entre na sua conta</h1><p style="margin-bottom:18px">Use o telefone cadastrado na barbearia. Não precisa de senha.</p>
     <form id="cl" novalidate style="position:relative"><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
     <p class="err" id="clErr" role="alert">${esc(msg || '')}</p><button class="btn full">Entrar</button><button type="button" class="lnk" data-nav="home">Primeira vez? <b>Marcar um horário</b></button></form></div>`, 'perfil');
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
@@ -408,7 +410,7 @@ async function openArea(phone) {
   let r;
   try { r = await rpc('barb_client_dashboard', { p_slug: slug, p_phone: phone }); }
   catch (e) { if (view === 'perfil') login(e.message); return; }
-  store('barb_tel', phone);
+  store('barb_tel', phone); store('barb_nome', r.nome || null);
   if (view !== 'perfil') return;
   const px = r.proximos || [], nx = px[0], pl = r.plano;
   put(title('Olá, ' + r.nome) + `<div class="tk">${nx ? `<p class="mute" style="margin:0 0 6px">Próximo horário</p><div class="when num">${hm(minOfDay(nx.starts_at))}</div><div class="day">${esc(fmtRel(dateOf(nx.starts_at)))}</div><p class="mute" style="margin:2px 0 0">${esc(nx.servico)}${nx.plano ? ', pelo plano' : ''}</p>` : '<b>Você não tem horário marcado.</b>'}
@@ -469,7 +471,7 @@ document.addEventListener('click', async ev => {
   else if (b.id === 'retry') { delete st.busy[st.date]; V.book(); loadBusy(st.date, true); }
   else if (b.id === 'next') openForm();
   else if (b.id === 'ics') ics();
-  else if (b.id === 'clOut') { store('barb_tel', null); store('barb_cli', null); store('barb_meus', null); st.next = []; go('oi'); }
+  else if (b.id === 'clOut') { store('barb_tel', null); store('barb_nome', null); store('barb_cli', null); store('barb_meus', null); st.next = []; go('oi'); }
   else if (b.id === 'doCancel') {
     if (!D.c) { D.c = 1; b.textContent = 'Toque de novo para confirmar'; return; }
     b.disabled = true;

@@ -92,3 +92,5 @@ nav.pillnav.seis button[aria-current=page] span{padding:0 12px 0 6px}
 .card2{border-radius:15px;overflow:hidden;background:#02493b}.card2 img{display:block;width:100%}.card2 div{padding:10px 12px}.card2 b{display:block;font-weight:600}.card2 span{font-size:14px;color:#a9c6bf}
 textarea.inp{height:auto;padding:14px 16px;line-height:1.45;resize:vertical;border-radius:20px}
 @media(min-width:760px){.linkgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}}
+.sugs{display:grid;gap:6px}.sugs:not(:empty){margin-top:8px}.sugs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:9px 16px;border:0;border-radius:16px;background:rgba(255,255,255,.07);color:var(--ink);text-align:left}.sugs b{font-weight:600}.sugs span{font-size:14px;color:var(--mute)}
+#v-cli .pcard .tag-plano{vertical-align:2px;margin-left:4px}@media(min-width:760px){.clig{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}.clig .pcard{width:100%}}

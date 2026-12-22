@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=24">
+<link rel="stylesheet" href="css/base.css?v=25">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=24">
-<link rel="stylesheet" href="css/layout.css?v=24">
-<link rel="stylesheet" href="css/painel.css?v=24">
+<link rel="stylesheet" href="css/tema.css?v=25">
+<link rel="stylesheet" href="css/layout.css?v=25">
+<link rel="stylesheet" href="css/painel.css?v=25">
 </head>
 <body>
 
@@ -215,7 +215,16 @@ dialog[open]{animation:up .22s ease-out}
   </div></div>
 
   <!-- PLANOS -->
+  <div class="view" id="v-cli"><div class="wrap pg">
+    <div class="sega"><button data-ir="cli" aria-pressed="true">Clientes</button><button data-ir="planos" aria-pressed="false">Plano mensal</button></div>
+    <h1>Clientes</h1>
+    <p class="mute" style="margin:0 0 14px">Quem marca pelo link entra aqui sozinho. Toque em um cliente para marcar horário ou colocar no plano.</p>
+    <button class="btn full" id="addCli">Cadastrar cliente</button>
+    <div style="margin:14px 0 4px"><input class="inp" id="cliBusca" placeholder="Buscar por nome ou telefone" aria-label="Buscar cliente"></div>
+    <div id="cliList" style="margin-top:10px"></div>
+  </div></div>
   <div class="view" id="v-planos"><div class="wrap pg">
+    <div class="sega"><button data-ir="cli" aria-pressed="false">Clientes</button><button data-ir="planos" aria-pressed="true">Plano mensal</button></div>
     <h1>Clientes do plano</h1>
     <p class="mute" style="margin:0 0 14px">Cadastre quem paga o plano mensal. Quando o cliente marcar pelo link com esse telefone, a opção do plano aparece para ele. O contador mostra quantos cortes já foram usados no mês.</p>
     <button class="btn full" id="addAss">Cadastrar cliente do plano</button>
@@ -280,7 +289,7 @@ dialog[open]{animation:up .22s ease-out}
         <label class="liga" style="margin-top:10px"><span><b>Confirmação automática</b><small id="cfTxt"></small></span><input type="checkbox" role="switch" data-confirma></label>
         <div id="waConnect" hidden>
           <div class="two" style="margin-top:12px"><button type="button" class="btn" id="waQr">Conectar com QR code</button><button type="button" class="btn ghost" id="waPair">Conectar com código</button></div>
-          <div class="field" style="margin-top:12px"><label for="waNum">Número do WhatsApp da barbearia (para conectar com código)</label><input class="inp" id="waNum" type="tel" inputmode="tel" placeholder="(21) 97495-9714"></div>
+          <div class="field" style="margin-top:12px"><label for="waNum">Número do WhatsApp da barbearia (para conectar com código)</label><input class="inp" id="waNum" type="tel" inputmode="tel" placeholder="(21) 98355-8696"></div>
         </div>
         <div class="two" style="margin-top:12px"><button type="button" class="btn ghost" id="waTest" hidden>Enviar teste</button><button type="button" class="btn warn" id="waOff" hidden>Desconectar</button></div>
         <div id="waOut" style="margin-top:12px"></div>
@@ -329,7 +338,7 @@ dialog[open]{animation:up .22s ease-out}
   <nav class="pillnav" aria-label="Menu">
     <button data-v="res" aria-label="Início" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"/><path d="M9.500 20v-6h5v6"/></svg></i><span>Início</span></button>
     <button data-v="cal" aria-label="Calendário"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></i><span>Calendário</span></button>
-    <button data-v="planos" aria-label="Planos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></i><span>Planos</span></button>
+    <button data-v="cli" aria-label="Clientes"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20c.7-3.800 3.200-5.500 6.500-5.500s5.800 1.700 6.500 5.500M15.500 4.700a3.600 3.600 0 0 1 0 6.600M18 14.900c2 .8 3.200 2.500 3.600 5.100"/></svg></i><span>Clientes</span></button>
     <button data-v="link" aria-label="Link"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></i><span>Link</span></button>
     <button data-v="aj" aria-label="Ajustes"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/></svg></i><span>Ajustes</span></button>
   </nav>
@@ -340,8 +349,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=24"></script>
-<script src="js/arte.js?v=24"></script>
+<script src="js/comum.js?v=25"></script>
+<script src="js/arte.js?v=25"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -375,7 +384,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=24'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=25'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
   goView(volta && $('v-' + volta) ? volta : 'res');
@@ -577,7 +586,7 @@ function planBlock(a) {
 }
 
 /* ---------- folha: novo ---------- */
-function openNew(date, m) {
+function openNew(date, m, cli) {
   const svcs = shop.services;
   let tipo = svcs[0].id, dur = svcs[0].reserva;
   const durs = () => { const s = svcOf(tipo); return s ? Array.from({ length: (s.max - s.min) / 5 + 1 }, (_, i) => s.min + i * 5) : [30, 60, 90, 120, 180, 240]; };
@@ -589,22 +598,32 @@ function openNew(date, m) {
   };
   $('sheetBody').innerHTML = `<div class="grab"></div><h2>Marcar horário</h2><p class="meta">Para cliente que chegou ou ligou. Bloquear serve para folga ou compromisso.</p>
     <form id="nf" novalidate>
-      <div class="sec"><div class="chips" id="nchips"></div></div>
+      <div id="ncli"><div class="field"><label for="nn">Nome do cliente</label><input class="inp" id="nn" maxlength="60" autocomplete="off" placeholder="Digite para achar um cadastrado" value="${esc(cli ? cli.nome : '')}"><div class="sugs" id="nns"></div></div>
+        <div class="field"><label for="np">WhatsApp (opcional)</label><input class="inp" id="np" type="tel" inputmode="tel" autocomplete="off" value="${esc(cli ? phoneFmt(cli.telefone) : '')}"></div><div id="nplano"></div></div>
+      <div class="sec"><p>Serviço</p><div class="chips" id="nchips"></div></div>
       <div class="sec"><p>Tempo na agenda</p><div class="chips" id="ndur"></div></div>
       <div class="sec grid2"><div class="field"><label for="nd">Dia</label><input class="inp" type="date" id="nd" value="${date}"></div>
         <div class="field"><label for="nt">Hora</label><input class="inp" type="time" id="nt" step="300" value="${hm(Math.max(0, Math.min(m, 1435)))}"></div></div>
-      <div id="ncli"><div class="field"><label for="nn">Nome do cliente</label><input class="inp" id="nn" maxlength="60" autocomplete="off"></div>
-        <div class="field"><label for="np">WhatsApp (opcional)</label><input class="inp" id="np" type="tel" inputmode="tel"></div></div>
       <div class="field"><label for="no">Observação (opcional)</label><input class="inp" id="no" maxlength="140"></div>
       <p class="err" id="nerr"></p>
       <button class="btn full">Salvar horário</button>
     </form>`;
-  draw(); maskPhone($('np'));
+  // se o telefone é de um cliente do plano, já oferece contar no plano
+  let usar = true;
+  const doPlano = () => { const d = $('np').value.replace(/\D/g, ''), c = cliList.find(x => x.telefone === d); return c && c.plano && c.plano.ativo ? c : null; };
+  const drawPlano = () => {
+    const c = doPlano(), pl = c && planoOf(c.plano.plano_id); if (!pl || tipo === 'bloqueio') { $('nplano').innerHTML = ''; return; }
+    const cobre = (pl.cobre || []).includes(tipo), cheio = c.plano.usados >= pl.limite;
+    $('nplano').innerHTML = `<div class="planbox">${cobre && !cheio ? `<label><input type="checkbox" id="npl" ${usar ? 'checked' : ''}><span>Contar no plano<small>${esc(pl.nome)}: ${c.plano.usados} de ${pl.limite} usados este mês</small></span></label>` : `<span class="tag-plano">Cliente do plano</span><p class="small" style="margin:8px 0 0">${cobre ? `Já usou os ${pl.limite} deste mês. Este será cobrado normalmente.` : 'O plano dele não cobre este serviço. Será cobrado normalmente.'}</p>`}</div>`;
+    if ($('npl')) $('npl').onchange = e => { usar = e.target.checked; };
+  };
+  draw(); maskPhone($('np')); $('np').addEventListener('input', drawPlano);
+  sugere($('nn'), $('nns'), c => { $('nn').value = c.nome; $('np').value = phoneFmt(c.telefone); drawPlano(); }); drawPlano();
   const sh = $('sheet'); sh.showModal();
   sh.onclick = e => {
     if (e.target === sh) return sh.close();
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.tp) { tipo = b.dataset.tp; const s = svcOf(tipo); dur = s ? s.reserva : 60; draw(); }
+    if (b.dataset.tp) { tipo = b.dataset.tp; const s = svcOf(tipo); dur = s ? s.reserva : 60; draw(); drawPlano(); }
     else if (b.dataset.du) { dur = +b.dataset.du; draw(); }
   };
   $('nf').onsubmit = async e => {
@@ -613,8 +632,10 @@ function openNew(date, m) {
     if (!d || !t) return $('nerr').textContent = 'Escolha o dia e a hora.';
     if (tipo !== 'bloqueio' && n.length < 2) return $('nerr').textContent = 'Escreva o nome do cliente.';
     try {
-      await rpc('barb_admin_add', { p_token: TOKEN, p_service: tipo, p_start: isoAt(d, toMin(t)), p_minutes: dur, p_name: n, p_phone: $('np').value, p_notes: $('no').value });
-      sh.close(); toast(tipo === 'bloqueio' ? 'Horário bloqueado' : 'Horário salvo');
+      const noPlano = $('npl') && $('npl').checked;
+      const nv = await rpc('barb_admin_add', { p_token: TOKEN, p_service: tipo, p_start: isoAt(d, toMin(t)), p_minutes: dur, p_name: n, p_phone: $('np').value, p_notes: $('no').value });
+      let av = ''; if (noPlano && nv && nv.id) { try { await rpc('barb_admin_usar_plano', { p_token: TOKEN, p_appt: nv.id, p_usar: true }); av = ' e contado no plano'; } catch (er) { av = ', mas não contou no plano: ' + er.message; } }
+      sh.close(); toast(tipo === 'bloqueio' ? 'Horário bloqueado' : 'Horário salvo' + av);
       if (d !== day) day = d;
       refresh();
     } catch (er) { $('nerr').textContent = er.message; }
@@ -746,6 +767,74 @@ $('mNext').onclick = () => { month = addDays(month + '-01', 32).slice(0, 7); loa
 /* ---------- clientes do plano ---------- */
 let assList = [];
 const planoOf = id => (shop.planos || []).find(p => p.id === id);
+/* ---------- clientes cadastrados ---------- */
+let cliList = [];
+const semAc = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+const achaCli = q => { const n = semAc(q), d = n.replace(/\D/g, ''); return cliList.filter(c => !n || semAc(c.nome).includes(n) || (d.length > 2 && c.telefone.includes(d))); };
+const planoTxt = c => { const pl = c.plano && planoOf(c.plano.plano_id); return pl ? `${pl.nome}, ${c.plano.usados} de ${pl.limite} no mês${c.plano.ativo ? '' : ', pausado'}` : ''; };
+const dm = d => `${d.slice(8)}/${d.slice(5, 7)}`;
+async function loadCli() {
+  try { const l = await rpc('barb_admin_clientes', { p_token: TOKEN }); cliList = Array.isArray(l) ? l : []; } catch (e) { toast(e.message); }
+  renderCli();
+}
+function renderCli() {
+  const l = achaCli($('cliBusca').value), np = cliList.filter(c => c.plano && c.plano.ativo).length;
+  if (!cliList.length) { $('cliList').innerHTML = '<div class="closed">Nenhum cliente ainda. Cadastre o primeiro ou espere alguém marcar pelo link.</div>'; return; }
+  if (!l.length) { $('cliList').innerHTML = '<div class="closed">Ninguém encontrado com essa busca.</div>'; return; }
+  $('cliList').innerHTML = `<p class="small" style="margin:0 0 10px">${cliList.length} ${cliList.length === 1 ? 'cliente' : 'clientes'}, ${np} no plano</p><div class="clig">` + l.map(c => `<button class="pcard" data-cli="${c.id}"><span class="who"><span class="n">${esc(c.nome)}</span>${c.plano ? ' <span class="tag-plano">Plano</span>' : ''}<br><span class="s">${esc(phoneFmt(c.telefone))}<br>${c.plano ? esc(planoTxt(c)) : c.ultimo ? `Último corte em ${dm(c.ultimo)}` : 'Ainda não cortou'}</span></span><span class="use num">${c.total}<small>${c.total === 1 ? 'corte' : 'cortes'}</small></span></button>`).join('') + '</div>';
+}
+$('cliBusca').addEventListener('input', renderCli);
+$('addCli').onclick = () => openCli(null);
+$('cliList').addEventListener('click', e => { const b = e.target.closest('[data-cli]'); if (b) openCli(cliList.find(c => c.id === b.dataset.cli)); });
+function openCli(c) {
+  $('sheetBody').innerHTML = `<div class="grab"></div><h2>${c ? esc(c.nome) : 'Novo cliente'}</h2>
+    ${c ? `<div class="dtres" style="margin:12px 0 0"><div><b class="num">${c.mes}</b><span>este mês</span></div><div><b class="num">${c.total}</b><span>no total</span></div><div><b class="num">${c.ultimo ? dm(c.ultimo) : '–'}</b><span>último</span></div></div>
+    ${c.proximo ? `<p style="margin:14px 0 0">Próximo horário: <b class="num">${esc(fmtRel(dateOf(c.proximo)).toLowerCase())} às ${hm(minOfDay(c.proximo))}</b></p>` : ''}
+    <div class="stack" style="margin:16px 0 0"><button type="button" class="btn full" data-fz="marcar">Marcar horário</button>
+      ${c.plano ? `<div class="planbox" style="margin:0"><span class="tag-plano">Cliente do plano</span><p style="margin:8px 0 10px;font-weight:600">${esc(planoTxt(c))}</p><button type="button" class="btn ghost full" data-fz="plano">Ver ou mudar o plano</button></div>` : '<button type="button" class="btn ghost full" data-fz="plano">Colocar no plano mensal</button>'}
+      <a class="btn wa full" target="_blank" rel="noopener" href="${waLink(c.telefone, `Olá, ${c.nome.split(' ')[0]}! Agora você marca seu horário na ${shop.name} pelo app.\n\nEm "Entrar com o telefone", use este número: ${phoneFmt(c.telefone)}${c.plano ? '\nSeu plano mensal já está liberado.' : ''}\n\n${pubUrl()}`)}">Enviar o app no WhatsApp</a></div>
+    <div class="dh"><h2>Dados</h2></div>` : '<p class="meta">Depois de cadastrar, é só escolher o nome dele na hora de marcar.</p>'}
+    <form id="kf" novalidate>
+      <div class="field"><label for="kn">Nome e sobrenome</label><input class="inp" id="kn" maxlength="60" autocomplete="off" value="${esc(c ? c.nome : '')}"></div>
+      <div class="field"><label for="kt">Telefone (WhatsApp) com DDD</label><input class="inp" id="kt" type="tel" inputmode="tel" autocomplete="off" value="${esc(c ? phoneFmt(c.telefone) : '')}"><span class="small" style="margin-top:6px;display:block">É com este número que o cliente entra no app.${c ? ' Se mudar aqui, ele passa a entrar com o novo.' : ''}</span></div>
+      <div class="field"><label for="ko">Observação (só você vê)</label><input class="inp" id="ko" maxlength="200" autocomplete="off" value="${esc(c && c.obs || '')}"></div>
+      <p class="err" id="kerr" role="alert"></p>
+      <button class="btn ${c ? 'ghost ' : ''}full">${c ? 'Salvar dados' : 'Cadastrar cliente'}</button>
+      ${c ? '<button type="button" class="btn warn full" data-fz="tirar" style="margin-top:10px">Tirar da lista</button>' : '<button type="button" class="btn ghost full" data-fz="cadplano" style="margin-top:10px">Cadastrar e colocar no plano</button>'}
+    </form>`;
+  maskPhone($('kt'));
+  const sh = $('sheet'); if (!sh.open) sh.showModal(); sh.scrollTop = 0;
+  const salva = async () => {
+    const d = $('kt').value.replace(/\D/g, ''), n = $('kn').value.trim();
+    if (n.length < 2) throw new Error('Escreva o nome do cliente.');
+    if (!foneOk(d)) throw new Error('Confira o telefone: DDD e número, como (21) 99999-9999.');
+    await rpc('barb_admin_cliente_save', { p_token: TOKEN, p_id: c ? c.id : null, p_nome: n, p_tel: d, p_obs: $('ko').value });
+    return { nome: n, telefone: d };
+  };
+  sh.onclick = async e => {
+    if (e.target === sh) return sh.close();
+    const b = e.target.closest('[data-fz]'); if (!b) return; const f = b.dataset.fz;
+    try {
+      if (f === 'marcar') { sh.close(); openNew(todaySP(), Math.ceil(nowMin() / 10) * 10, c); }
+      else if (f === 'plano') { if (c.plano) await loadAss(); sh.close(); openAss(c.plano ? assList.find(a => a.id === c.plano.id) : null, c); }
+      else if (f === 'cadplano') { b.disabled = true; const n = await salva(); sh.close(); loadCli(); openAss(null, n); }
+      else if (f === 'tirar') { if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Toque de novo para tirar'; return; } await rpc('barb_admin_cliente_tirar', { p_token: TOKEN, p_id: c.id }); sh.close(); toast('Cliente tirado da lista'); loadCli(); }
+    } catch (er) { b.disabled = false; $('kerr').textContent = er.message; $('kerr').scrollIntoView({ block: 'center' }); }
+  };
+  $('kf').onsubmit = async e => { e.preventDefault(); try { await salva(); sh.close(); toast(c ? 'Dados salvos' : 'Cliente cadastrado'); loadCli(); refresh(); } catch (er) { $('kerr').textContent = er.message; } };
+}
+/* sugestões de clientes cadastrados enquanto digita o nome */
+function sugere(inp, box, pega, filtro) {
+  const des = () => {
+    const l = achaCli(inp.value).filter(filtro || (() => true)).slice(0, 5);
+    box.innerHTML = document.activeElement === inp && l.length ? l.map(c => `<button type="button" data-sug="${c.id}"><b>${esc(c.nome)}</b><span>${esc(phoneFmt(c.telefone))}${c.plano ? ', cliente do plano' : ''}</span></button>`).join('') : '';
+  };
+  inp.addEventListener('input', des); inp.addEventListener('focus', des); inp.addEventListener('blur', () => setTimeout(() => { box.innerHTML = ''; }, 250));
+  box.addEventListener('pointerdown', e => e.preventDefault());
+  box.addEventListener('click', e => { const b = e.target.closest('[data-sug]'); if (b) { e.stopPropagation(); box.innerHTML = ''; inp.blur(); pega(cliList.find(c => c.id === b.dataset.sug)); } });
+  rpc('barb_admin_clientes', { p_token: TOKEN }).then(l => { cliList = Array.isArray(l) ? l : []; if (box.isConnected) des(); }).catch(() => {});
+}
+
 async function loadAss() {
   try { assList = await rpc('barb_admin_assinantes', { p_token: TOKEN }); } catch (e) { toast(e.message); }
   renderAss();
@@ -767,17 +856,18 @@ function renderAss() {
 $('assBusca').addEventListener('input', renderAss);
 $('assList').addEventListener('click', e => { const b = e.target.closest('[data-ass]'); if (b) openAss(assList.find(a => a.id === b.dataset.ass)); });
 $('addAss').onclick = () => openAss(null);
-function openAss(a) {
+function openAss(a, pre) {
   const planos = shop.planos || [];
   if (!planos.length) { toast('Cadastre um plano em Ajustes primeiro'); return; }
   let plano = a ? a.plano_id : planos[0].id, ativo = a ? a.ativo : true;
-  const parts = a ? a.nome.split(' ') : [];
+  const parts = a ? a.nome.split(' ') : pre ? pre.nome.split(' ') : [];
   $('sheetBody').innerHTML = `<div class="grab"></div><h2>${a ? 'Cliente do plano' : 'Novo cliente do plano'}</h2>
-    <p class="meta">O telefone precisa ser o mesmo que o cliente vai usar para marcar pelo link.</p>
+    <p class="meta">O telefone é o mesmo que o cliente usa para entrar no app e marcar.</p>
     <form id="af" novalidate>
+      ${a || pre ? '' : '<div class="field"><label for="aq">Escolher um cliente já cadastrado</label><input class="inp" id="aq" autocomplete="off" placeholder="Digite o nome ou o telefone"><div class="sugs" id="aqs"></div></div>'}
       <div class="grid2"><div class="field"><label for="an">Nome</label><input class="inp" id="an" maxlength="30" value="${esc(parts[0] || '')}"></div>
         <div class="field"><label for="as">Sobrenome</label><input class="inp" id="as" maxlength="30" value="${esc(parts.slice(1).join(' '))}"></div></div>
-      <div class="field"><label for="at">Telefone (WhatsApp) com DDD</label><input class="inp" id="at" type="tel" inputmode="tel" value="${esc(a ? phoneFmt(a.telefone) : '')}"></div>
+      <div class="field"><label for="at">Telefone (WhatsApp) com DDD</label><input class="inp" id="at" type="tel" inputmode="tel" value="${esc(a ? phoneFmt(a.telefone) : pre ? phoneFmt(pre.telefone) : '')}"></div>
       <div class="sec"><p>Plano</p><div class="chips" id="apl"></div></div>
       <div class="field" style="margin-top:14px"><label for="apr">Preço para este cliente (R$ por mês)</label>
         <input class="inp" id="apr" inputmode="decimal" value="${a && a.preco != null ? String(a.preco).replace('.', ',') : ''}" placeholder="">
@@ -794,6 +884,7 @@ function openAss(a) {
     $('aprHint').textContent = 'Deixe vazio para cobrar o preço normal do plano.';
   };
   drawPl(); maskPhone($('at'));
+  if ($('aq')) sugere($('aq'), $('aqs'), c => { const n = c.nome.split(' '); $('an').value = n[0]; $('as').value = n.slice(1).join(' '); $('at').value = phoneFmt(c.telefone); $('aq').value = ''; }, c => !c.plano);
   const sh = $('sheet'); sh.showModal();
   sh.onclick = async e => {
     if (e.target === sh) return sh.close();
@@ -801,7 +892,7 @@ function openAss(a) {
     if (b.dataset.pl) { plano = b.dataset.pl; drawPl(); return; }
     if (b.id === 'adel') {
       if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Toque de novo para remover'; return; }
-      try { await rpc('barb_admin_assinante_del', { p_token: TOKEN, p_id: a.id }); sh.close(); toast('Cliente removido do plano'); loadAss(); } catch (er) { $('aerr2').textContent = er.message; }
+      try { await rpc('barb_admin_assinante_del', { p_token: TOKEN, p_id: a.id }); sh.close(); toast('Cliente removido do plano'); loadAss(); loadCli(); } catch (er) { $('aerr2').textContent = er.message; }
     }
   };
   $('af').onsubmit = async e => {
@@ -811,7 +902,7 @@ function openAss(a) {
     try {
       const pv = $('apr').value.replace(/[^\d,.]/g, '').replace(/\.(?=\d{3})/g, '').replace(',', '.');
       await rpc('barb_admin_assinante_save', { p_token: TOKEN, p_id: a ? a.id : null, p_nome: nome, p_tel: $('at').value, p_plano: plano, p_ativo: a ? $('aat').checked : true, p_preco: pv === '' ? null : Number(pv) });
-      sh.close(); toast(a ? 'Cliente atualizado' : 'Cliente cadastrado no plano'); loadAss(); refresh();
+      sh.close(); toast(a ? 'Cliente atualizado' : 'Cliente cadastrado no plano'); loadAss(); loadCli(); refresh();
     } catch (er) { $('aerr2').textContent = er.message; }
   };
 }
@@ -1106,11 +1197,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'
 /* ---------- navegação ---------- */
 function goView(v) {
   if (typeof sujo !== 'undefined') sujo = false;
-  document.querySelectorAll('nav button').forEach(x => { if (x.dataset.v === (v === 'agenda' ? 'res' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav button').forEach(x => { if (x.dataset.v === ({ agenda: 'res', planos: 'cli' }[v] || v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
   if (v === 'aj') fillCfg();
   if (v === 'cal') { calSel = calSel || todaySP(); loadMonth(); }
   if (v === 'planos') loadAss();
+  if (v === 'cli') loadCli();
   if (v === 'res') loadRes();
   if (v === 'adm' && abreAdm) abreAdm();
   scrollTo(0, 0);
