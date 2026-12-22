@@ -24,9 +24,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .sh{padding:10px 20px calc(22px + env(safe-area-inset-bottom))}
 .sh .meta{color:var(--mute);margin:4px 0 16px}
 .grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 14px}
-/* salão ao fundo, 10% de visibilidade; a logo se mistura para não formar um quadrado preto */
+/* foto ao fundo, em preto e branco e quase preta; a logo se mistura para não formar um quadrado preto */
 .hi,.login{position:relative}
-.hi::before,.login::before{content:"";position:fixed;inset:0;background:url(../icons/salao.svg) center/cover no-repeat;opacity:.1;pointer-events:none}
+.hi::before,.login::before{content:"";position:fixed;inset:0;background:url(../icons/inicio2.webp) 44% 50%/cover no-repeat;filter:grayscale(1);opacity:.2;pointer-events:none}
 .login .box{position:relative}
 .hi img,.login .brand{mix-blend-mode:lighten}
 
@@ -58,3 +58,4 @@ legend{padding:0}
 /* o algarismo tem folga própria: encosta o número grande na mesma linha do texto */
 .tk .when,#pop .when{margin-left:-.065em}.dc .gr{margin-left:-.04em}
 .info>div{padding-left:20px!important;padding-right:20px!important}
+.hi h1,.login .lt{font-weight:800!important}.hi>p,.login .lt+p{font-weight:700;color:#ece7da!important}

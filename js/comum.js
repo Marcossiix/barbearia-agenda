@@ -165,12 +165,29 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); convInst = e;
 addEventListener('appinstalled', () => { convInst = null; document.querySelectorAll('[data-inst]').forEach(b => { b.hidden = true; }); });
 const ehIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const btInstalar = () => isStandalone() ? '' : `<button type="button" class="inst" data-inst><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 7v7M9 11.500l3 3 3-3"/></svg>Instalar na tela inicial</button>`;
+const ehAndroid = () => /Android/i.test(navigator.userAgent);
+const dentroDeApp = () => /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+async function pedeInst() { const c = convInst; convInst = null; try { localStorage.setItem('barb_inst', '1'); } catch (e) {} try { await c.prompt(); await c.userChoice; } catch (e) { convInst = c; } }
+// Android: na primeira vez que a pessoa arrasta para começar, a janela de instalar do próprio celular já abre
+function ofereceInst() {
+  let ja = null; try { ja = localStorage.getItem('barb_inst'); } catch (e) {}
+  if (ehAndroid() && convInst && !ja && !isStandalone()) pedeInst();
+}
 async function instalar() {
-  if (convInst) { const c = convInst; convInst = null; c.prompt(); try { await c.userChoice; } catch (e) {} return; }
-  const dentro = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|TikTok|musical_ly/i.test(navigator.userAgent), ios = ehIOS();
+  if (convInst) return pedeInst();
+  const dentro = dentroDeApp(), ios = ehIOS();
+  if (ehAndroid()) {
+    // dentro do Instagram e parecidos não dá para instalar: abre a mesma página no Chrome
+    if (dentro) { location.href = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`; return; }
+    // o navegador ainda pode estar preparando a instalação: espera um pouco antes de mostrar o caminho manual
+    const b = document.querySelectorAll('[data-inst]'); b.forEach(x => { x.style.opacity = .5; });
+    for (let i = 0; i < 16 && !convInst; i++) await new Promise(k => setTimeout(k, 250));
+    b.forEach(x => { x.style.opacity = ''; });
+    if (convInst) return pedeInst();
+  }
   const passos = dentro ? [`Toque nos três pontinhos e escolha abrir no ${ios ? 'Safari' : 'Chrome'}.`, 'Na página aberta lá, toque de novo em Instalar na tela inicial.']
     : ios ? ['Toque em Compartilhar, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.', 'Role a lista e toque em Adicionar à Tela de Início.', 'Toque em Adicionar. O ícone da barbearia aparece junto dos seus apps.']
-    : ['Abra o menu do navegador, os três pontinhos no canto.', 'Toque em Instalar app ou Adicionar à tela inicial.', 'Confirme em Instalar. O ícone da barbearia aparece junto dos seus apps.'];
+    : ['Abra o menu do navegador, os três pontinhos no canto.', 'Toque em Instalar app ou Adicionar à tela inicial.', 'Confirme em Instalar. Se o ícone da barbearia já está no celular, é só abrir por ele.'];
   let d = document.getElementById('instD'); if (!d) { d = document.createElement('dialog'); d.id = 'instD'; document.body.appendChild(d); }
   d.innerHTML = `<h2>${dentro ? 'Abra no navegador' : ios ? 'Instalar no iPhone' : 'Instalar no celular'}</h2><ol>${passos.map(p => `<li>${p}</li>`).join('')}</ol><button type="button" class="btn full">Entendi</button>`;
   d.onclick = e => { if (e.target === d || e.target.closest('button')) d.close(); }; d.showModal();
