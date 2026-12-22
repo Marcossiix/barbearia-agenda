@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=10">
-<link rel="stylesheet" href="css/tema.css?v=10">
-<link rel="stylesheet" href="css/layout.css?v=10">
+<link rel="stylesheet" href="css/base.css?v=11">
+<link rel="stylesheet" href="css/tema.css?v=11">
+<link rel="stylesheet" href="css/layout.css?v=11">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -21,9 +21,16 @@ main.full{padding:0}
 .hi img{position:absolute;top:24px;left:50%;width:100%;max-width:none;transform:translateX(-50%)}
 .hi h1{font-size:clamp(36px,10.500vw,44px);line-height:1.12;position:relative}
 .hi p{color:var(--mute);margin:12px 0 26px;max-width:34ch;position:relative}
-.start{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-weight:600;text-align:left}
-.start i{width:54px;height:54px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center;flex:none}
-.start i svg{width:25px}.start>svg{width:24px;margin-left:auto;margin-right:16px;color:var(--mute)}
+.start{--x:0px;--p:0;position:relative;display:flex;align-items:center;width:100%;height:70px;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-weight:600;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.start u{position:absolute;left:7px;top:7px;bottom:7px;width:calc(54px + var(--x));border-radius:99px;background:rgba(220,179,80,calc(var(--p)*.55));transition:width .4s cubic-bezier(.2,.9,.3,1),background .4s}
+.start i{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center;flex:none;transform:translateX(var(--x));transition:transform .4s cubic-bezier(.2,.9,.3,1);animation:dica 3s 1.2s ease-in-out infinite}
+.start i svg{width:25px;transform:rotate(calc(var(--p)*360deg));transition:transform .4s}
+.start span{flex:1;text-align:center;opacity:calc(1 - var(--p)*1.8);background:linear-gradient(100deg,#b9b3a6 40%,#fff 50%,#b9b3a6 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:luz 3s linear infinite}
+.start>svg{width:24px;margin-right:14px;color:var(--brass2);opacity:calc(1 - var(--p)*1.8);flex:none}
+.start.drag i,.start.drag u,.start.drag i svg{transition:none}
+.start.drag i,.start.ok i{animation:none}
+@keyframes dica{0%,60%,100%{translate:0}72%{translate:16px}84%{translate:0}90%{translate:6px}}
+@keyframes luz{from{background-position:120% 0}to{background-position:-60% 0}}
 .lnk{position:relative;background:none;border:0;min-height:48px;margin-top:8px;color:var(--mute);width:100%}
 .lnk b{color:var(--brass2);font-weight:600}
 /* início */
@@ -105,8 +112,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=10"></script>
-<script src="js/arte.js?v=10"></script>
+<script src="js/comum.js?v=11"></script>
+<script src="js/arte.js?v=11"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -140,10 +147,25 @@ const tx = k => (st.shop.textos || {})[k];
 const title = t => `<div class="pt"><button class="rnd" data-nav="home" aria-label="Voltar para o início">${ICO.back}</button><h1>${esc(t)}</h1></div>`;
 
 /* ---------- boas-vindas ---------- */
-V.oi = () => put(`<div class="hi"><img src="${logo()}" alt="${esc(st.shop.name)}">
+// arrastar a bolinha até o fim abre o app; um toque simples ou o teclado fazem o mesmo caminho sozinhos
+function slide(el, fim) {
+  let x0 = null, dx = 0, moveu = false, foi = false;
+  const max = () => el.clientWidth - el.querySelector('i').offsetWidth - 14;
+  const pos = v => { dx = Math.max(0, Math.min(max(), v)); el.style.setProperty('--x', dx + 'px'); el.style.setProperty('--p', dx / max()); };
+  const abre = () => { if (foi) return; foi = true; el.classList.remove('drag'); el.classList.add('ok'); pos(max()); try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} setTimeout(fim, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 420); };
+  el.onpointerdown = e => { if (foi || e.button) return; x0 = e.clientX; moveu = false; el.setPointerCapture(e.pointerId); el.classList.add('drag'); };
+  el.onpointermove = e => { if (x0 === null || foi) return; const d = e.clientX - x0; if (Math.abs(d) > 6) moveu = true; pos(d); };
+  const solta = () => { if (x0 === null || foi) return; x0 = null; el.classList.remove('drag'); if (dx > max() * .6) abre(); else pos(0); };
+  el.onpointerup = solta; el.onpointercancel = () => { if (foi) return; x0 = null; el.classList.remove('drag'); pos(0); };
+  el.onclick = () => { if (!moveu) abre(); moveu = false; };
+}
+V.oi = () => {
+  put(`<div class="hi"><img src="${logo()}" alt="${esc(st.shop.name)}">
   <h1>${esc(tx('titulo') || 'Seu corte com hora marcada')}</h1><p>${esc(tx('sub') || 'Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.')}</p>
-  <button class="start" data-nav="home"><i>${ICO.cut}</i>Começar${ICO.go}</button>
+  <button class="start" id="start" aria-label="Começar"><u></u><i>${ICO.cut}</i><span>Arraste para começar</span>${ICO.go}</button>
   <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button></div>`, null, true);
+  slide($('start'), () => go('home'));
+};
 
 /* ---------- início ---------- */
 function cats() { return [...new Set(st.shop.services.map(v => v.cat || 'Serviços'))]; }
