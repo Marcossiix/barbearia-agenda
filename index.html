@@ -29,9 +29,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=39">
-<link rel="stylesheet" href="css/tema.css?v=39">
-<link rel="stylesheet" href="css/layout.css?v=39">
+<link rel="stylesheet" href="css/base.css?v=40">
+<link rel="stylesheet" href="css/tema.css?v=40">
+<link rel="stylesheet" href="css/layout.css?v=40">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -142,14 +142,14 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 </style>
 </head>
 <body>
-<script src="js/gsap.min.js?v=39"></script>
-<script src="js/abertura.js?v=39"></script>
+<script src="js/gsap.min.js?v=40"></script>
+<script src="js/abertura.js?v=40"></script>
 <main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=39"></script>
-<script src="js/arte.js?v=39"></script>
+<script src="js/comum.js?v=40"></script>
+<script src="js/arte.js?v=40"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -433,11 +433,29 @@ V.planos = () => {
 V.perfil = () => { const t = store('barb_tel'); if (t) openArea(t); else login(); };
 function login(msg) {
   put(`<div class="hi" style="min-height:calc(100dvh - 110px);padding-inline:0"><img src="${logo()}" alt="${esc(st.shop.name)}">
-    <h1 style="font-size:32px;margin-top:18px">Entre na sua conta</h1><p style="margin-bottom:18px">Use o telefone cadastrado na barbearia. Não precisa de senha.</p>
+    <h1 style="font-size:32px;margin-top:18px">Entre na sua conta</h1><p style="margin-bottom:18px">Use seu WhatsApp, sem senha. Se for a primeira vez, a gente faz seu cadastro.</p>
     <form id="cl" novalidate style="position:relative"><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
     <p class="err" id="clErr" role="alert">${esc(msg || '')}</p><button class="btn full">Entrar</button><button type="button" class="lnk" data-nav="home">Primeira vez? <b>Marcar um horário</b></button></form></div>`, 'perfil');
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
   $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d); };
+}
+// telefone novo: pede só o nome e já cadastra
+function cadastro(tel) {
+  const m = saved(), igual = (m.p || '').replace(/\D/g, '') === tel;
+  put(`<div class="hi" style="min-height:calc(100dvh - 110px);padding-inline:0"><img src="${logo()}" alt="${esc(st.shop.name)}">
+    <h1 style="font-size:32px;margin-top:18px">Crie seu cadastro</h1><p style="margin-bottom:18px">O número <b class="num">${esc(phoneFmt(tel))}</b> é novo por aqui. Escreva seu nome para continuar.</p>
+    <form id="cd" novalidate style="position:relative"><div class="fld2"><div class="field"><label for="cdN">Nome</label><input class="inp" id="cdN" autocomplete="given-name" maxlength="28" value="${esc(igual && m.n || '')}"></div>
+    <div class="field"><label for="cdS">Sobrenome</label><input class="inp" id="cdS" autocomplete="family-name" maxlength="28" value="${esc(igual && m.s || '')}"></div></div>
+    <p class="err" id="cdErr" role="alert"></p><button class="btn full" id="cdGo">Cadastrar e entrar</button><button type="button" class="lnk" id="cdV">Número errado? <b>Corrigir</b></button></form></div>`, 'perfil');
+  $('cdV').onclick = () => { login(); $('clTel').value = phoneFmt(tel); $('clTel').focus(); };
+  $('cd').onsubmit = async e => {
+    e.preventDefault(); const n = $('cdN').value.trim(), s = $('cdS').value.trim(), er = $('cdErr'), b = $('cdGo');
+    if (n.length < 2) { er.textContent = 'Escreva seu nome.'; return $('cdN').focus(); }
+    if (s.length < 2) { er.textContent = 'Escreva seu sobrenome.'; return $('cdS').focus(); }
+    er.textContent = ''; b.disabled = true; b.textContent = 'Cadastrando…';
+    try { await rpc('barb_client_cadastro', { p_slug: slug, p_nome: `${n} ${s}`, p_phone: tel }); store('barb_cli', JSON.stringify({ n, s, p: phoneFmt(tel) })); toast('Cadastro feito'); openArea(tel); }
+    catch (x) { b.disabled = false; b.textContent = 'Cadastrar e entrar'; er.textContent = x.message; }
+  };
 }
 const dataBR = d => `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 function haDias(d) {
@@ -463,7 +481,7 @@ async function openArea(phone) {
   put(title('Perfil') + '<p class="none">Carregando…</p>', 'perfil');
   let r;
   try { r = await rpc('barb_client_dashboard', { p_slug: slug, p_phone: phone }); }
-  catch (e) { if (view === 'perfil') login(e.message); return; }
+  catch (e) { if (view === 'perfil') { if (/não está cadastrado/.test(e.message)) cadastro(phone); else login(e.message); } return; }
   store('barb_tel', phone); store('barb_nome', r.nome || null);
   if (view !== 'perfil') return;
   const px = r.proximos || [], nx = px[0], pl = r.plano;
@@ -535,7 +553,7 @@ document.addEventListener('click', async ev => {
 });
 
 // atualização automática: nunca no meio de uma marcação, e volta para a mesma tela
-window.podeAtualizar = () => ['oi', 'home', 'planos', 'perfil'].includes(view) && !st.q;
+window.podeAtualizar = () => ['oi', 'home', 'planos', 'perfil'].includes(view) && !st.q && !$('cd');
 window.guardaTela = () => sessionStorage.setItem('barb_volta', view);
 // ao voltar para o app, busca preços, fotos e serviços que o barbeiro mudou
 document.addEventListener('visibilitychange', async () => {
