@@ -63,3 +63,5 @@ legend{padding:0}
 .hi:not(.ini)::before,.login::before{opacity:.15!important}
 /* fotos dos cortes em preto e branco: o dourado fica sendo a única cor da tela */
 .card .pic img,.ban>img,.pl>img,.gal img,.mf img,.fto img{filter:grayscale(1) contrast(1.06) brightness(.92)}
+.login .brand{width:min(100%,38vh)!important;margin:0 auto 8px!important}
+html,main{overflow-x:clip}

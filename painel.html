@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=22">
+<link rel="stylesheet" href="css/base.css?v=23">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=22">
-<link rel="stylesheet" href="css/layout.css?v=22">
-<link rel="stylesheet" href="css/painel.css?v=22">
+<link rel="stylesheet" href="css/tema.css?v=23">
+<link rel="stylesheet" href="css/layout.css?v=23">
+<link rel="stylesheet" href="css/painel.css?v=23">
 </head>
 <body>
 
@@ -186,7 +186,7 @@ dialog[open]{animation:up .22s ease-out}
   <div class="view on" id="v-agenda">
     <div class="top"><div class="wrap">
       <div class="shop"><span style="display:flex;gap:8px;align-items:center"><img class="mark" src="icons/emblema-96.png" alt=""><span class="hi2"><small id="oi"></small><b id="shopName"></b></span></span><span style="display:flex;gap:12px;align-items:center"><span class="live" id="live"><i></i><span>ao vivo</span></span><button class="outb" id="topOut" aria-label="Sair">Sair</button></span></div>
-      <div class="sega"><button data-ir="agenda" aria-pressed="true">Agenda</button><button data-ir="res" aria-pressed="false">Resumo</button></div>
+      <div class="sega"><button data-ir="res" aria-pressed="false">Dashboard</button><button data-ir="agenda" aria-pressed="true">Agenda</button></div>
       <div class="dnav">
         <button class="ib" id="prev" aria-label="Dia anterior">‹</button>
         <h1 id="dayTitle"></h1>
@@ -202,7 +202,7 @@ dialog[open]{animation:up .22s ease-out}
 
   <!-- RESUMO -->
   <div class="view" id="v-res"><div class="wrap pg">
-    <div class="sega"><button data-ir="agenda" aria-pressed="false">Agenda</button><button data-ir="res" aria-pressed="true">Resumo</button></div>
+    <div class="sega"><button data-ir="res" aria-pressed="true">Dashboard</button><button data-ir="agenda" aria-pressed="false">Agenda</button></div>
     <div class="mhead"><button class="ib" id="rPrev" aria-label="Mês anterior">‹</button><h1 id="rTitle"></h1><button class="ib" id="rNext" aria-label="Próximo mês">›</button></div>
     <div id="rBody"></div>
   </div></div>
@@ -322,7 +322,7 @@ dialog[open]{animation:up .22s ease-out}
   </div></div>
 
   <nav class="pillnav" aria-label="Menu">
-    <button data-v="agenda" aria-label="Agenda" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 13h10M7 17h6"/></svg></i><span>Agenda</span></button>
+    <button data-v="res" aria-label="Início" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"/><path d="M9.500 20v-6h5v6"/></svg></i><span>Início</span></button>
     <button data-v="cal" aria-label="Calendário"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></i><span>Calendário</span></button>
     <button data-v="planos" aria-label="Planos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></i><span>Planos</span></button>
     <button data-v="link" aria-label="Link"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></i><span>Link</span></button>
@@ -335,8 +335,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=22"></script>
-<script src="js/arte.js?v=22"></script>
+<script src="js/comum.js?v=23"></script>
+<script src="js/arte.js?v=23"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -370,9 +370,11 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=22'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=23'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
-  setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
+  let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
+  goView(volta && $('v-' + volta) ? volta : 'res');
+  setInterval(() => { if (!document.hidden && TOKEN) { refresh(); if ($('v-res').classList.contains('on') && !document.querySelector('#rBody details[open]')) loadRes(); } }, 30000);
   setInterval(drawNow, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) refresh(); });
 }
@@ -1065,18 +1067,21 @@ async function loadRes() {
   const hoje = todaySP().slice(0, 7); rMes = rMes || hoje; const m = rMes;
   $('rTitle').textContent = MESES[+m.slice(5) - 1].replace(/^./, c => c.toUpperCase()) + ' ' + m.slice(0, 4); $('rNext').disabled = m >= hoje;
   if (!$('rBody').firstChild) $('rBody').innerHTML = '<p class="mute">Carregando…</p>';
-  let r; try { r = await rpc('barb_admin_resumo', { p_token: TOKEN, p_mes: m + '-01' }); }
+  let r, hj = []; try { [r, hj] = await Promise.all([rpc('barb_admin_resumo', { p_token: TOKEN, p_mes: m + '-01' }), m === hoje ? rpc('barb_admin_list', { p_token: TOKEN, p_from: todaySP(), p_to: todaySP() }) : []]); if (!r || !r.por_mes) throw new Error('Não foi possível carregar o dashboard.'); }
   catch (e) { if (m === rMes) $('rBody').innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn ghost full" id="rRe">Tentar de novo</button>`; return; }
   if (m !== rMes) return;
   const tot = r.feitos + r.faltas, pc = tot ? Math.round(r.feitos / tot * 100) : 0, foto = id => fotoServ(id, fotosDe(id));
   const cli = (c, i) => `<div class="dit"><span class="dpos num">${i + 1}</span><div class="tx"><b>${esc(c.nome)}</b><span>${c.mes} no mês, último em ${c.ultimo.slice(8)}/${c.ultimo.slice(5, 7)}</span></div><strong class="num">${c.total} ${c.total === 1 ? 'corte' : 'cortes'}</strong></div>`;
-  $('rBody').innerHTML = `<div class="dc"><div class="dlado"><div><h3>Cortes feitos</h3><p class="gr num">${r.feitos}</p><p>no mês</p></div>${dBarras(r.por_mes)}</div>
+  const vivos = (hj || []).filter(a => active(a) && a.service_id !== 'bloqueio'), fila = vivos.filter(a => a.status === 'marcado' && new Date(a.ends_at) > new Date()), px = fila[0];
+  const dia = m !== hoje ? '' : `<div class="dc"><h3>Hoje</h3>${px ? `<p class="gr num">${hm(minOfDay(px.starts_at))}</p><p><b style="color:var(--ink);font-weight:600">${esc(px.client_name)}</b>, ${esc(px.service_nome)}</p>` : `<p style="margin-top:8px">${vivos.length ? 'Os horários de hoje já terminaram.' : 'Nenhum cliente marcado para hoje.'}</p>`}
+      ${fila.length > 1 ? `<ul class="dleg">${fila.slice(1, 5).map(a => `<li><span>${esc(a.client_name)}</span><b class="num">${hm(minOfDay(a.starts_at))}</b></li>`).join('')}</ul>` : ''}<button class="btn ghost full" data-ir="agenda" style="margin-top:14px">Abrir a agenda</button></div>`;
+  $('rBody').innerHTML = `${dia}<div class="dc"><div class="dlado"><div><h3>Cortes feitos</h3><p class="gr num">${r.feitos}</p><p>no mês</p></div>${dBarras(r.por_mes)}</div>
       <div class="dtres"><div><b class="num">${r.clientes}</b><span>${r.clientes === 1 ? 'cliente' : 'clientes'}</span></div><div><b class="num">${r.a_fazer}</b><span>${r.a_fazer === 1 ? 'marcado' : 'marcados'}</span></div><div><b class="num">${r.total}</b><span>desde o início</span></div></div></div>
     <div class="dc"><h3>Valor dos atendimentos</h3><p class="gr num">${money(r.valor)}</p>${r.pelo_plano ? `<p>sem contar ${r.pelo_plano} ${r.pelo_plano === 1 ? "feito" : "feitos"} pelo plano</p>` : ""}${r.feitos ? linhaDia(r.por_dia, m) : ''}${m === hoje ? `<ul class="dleg"><li><span>Planos ativos hoje (${r.planos_n})</span><b class="num">${money(r.planos_valor)} por mês</b></li></ul>` : ''}</div>
     <div class="dc"><div class="dlado rs"><div><h3>Comparecimento</h3><p class="gr num">${tot ? pc + '%' : '0'}</p><p>${tot ? `${r.feitos} de ${tot} horários` : 'nenhum horário ainda'}</p></div>${dRosca([r.feitos], tot, ICO.cut, `${pc}% dos horários foram com presença`)}</div><ul class="dleg"><li><span>Cancelados antes da hora</span><b class="num">${r.cancelados}</b></li><li><span>Faltas</span><b class="num">${r.faltas}</b></li></ul></div>
     ${r.por_servico.length ? `<div class="dc"><h3>Serviços do mês</h3><ul class="dleg" style="border:0;padding:0;margin-top:8px">${r.por_servico.map(x => `<li><span>${esc(x.servico)}, ${money(x.v)}</span><b class="num">${x.n}</b></li>`).join('')}</ul></div>` : ''}
-    ${r.top.length ? `<div class="dh"><h2>Quantos cortes cada cliente fez</h2></div>${r.top.slice(0, 5).map(cli).join('')}${r.top.length > 5 ? `<details class="dmais"><summary>Ver mais ${r.top.length - 5}</summary>${r.top.slice(5).map((c, i) => cli(c, i + 5)).join('')}</details>` : ''}` : ''}
-    ${r.ultimos.length ? `<div class="dh"><h2>Últimos atendimentos</h2></div>${r.ultimos.map(a => `<div class="dit"><span class="mf">${foto(a.service_id)}</span><div class="tx"><b>${esc(a.nome)}</b><span>${esc(a.servico)}</span><span>${fmtRel(dateOf(a.starts_at))}, ${hm(minOfDay(a.starts_at))}</span></div><strong class="num">${a.plano ? 'Plano' : a.preco != null ? money(a.preco) : ''}</strong></div>`).join('')}` : ''}`;
+    ${r.top.length ? `<section><div class="dh"><h2>Quantos cortes cada cliente fez</h2></div>${r.top.slice(0, 5).map(cli).join('')}${r.top.length > 5 ? `<details class="dmais"><summary>Ver mais ${r.top.length - 5}</summary>${r.top.slice(5).map((c, i) => cli(c, i + 5)).join('')}</details>` : ''}</section>` : ''}
+    ${r.ultimos.length ? `<section><div class="dh"><h2>Últimos atendimentos</h2></div>${r.ultimos.map(a => `<div class="dit"><span class="mf">${foto(a.service_id)}</span><div class="tx"><b>${esc(a.nome)}</b><span>${esc(a.servico)}</span><span>${fmtRel(dateOf(a.starts_at))}, ${hm(minOfDay(a.starts_at))}</span></div><strong class="num">${a.plano ? 'Plano' : a.preco != null ? money(a.preco) : ''}</strong></div>`).join('')}</section>` : ''}`;
 }
 $('rPrev').onclick = () => { rMes = mesMais(rMes, -1); loadRes(); };
 $('rNext').onclick = () => { if (rMes < todaySP().slice(0, 7)) { rMes = mesMais(rMes, 1); loadRes(); } };
@@ -1086,7 +1091,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'
 /* ---------- navegação ---------- */
 function goView(v) {
   if (typeof sujo !== 'undefined') sujo = false;
-  document.querySelectorAll('nav button').forEach(x => { if (x.dataset.v === (v === 'res' ? 'agenda' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav button').forEach(x => { if (x.dataset.v === (v === 'agenda' ? 'res' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
   if (v === 'aj') fillCfg();
   if (v === 'cal') { calSel = calSel || todaySP(); loadMonth(); }
@@ -1112,7 +1117,7 @@ checkHashPop();
   if (hk) history.replaceState(null, '', location.pathname);
   addEventListener('hashchange', () => { const k = new URLSearchParams(location.hash.slice(1)).get('k'); if (k) { history.replaceState(null, '', location.pathname); if (!TOKEN) firstAccess(k); } });
   const sess = sessGet();
-  if (sess && !hk) enter(sess).then(() => { let v = null; try { v = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {} if (v && v !== 'agenda' && $('v-' + v)) goView(v); }).catch(() => { sessClear(); showLogin('Sua sessão expirou. Entre de novo.'); });
+  if (sess && !hk) enter(sess).catch(() => { sessClear(); showLogin('Sua sessão expirou. Entre de novo.'); });
   else if (hk) firstAccess(hk);
   else showLogin();
 }
