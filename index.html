@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=9">
-<link rel="stylesheet" href="css/tema.css?v=9">
-<link rel="stylesheet" href="css/layout.css?v=9">
+<link rel="stylesheet" href="css/base.css?v=10">
+<link rel="stylesheet" href="css/tema.css?v=10">
+<link rel="stylesheet" href="css/layout.css?v=10">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -55,6 +55,7 @@ main.full{padding:0}
 .card .ft{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 6px;margin-top:auto;font-weight:700;font-size:17px}
 .card .ft i{width:34px;height:34px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center}
 .card .ft i svg{width:18px}
+.aviso{margin:0 0 14px;padding:12px 18px;border-radius:18px;background:#f0d58c;color:#141005;font-weight:600;font-size:15px}
 /* agendar */
 .cover{position:relative;height:250px;background:linear-gradient(160deg,#5d4715,#17120a 75%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:26px}
 .cover>svg{height:206px}
@@ -104,8 +105,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=9"></script>
-<script src="js/arte.js?v=9"></script>
+<script src="js/comum.js?v=10"></script>
+<script src="js/arte.js?v=10"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -135,11 +136,12 @@ function put(html, nav, full) {
   $('navbox').innerHTML = nav ? `<nav class="pillnav" aria-label="Menu">${[['home', 'home', 'Início'], ['planos', 'star', 'Planos'], ['perfil', 'user', 'Perfil']].map(([v, i, l]) => `<button data-nav="${v}" aria-label="${l}" ${nav === v ? 'aria-current="page"' : ''}><i>${ICO[i]}</i><span>${l}</span></button>`).join('')}</nav>` : '';
 }
 const logo = () => /^data:image\//.test(st.shop.logo || '') ? esc(st.shop.logo) : 'icons/hero.webp';
+const tx = k => (st.shop.textos || {})[k];
 const title = t => `<div class="pt"><button class="rnd" data-nav="home" aria-label="Voltar para o início">${ICO.back}</button><h1>${esc(t)}</h1></div>`;
 
 /* ---------- boas-vindas ---------- */
 V.oi = () => put(`<div class="hi"><img src="${logo()}" alt="${esc(st.shop.name)}">
-  <h1>Seu corte com hora marcada</h1><p>Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.</p>
+  <h1>${esc(tx('titulo') || 'Seu corte com hora marcada')}</h1><p>${esc(tx('sub') || 'Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.')}</p>
   <button class="start" data-nav="home"><i>${ICO.cut}</i>Começar${ICO.go}</button>
   <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button></div>`, null, true);
 
@@ -154,7 +156,7 @@ function cardsHtml() {
 function banner() {
   const a = st.next[0];
   if (a) return `<div class="ban"><strong>${esc(fmtRel(dateOf(a.starts_at)))} às ${hm(minOfDay(a.starts_at))}<small>${esc(a.servico)}</small></strong><button class="btn" data-cx="${esc(a.id)}">Ver horário</button>${ARTE('cabelo-barba')}</div>`;
-  const v = svcOf('cabelo-barba') || st.shop.services[0];
+  const v = svcOf(tx('destaque')) || svcOf('cabelo-barba') || st.shop.services[0];
   return `<div class="ban"><strong>${esc(v.id === 'cabelo-barba' ? 'Cabelo e barba no mesmo horário' : v.nome)}${v.preco ? `<small>${money(v.preco)}</small>` : ''}</strong><button class="btn" data-s="${esc(v.id)}">Agendar</button>${ARTE(v.id)}</div>`;
 }
 V.home = () => {
@@ -164,7 +166,7 @@ V.home = () => {
   put(`<div class="hey"><img class="av" src="icons/emblema-96.png" alt=""><div><span>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${n ? ', ' + esc(n) : ''}</span><b>${esc(s.name)}</b></div>
     ${s.phone ? `<a class="rnd" href="${waLink(s.phone, 'Olá!')}" target="_blank" rel="noopener" aria-label="Falar com a barbearia no WhatsApp">${ICO.chat}</a>` : ''}</div>
     <div class="find">${ICO.search}<input class="inp" id="q" type="search" placeholder="Buscar serviço" aria-label="Buscar serviço"></div>
-    <div id="ban">${banner()}</div>
+    ${tx('aviso') ? `<p class="aviso">${esc(tx('aviso'))}</p>` : ''}<div id="ban">${banner()}</div>
     <div class="h"><h2>Categorias</h2></div>
     <div class="pills" id="cats">${c.map(x => `<button data-cat="${esc(x)}" aria-pressed="${x === st.cat}">${esc(x)}</button>`).join('')}</div>
     <div id="cards">${cardsHtml()}</div>`, 'home');

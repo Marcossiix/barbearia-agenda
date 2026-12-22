@@ -1,0 +1,85 @@
+// Aba ADM: só é carregada quando quem entrou é o administrador do app. O banco confere o papel em toda ação.
+window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
+  const nav = document.querySelector('nav.pillnav');
+  nav.insertAdjacentHTML('beforeend', `<button data-v="adm" aria-label="ADM"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6z"/><path d="M9 12l2.200 2.200L15.200 10" stroke-linecap="round"/></svg></i><span>ADM</span></button>`);
+  nav.classList.add('seis');
+  $('v-aj').insertAdjacentHTML('afterend', `<div class="view" id="v-adm"><div class="wrap pg"><h1>Administração</h1>
+    <p class="mute" style="margin:0">Só o seu usuário vê esta aba.</p>
+    <div class="secnav" id="admnav">${[['serv', 'Serviços'], ['txt', 'Tela do cliente'], ['ace', 'Acessos'], ['wa', 'WhatsApp']].map(([k, l], i) => `<button type="button" data-adm="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+    <div id="admBody" style="margin-top:14px"></div></div></div>`);
+  const body = $('admBody');
+  let tab = 'serv', info = null, sv = [], aberto = -1;
+  const F = (id, l, v, x = '') => `<div class="field"><label for="${id}">${l}</label><input class="inp" id="${id}" value="${esc(v ?? '')}" ${x}></div>`;
+  const falha = e => { const x = $('admErr'); if (x) x.textContent = e.message; else toast(e.message); };
+
+  function lerServ() {
+    if (aberto < 0 || !$('sNome')) return true;
+    const n = $('sNome').value.trim(), a = +$('sMin').value, b = +$('sMax').value, p = $('sPreco').value.replace(/[^\d,.]/g, '').replace(',', '.');
+    const erro = n.length < 2 ? 'Escreva o nome do serviço.' : !(a >= 5 && b >= a && b <= 480) ? 'Confira os tempos: o máximo precisa ser igual ou maior que o mínimo.' : a % 5 || b % 5 ? 'Use tempos de 5 em 5 minutos.' : p !== '' && isNaN(+p) ? 'Confira o preço.' : '';
+    if (erro) { $('admErr').textContent = erro; return false; }
+    const s = sv[aberto];
+    if (s.max !== b || s.reserva > b || s.reserva < a) s.reserva = b;
+    Object.assign(s, { nome: n, cat: $('sCat').value.trim() || 'Serviços', min: a, max: b, preco: p === '' ? null : +p });
+    return true;
+  }
+  function serv() {
+    const cats = [...new Set(sv.map(s => s.cat).filter(Boolean))];
+    body.innerHTML = `<p class="small" style="margin:0 0 12px">Crie, renomeie ou retire serviços. A mudança aparece para os clientes quando você salva.</p>` +
+      sv.map((s, i) => i !== aberto ? `<button type="button" class="plsum" data-ab="${i}"><span><b>${esc(s.nome)}</b><span class="small">${esc(s.cat || 'Serviços')}, ${s.min} a ${s.max} min</span></span><span class="num" style="color:var(--brass2);font-weight:700">${s.preco != null ? money(s.preco) : ''}</span></button>` :
+        `<div class="svcset">${F('sNome', 'Nome', s.nome, 'maxlength="40"')}${F('sCat', 'Categoria', s.cat, 'maxlength="24" list="cats"')}<datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+        <div class="tres">${F('sMin', 'Mínimo (min)', s.min, 'inputmode="numeric"')}${F('sMax', 'Máximo (min)', s.max, 'inputmode="numeric"')}${F('sPreco', 'Preço', s.preco != null ? String(s.preco).replace('.', ',') : '', 'inputmode="decimal"')}</div>
+        <div class="two"><button type="button" class="btn ghost" data-sobe="${i}" ${i ? '' : 'disabled'}>Subir</button><button type="button" class="btn warn" data-tira="${i}">Retirar</button></div></div>`).join('') +
+      `<button type="button" class="btn ghost full" id="sNovo">Adicionar serviço</button><p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="sSalva">Salvar serviços</button>`;
+  }
+  function txt() {
+    const t = info.textos || {};
+    body.innerHTML = F('tTit', 'Título da tela de boas-vindas', t.titulo, 'maxlength="60" placeholder="Seu corte com hora marcada"') + F('tSub', 'Frase embaixo do título', t.sub, 'maxlength="140" placeholder="Escolha o serviço, o dia e o horário."') +
+      F('tAv', 'Aviso no início do app (vazio não aparece)', t.aviso, 'maxlength="140" placeholder="Ex.: dia 25 não abrimos"') +
+      `<div class="field"><label for="tDes">Serviço em destaque</label><select class="inp" id="tDes">${getShop().services.map(s => `<option value="${esc(s.id)}" ${(t.destaque || 'cabelo-barba') === s.id ? 'selected' : ''}>${esc(s.nome)}</option>`).join('')}</select></div>
+      <p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="tSalva">Salvar textos</button>`;
+  }
+  function ace() {
+    body.innerHTML = `<p class="small" style="margin:0 0 12px">Contas do barbeiro. Se ele esquecer a senha, gere um link: com o mesmo usuário, a senha é trocada.</p>` +
+      (info.usuarios.length ? info.usuarios.map(u => `<div class="wastate" style="margin-bottom:8px"><span><b>${esc(u.usuario)}</b><span class="small" style="display:block">${u.ativo ? (u.ultimo_acesso ? 'Entrou em ' + new Date(u.ultimo_acesso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Nunca entrou') : 'Bloqueado'}</span></span><button type="button" class="chip" data-at="${esc(u.id)}" data-on="${u.ativo ? 0 : 1}">${u.ativo ? 'Bloquear' : 'Liberar'}</button></div>`).join('') : '<div class="closed" style="margin:0 0 12px">O barbeiro ainda não criou a conta dele.</div>') +
+      `<button type="button" class="btn full" id="aLink" style="margin-top:8px">Gerar link de acesso</button><div id="aOut"></div><p class="err" id="admErr" role="alert"></p>`;
+  }
+  function wa() {
+    const w = info.whats || {};
+    body.innerHTML = `<p class="small" style="margin:0 0 12px">Evolution API que envia a confirmação e o lembrete. O QR code continua em Ajustes, WhatsApp.</p>` + F('wUrl', 'Endereço', w.url, 'inputmode="url"') + F('wIns', 'Instância', w.instancia) + F('wKey', 'Chave (vazio mantém a atual)', '', 'autocomplete="off"') +
+      `<p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="wSalva">Salvar conexão</button>`;
+  }
+  const draw = () => ({ serv, txt, ace, wa })[tab]();
+  async function abre() {
+    body.innerHTML = '<p class="small">Carregando…</p>';
+    try { info = await rpc('barb_adm_info', { p_token: token() }); sv = JSON.parse(JSON.stringify(getShop().services)); aberto = -1; draw(); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+  $('admnav').onclick = e => { const b = e.target.closest('[data-adm]'); if (!b || !info) return; tab = b.dataset.adm; $('admnav').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+  body.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    try {
+      if (D.ab) { if (lerServ()) { aberto = +D.ab; serv(); } }
+      else if (D.sobe) { if (lerServ()) { const i = +D.sobe; [sv[i - 1], sv[i]] = [sv[i], sv[i - 1]]; aberto = i - 1; serv(); } }
+      else if (D.tira) {
+        if (sv.length < 2) throw new Error('Precisa ficar pelo menos um serviço.');
+        if (!D.c) { D.c = 1; b.textContent = 'Toque de novo'; return; }
+        sv.splice(+D.tira, 1); aberto = -1; serv();
+      }
+      else if (b.id === 'sNovo') { if (lerServ()) { sv.push({ id: 's' + Date.now().toString(36), cat: sv.length ? sv[sv.length - 1].cat : 'Serviços', nome: '', min: 40, max: 50, reserva: 50, preco: null }); aberto = sv.length - 1; serv(); $('sNome').focus(); } }
+      else if (b.id === 'sSalva') {
+        if (!lerServ()) return;
+        const ids = new Set(sv.map(s => s.id));
+        await saveShop({ services: sv, planos: (getShop().planos || []).map(p => ({ ...p, cobre: (p.cobre || []).filter(x => ids.has(x)) })) });
+        sv = JSON.parse(JSON.stringify(getShop().services)); aberto = -1; serv(); toast('Serviços salvos');
+      }
+      else if (b.id === 'tSalva') { const t = { titulo: $('tTit').value.trim(), sub: $('tSub').value.trim(), aviso: $('tAv').value.trim(), destaque: $('tDes').value }; await rpc('barb_adm_textos', { p_token: token(), p_textos: t }); info.textos = t; toast('Textos salvos'); }
+      else if (D.at) { await rpc('barb_adm_ativo', { p_token: token(), p_id: D.at, p_ativo: D.on === '1' }); info = await rpc('barb_adm_info', { p_token: token() }); ace(); toast(D.on === '1' ? 'Acesso liberado' : 'Acesso bloqueado'); }
+      else if (b.id === 'aLink') {
+        const r = await rpc('barb_adm_convite', { p_token: token() }), u = new URL('painel.html#k=' + r.codigo, location.href).href;
+        $('aOut').innerHTML = `<div class="svcset" style="margin-top:12px"><p class="small" style="margin:0 0 8px">Vale por 7 dias e uma vez só. Mande apenas para o barbeiro.</p><p style="margin:0 0 12px;word-break:break-all;color:var(--brass2)">${esc(u)}</p><div class="two"><button type="button" class="btn" id="aCopia">Copiar</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Crie seu acesso ao app da barbearia: ' + u)}">WhatsApp</a></div></div>`;
+        $('aCopia').onclick = ev => { ev.stopPropagation(); navigator.clipboard.writeText(u).then(() => toast('Link copiado'), () => toast('Segure o link para copiar')); };
+      }
+      else if (b.id === 'wSalva') { await rpc('barb_adm_whats', { p_token: token(), p_url: $('wUrl').value, p_instancia: $('wIns').value, p_chave: $('wKey').value }); $('wKey').value = ''; $('admErr').textContent = ''; toast('Conexão salva'); }
+    } catch (er) { falha(er); }
+  };
+  return abre;
+};

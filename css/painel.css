@@ -55,3 +55,7 @@ nav.pillnav button[aria-current=page] span{padding:0 14px 0 8px}
 @media(max-width:359px){nav.pillnav button[aria-current=page] span{display:none}}
 #secnav button[aria-pressed=true],.catnav button[aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
 .login .brand{width:100%;margin:0 0 8px}
+.lk{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--brass2);font-weight:600;font-size:15px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+nav.pillnav.seis{gap:4px;padding:5px}nav.pillnav.seis i{width:42px;height:42px}nav.pillnav.seis button{min-height:42px;font-size:13px}
+nav.pillnav.seis button[aria-current=page] span{padding:0 12px 0 6px}

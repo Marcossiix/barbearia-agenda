@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=9">
+<link rel="stylesheet" href="css/base.css?v=10">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=9">
-<link rel="stylesheet" href="css/layout.css?v=9">
-<link rel="stylesheet" href="css/painel.css?v=9">
+<link rel="stylesheet" href="css/tema.css?v=10">
+<link rel="stylesheet" href="css/layout.css?v=10">
+<link rel="stylesheet" href="css/painel.css?v=10">
 </head>
 <body>
 
@@ -149,15 +149,17 @@ dialog[open]{animation:up .22s ease-out}
   <div class="box">
     <img class="brand" src="icons/hero.webp" alt="Vasconcellos Barbearia">
     <h1 class="lt">Área do barbeiro</h1>
-    <p class="mute" style="margin:0 0 20px">Entre com a sua senha para ver a agenda.</p>
+    <p class="mute" style="margin:0 0 20px">Entre com seu usuário e senha.</p>
     <form id="lf" novalidate>
+      <div class="field"><label for="user">Usuário</label><input class="inp" id="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30"></div>
       <div class="field"><label for="pass">Senha</label>
         <div class="pw"><input class="inp" id="pass" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pass" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
-      <div class="field" id="keyBox" hidden><label for="key">Chave de acesso (do link que você recebeu)</label><input class="inp" id="key" autocomplete="off" spellcheck="false"></div>
+      <div class="field" id="keyBox" hidden><label for="key">Código do link que você recebeu</label><input class="inp" id="key" autocomplete="off" spellcheck="false"></div>
       <label class="sw"><input type="checkbox" id="keep" checked> Manter conectado neste celular</label>
       <p class="err" id="lerr"></p>
       <button class="btn full" id="loginBtn">Entrar</button>
-      <button type="button" class="btn ghost full" id="useKey" style="margin-top:10px">Primeiro acesso: tenho a chave</button>
+      <button type="button" class="lk" id="useKey">Ainda não tenho conta ou esqueci a senha</button>
+      <p class="small" id="keyHelp" hidden style="margin:10px 0 0">Abra o link de acesso que você recebeu. Sem o link, peça um novo a quem cuida do app.</p>
     </form>
   </div>
 </section>
@@ -165,14 +167,15 @@ dialog[open]{animation:up .22s ease-out}
 <section id="criar" class="login" hidden>
   <div class="box">
     <img class="brand" src="icons/hero.webp" alt="Vasconcellos Barbearia">
-    <h1 class="lt">Crie sua senha</h1>
-    <p class="mute" style="margin:0 0 20px">É o seu primeiro acesso. Crie uma senha para entrar depois por login-barbearia.nuvyq.com.br em qualquer celular.</p>
+    <h1 class="lt" id="crT">Crie seu acesso</h1>
+    <p class="mute" style="margin:0 0 20px">Escolha um usuário e uma senha. Depois é só entrar em login-barbearia.nuvyq.com.br.</p>
     <form id="cf" novalidate>
-      <div class="field"><label for="np1">Nova senha (mínimo 6 caracteres)</label>
+      <div class="field"><label for="nu">Usuário (sem espaço nem acento)</label><input class="inp" id="nu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30"></div>
+      <div class="field"><label for="np1">Senha (mínimo 6 caracteres)</label>
         <div class="pw"><input class="inp" id="np1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="np1" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
       <div class="field"><label for="np2">Repita a senha</label><div class="pw"><input class="inp" id="np2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="np2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
       <p class="err" id="cerr2"></p>
-      <button class="btn full">Criar senha e entrar</button>
+      <button class="btn full">Criar conta e entrar</button>
     </form>
   </div>
 </section>
@@ -242,13 +245,14 @@ dialog[open]{animation:up .22s ease-out}
       <button type="button" data-go="horarios" aria-pressed="false">Horários</button>
       <button type="button" data-go="whats" aria-pressed="false">WhatsApp</button>
       <button type="button" data-go="avisos" aria-pressed="false">Avisos</button>
-      <button type="button" data-go="senha" aria-pressed="false">Senha</button>
+      <button type="button" data-go="senha" aria-pressed="false">Minha conta</button>
     </div>
     <form id="cfg" style="margin-top:14px">
-      <fieldset data-sec="senha"><legend>Senha de acesso</legend>
+      <fieldset data-sec="senha"><legend>Minha conta</legend>
         <p class="small" id="senhaInfo" style="margin:-4px 0 12px"></p>
+        <div class="field"><label for="senhaAtual">Senha atual</label><div class="pw"><input class="inp" id="senhaAtual" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="senhaAtual" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
         <div class="field"><label for="novaSenha">Nova senha (mínimo 6 caracteres)</label><div class="pw"><input class="inp" id="novaSenha" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="novaSenha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
-        <button type="button" class="btn ghost full" id="salvaSenha">Salvar senha</button>
+        <button type="button" class="btn ghost full" id="salvaSenha">Trocar senha</button>
       </fieldset>
       <fieldset data-sec="avisos"><legend>Avisos no celular</legend>
         <p class="small" style="margin:-4px 0 12px">Receba uma notificação com o nome e o WhatsApp do cliente sempre que alguém marcar pelo link. Ative em cada celular que for usar.</p>
@@ -320,7 +324,7 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=9"></script>
+<script src="js/comum.js?v=10"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -336,50 +340,55 @@ const active = a => a.status === 'marcado';
 function sessGet() { try { return localStorage.getItem('barb_sess') || sessionStorage.getItem('barb_sess'); } catch (e) { return null; } }
 function sessSet(tok, keep) { try { localStorage.removeItem('barb_token'); localStorage.removeItem('barb_sess'); sessionStorage.removeItem('barb_sess'); (keep ? localStorage : sessionStorage).setItem('barb_sess', tok); } catch (e) {} }
 function sessClear() { try { localStorage.removeItem('barb_sess'); localStorage.removeItem('barb_token'); sessionStorage.removeItem('barb_sess'); } catch (e) {} }
-function showLogin(msg) { $('criar').hidden = true; $('appv').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; setTimeout(() => $('pass').focus(), 50); }
-let firstKey = null;
+function showLogin(msg) { $('criar').hidden = true; $('appv').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; setTimeout(() => $('user').focus(), 50); }
+let firstKey = null, eu = null, abreAdm = null;
 async function firstAccess(k) {
-  let tem;
-  try { tem = await rpc('barb_admin_tem_senha', { p_token: k }); } catch (e) { return showLogin('Não foi possível conferir a chave. Tente de novo.'); }
-  if (tem === null) return showLogin('Chave não reconhecida. Confira e cole de novo.');
-  if (tem) return showLogin('Você já tem senha. Entre com ela.');
-  firstKey = k; $('login').hidden = true; $('criar').hidden = false; setTimeout(() => $('np1').focus(), 50);
+  let c;
+  if (!/^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(k)) return showLogin('Código não reconhecido. Abra o link completo que você recebeu.');
+  try { c = await rpc('barb_convite', { p_codigo: k }); } catch (e) { return showLogin('Não foi possível conferir o link. Tente de novo.'); }
+  if (!c || !c.valido) return showLogin('Esse link já foi usado ou venceu. Entre com seu usuário e senha.');
+  firstKey = k; $('crT').textContent = c.papel === 'adm' ? 'Crie seu acesso ADM' : 'Crie seu acesso';
+  $('login').hidden = true; $('criar').hidden = false; setTimeout(() => $('nu').focus(), 50);
 }
 let started = false;
 async function enter(tok, keep = true) {
   shop = await rpc('barb_admin_get', { p_token: tok });
+  eu = await rpc('barb_eu', { p_token: tok });
   TOKEN = tok; sessSet(tok, keep);
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=10'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
   setInterval(drawNow, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) refresh(); });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-eye]'); if (!b) return; const i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; const on = i.type === 'text'; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Ocultar senha' : 'Mostrar senha'); });
-$('useKey').onclick = () => { $('keyBox').hidden = false; $('useKey').hidden = true; $('key').focus(); };
+$('useKey').onclick = () => { $('keyBox').hidden = $('keyHelp').hidden = false; $('useKey').hidden = true; $('key').focus(); };
 $('lf').addEventListener('submit', async e => {
   e.preventDefault(); $('lerr').textContent = '';
   const k = $('key').value.trim().replace(/^.*#k=/, '');
   if (k) return firstAccess(k);
-  const pw = $('pass').value;
+  const us = $('user').value.trim(), pw = $('pass').value;
+  if (!us) { $('lerr').textContent = 'Digite o seu usuário.'; return; }
   if (!pw) { $('lerr').textContent = 'Digite a sua senha.'; return; }
   $('loginBtn').disabled = true; $('loginBtn').textContent = 'Entrando…';
-  try { const r = await rpc('barb_login', { p_slug: 'barbearia', p_senha: pw }); $('pass').value = ''; await enter(r.token, $('keep').checked); }
-  catch (er) { $('lerr').textContent = er.message === 'Senha incorreta' ? 'Senha incorreta. No primeiro acesso, use "Primeiro acesso: tenho a chave".' : er.message; }
+  try { const r = await rpc('barb_entrar', { p_usuario: us, p_senha: pw }); if (r.erro) throw new Error(r.erro); $('pass').value = ''; await enter(r.token, $('keep').checked); }
+  catch (er) { $('lerr').textContent = er.message; }
   $('loginBtn').disabled = false; $('loginBtn').textContent = 'Entrar';
 });
 $('cf').addEventListener('submit', async e => {
   e.preventDefault(); $('cerr2').textContent = '';
-  const a = $('np1').value, b = $('np2').value;
+  const a = $('np1').value, b = $('np2').value, us = $('nu').value.trim().toLowerCase();
+  if (!/^[a-z0-9._-]{3,30}$/.test(us)) { $('cerr2').textContent = 'O usuário precisa ter de 3 a 30 letras ou números, sem espaço nem acento.'; return; }
   if (a.length < 6) { $('cerr2').textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
   if (a !== b) { $('cerr2').textContent = 'As duas senhas não são iguais.'; return; }
-  try { await rpc('barb_admin_senha', { p_token: firstKey, p_senha: a }); $('np1').value = $('np2').value = ''; await enter(firstKey, true); toast('Senha criada. Bem-vindo!'); }
+try { const r = await rpc('barb_criar_acesso', { p_codigo: firstKey, p_usuario: us, p_senha: a }); $('np1').value = $('np2').value = ''; await enter(r.token, true); toast('Conta criada. Bem-vindo!'); }
   catch (er) { $('cerr2').textContent = er.message; }
 });
-$('topOut').onclick = () => { sessClear(); location.replace(location.pathname); };
-$('logout').onclick = () => { sessClear(); location.replace(location.pathname); };
+$('topOut').onclick = async () => { try { await rpc('barb_sair', { p_token: TOKEN }); } catch (e) {} sessClear(); location.replace(location.pathname); };
+$('logout').onclick = async () => { try { await rpc('barb_sair', { p_token: TOKEN }); } catch (e) {} sessClear(); location.replace(location.pathname); };
 
 /* ---------- dados ---------- */
 async function refresh() {
@@ -816,7 +825,7 @@ $('copyLink').onclick = async () => {
 };
 
 $('salvaSenha').onclick = async () => {
-  try { await rpc('barb_admin_senha', { p_token: TOKEN, p_senha: $('novaSenha').value }); $('novaSenha').value = ''; toast('Senha salva'); $('senhaInfo').textContent = 'Você já tem senha. Para entrar em outro celular, abra login-barbearia.nuvyq.com.br e digite a senha.'; }
+  try { const r = await rpc('barb_trocar_senha', { p_token: TOKEN, p_atual: $('senhaAtual').value, p_nova: $('novaSenha').value }); if (r.erro) throw new Error(r.erro); $('senhaAtual').value = $('novaSenha').value = ''; toast('Senha trocada'); }
   catch (er) { toast(er.message); }
 };
 
@@ -848,7 +857,7 @@ function fillCfg() {
   whatsStatus();
   let sec = 'loja'; try { sec = sessionStorage.getItem('barb_sec') || 'loja'; } catch (e) {}
   showSec(sec);
-  rpc('barb_admin_tem_senha', { p_token: TOKEN }).then(t => { $('senhaInfo').textContent = t ? 'Você já tem senha. Para entrar em outro celular, abra login-barbearia.nuvyq.com.br e digite a senha.' : 'Crie uma senha para entrar pelo endereço login-barbearia.nuvyq.com.br sem precisar da chave.'; }).catch(() => {});
+  $('senhaInfo').textContent = `Você entrou como ${eu ? eu.usuario : ''}. Ao trocar a senha, os outros aparelhos conectados precisam entrar de novo.`;
   $('c-hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(w => {
     const h = shop.hours[String(w)];
     return `<div class="wk"><label><input type="checkbox" id="w${w}" ${h ? 'checked' : ''}> ${DIAS3[w]}</label>
@@ -946,6 +955,7 @@ function goView(v) {
   if (v === 'aj') fillCfg();
   if (v === 'cal') { calSel = calSel || todaySP(); loadMonth(); }
   if (v === 'planos') loadAss();
+  if (v === 'adm' && abreAdm) abreAdm();
   scrollTo(0, 0);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goView(b.dataset.v); });
