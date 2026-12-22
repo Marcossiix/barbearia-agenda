@@ -10,15 +10,18 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=14">
-<link rel="stylesheet" href="css/tema.css?v=14">
-<link rel="stylesheet" href="css/layout.css?v=14">
+<link rel="stylesheet" href="css/base.css?v=15">
+<link rel="stylesheet" href="css/tema.css?v=15">
+<link rel="stylesheet" href="css/layout.css?v=15">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
 /* boas-vindas */
 .hi{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden}
 .hi img{position:absolute;top:24px;left:50%;width:100%;max-width:none;transform:translateX(-50%)}
+.hi.ini::before{inset:auto;left:50%;top:17vh;width:min(100vw,520px);height:62vh;transform:translateX(-50%);opacity:.42;background:url(icons/inicio.webp) 60% 12%/cover no-repeat;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.35) 12%,#000 27%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%);mask:linear-gradient(transparent,rgba(0,0,0,.35) 12%,#000 27%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%)}
+.hi.ini img{width:min(60vw,25vh,300px);top:12px}
+.hi.ini p{color:#d8d3c6}
 .hi h1{font-size:clamp(36px,10.500vw,44px);line-height:1.12;position:relative}
 .hi p{color:var(--mute);margin:12px 0 26px;max-width:34ch;position:relative}
 .start{--x:0px;--p:0;position:relative;display:flex;align-items:center;width:100%;height:70px;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-weight:600;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -57,6 +60,7 @@ main.full{padding:0}
 .card{border:0;border-radius:22px;background:var(--panel);padding:8px 8px 12px;text-align:left;display:flex;flex-direction:column}
 .card .pic{display:block;border-radius:16px;background:linear-gradient(160deg,#4a3913,#1d170b);overflow:hidden;padding-top:10px}
 .card .pic svg{display:block;width:100%}
+.card .pic.ft1{position:relative}.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .nm{font-weight:600;font-size:15px;line-height:1.25;padding:10px 6px 0}
 .card .du{font-size:13px;color:var(--mute);padding:2px 6px 8px}
 .card .ft{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 6px;margin-top:auto;font-weight:700;font-size:17px}
@@ -68,6 +72,8 @@ main.full{padding:0}
 /* agendar */
 .cover{position:relative;height:250px;background:linear-gradient(160deg,#5d4715,#17120a 75%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:26px}
 .cover>svg{height:206px}
+.cover.cf{height:340px;padding:0}.gal{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.pts{position:absolute;left:0;right:0;bottom:42px;display:flex;gap:6px;justify-content:center;pointer-events:none}.pts i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .2s}.pts i.on{width:22px;background:var(--brass)}
 .cover .rnd{position:absolute;top:18px;background:rgba(10,10,10,.6)}
 .sheetp{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--bg);padding:24px 18px 200px}
 .ttl{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
@@ -119,8 +125,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=14"></script>
-<script src="js/arte.js?v=14"></script>
+<script src="js/comum.js?v=15"></script>
+<script src="js/arte.js?v=15"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -170,7 +176,7 @@ function slide(el, fim) {
   el.onclick = () => { if (!moveu) abre(); moveu = false; };
 }
 V.oi = () => {
-  put(`<div class="hi"><img src="${logo()}" alt="${esc(st.shop.name)}">
+  put(`<div class="hi ini"><img src="${logo()}" alt="${esc(st.shop.name)}">
   <h1>${esc(tx('titulo') || 'Seu corte com hora marcada')}</h1><p>${esc(tx('sub') || (conf() ? 'Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.' : 'Escolha o serviço, o dia e o horário.'))}</p>
   <button class="start" id="start" aria-label="Começar"><u></u><i>${ICO.cut}</i><span>Arraste para começar</span>${ICO.go}</button>
   <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button></div>`, null, true);
@@ -179,11 +185,12 @@ V.oi = () => {
 
 /* ---------- início ---------- */
 function cats() { return [...new Set(st.shop.services.map(v => v.cat || 'Serviços'))]; }
+const fotosDe = id => (st.shop.fotos || {})[id] || [];
 function cardsHtml() {
   const q = st.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const l = st.shop.services.filter(v => q ? v.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q) : (v.cat || 'Serviços') === st.cat);
   return `<div class="h"><h2>${q ? 'Resultado da busca' : esc(st.cat)}</h2><span>${l.length} serviço${l.length === 1 ? '' : 's'}</span></div>` +
-    (l.length ? `<div class="cards">${l.map(v => `<button class="card" data-s="${esc(v.id)}"><span class="pic">${ARTE(v.id)}</span><span class="nm">${esc(v.nome)}</span><span class="du">${durOf(v)}</span><span class="ft num">${v.preco ? money(v.preco) : 'Consultar'}<i>${ICO.plus}</i></span></button>`).join('')}</div>` : '<p class="none">Nenhum serviço com esse nome. Tente "corte" ou "barba".</p>');
+    (l.length ? `<div class="cards">${l.map(v => `<button class="card" data-s="${esc(v.id)}"><span class="pic${fotosDe(v.id)[0] ? ' ft1' : ''}">${ARTE(v.id)}${fotosDe(v.id)[0] ? `<img src="${fotoUrl(fotosDe(v.id)[0])}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="nm">${esc(v.nome)}</span><span class="du">${durOf(v)}</span><span class="ft num">${v.preco ? money(v.preco) : 'Consultar'}<i>${ICO.plus}</i></span></button>`).join('')}</div>` : '<p class="none">Nenhum serviço com esse nome. Tente "corte" ou "barba".</p>');
 }
 function banner() {
   const a = st.next[0];
@@ -232,7 +239,8 @@ V.book = () => {
     hora = `<div class="seg" style="margin:0 0 14px">${ps.map(x => `<button data-per="${x[0]}" aria-pressed="${x === p}">${x[0]}</button>`).join('')}</div><div class="tt">${sl.filter(m => m >= p[1] && m < p[2]).map(m => `<button class="num" data-t="${m}" aria-pressed="${m === st.time}">${hm(m)}</button>`).join('')}</div>`;
   }
   const keep = app.querySelector('.dd'), x = keep ? keep.scrollLeft : null;
-  put(`<div class="cover">${ARTE(v.id)}<button class="rnd" data-nav="home" style="left:18px" aria-label="Voltar">${ICO.back}</button>
+  const fts = fotosDe(v.id), gal = app.querySelector('.gal'), gx = gal && gal.dataset.id === v.id ? gal.scrollLeft : 0;
+  put(`<div class="cover${fts.length ? ' cf' : ''}">${fts.length ? `<div class="gal" data-id="${esc(v.id)}" tabindex="0" aria-label="Fotos de ${esc(v.nome)}">${fts.map((f, i) => `<img src="${fotoUrl(f)}" alt="${esc(v.nome)}, foto ${i + 1} de ${fts.length}">`).join('')}</div>${fts.length > 1 ? `<div class="pts">${fts.map((f, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}` : ARTE(v.id)}<button class="rnd" data-nav="home" style="left:18px" aria-label="Voltar">${ICO.back}</button>
     ${s.phone ? `<a class="rnd" style="right:18px" href="${waLink(s.phone, `Olá! Quero saber sobre ${v.nome}.`)}" target="_blank" rel="noopener" aria-label="Perguntar no WhatsApp">${ICO.chat}</a>` : ''}</div>
   <div class="sheetp"><div class="ttl"><div><h1>${esc(v.nome)}</h1><p>${durOf(v)}, ${esc(s.name)}</p></div>${v.preco ? `<b class="num">${money(v.preco)}</b>` : ''}</div>
     <div class="seg"><button data-tab="hora" aria-pressed="${st.tab === 'hora'}">Horário</button><button data-tab="sobre" aria-pressed="${st.tab === 'sobre'}">Sobre</button></div>
@@ -244,6 +252,11 @@ V.book = () => {
       <div><span>Aviso</span>${conf() ? 'Você recebe a confirmação ao marcar e um lembrete 20 minutos antes pelo WhatsApp.' : 'Você recebe um lembrete 20 minutos antes pelo WhatsApp.'}</div></div>`}</div>
   <div class="foot"><div class="in"><div class="ln">${ICO.cal}<span>${dt ? esc(fmtRel(dt)) : 'Escolha o dia'}</span><span class="num">${st.time != null ? `${hm(st.time)} às ${hm(st.time + v.reserva)}` : 'Escolha o horário'}</span></div>
     <button class="btn full" id="next" ${st.time == null ? 'disabled' : ''}>Agendar</button></div></div>`, null, true);
+  const g = app.querySelector('.gal');
+  if (g) {
+    const mark = () => { const k = Math.round(g.scrollLeft / g.clientWidth); app.querySelectorAll('.pts i').forEach((x, i) => x.classList.toggle('on', i === k)); };
+    g.scrollLeft = gx; mark(); g.addEventListener('scroll', mark, { passive: true });
+  }
   const dd = app.querySelector('.dd'), on = dd && dd.querySelector('[aria-pressed=true]');
   if (dd) dd.scrollLeft = x != null ? x : on ? on.offsetLeft - dd.offsetLeft - 60 : 0;
 };
@@ -350,7 +363,7 @@ function login(msg) {
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
   $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d); };
 }
-const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const dataBR = d => `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 function haDias(d) {
   const n = Math.round((new Date(todaySP() + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 864e5);
@@ -362,7 +375,7 @@ function resumo(r) {
   const tit = '<div class="h" style="margin-top:22px"><h2>Seus atendimentos</h2></div>';
   if (!d.total) return tit + cx + '<p class="mute" style="font-size:14px;margin:0 0 14px">Seu primeiro atendimento aparece aqui assim que terminar.</p>';
   return tit + cx + `<div class="tk det"><div class="ln"><span>Último</span><b>${dataBR(d.ultimo)}, ${haDias(d.ultimo)}</b></div><div class="ln"><span>Cliente desde</span><b>${dataBR(d.primeiro)}</b></div></div>
-    <div class="tk det"><p>Últimos 6 meses</p><div class="barras" role="img" aria-label="${d.por_mes.map(m => `${MESES[+m.mes.slice(5) - 1]}: ${m.n}`).join(', ')}">${d.por_mes.map(m => `<div><b class="num">${m.n || ''}</b><i style="height:${m.n ? Math.max(8, m.n / top * 72) : 3}px"${m.n ? '' : ' class="z"'}></i><span>${MESES[+m.mes.slice(5) - 1]}</span></div>`).join('')}</div></div>
+    <div class="tk det"><p>Últimos 6 meses</p><div class="barras" role="img" aria-label="${d.por_mes.map(m => `${MES3[+m.mes.slice(5) - 1]}: ${m.n}`).join(', ')}">${d.por_mes.map(m => `<div><b class="num">${m.n || ''}</b><i style="height:${m.n ? Math.max(8, m.n / top * 72) : 3}px"${m.n ? '' : ' class="z"'}></i><span>${MES3[+m.mes.slice(5) - 1]}</span></div>`).join('')}</div></div>
     <div class="tk det"><p>Por serviço</p>${d.por_servico.map(s => `<div class="ln"><span>${esc(s.servico)}</span><b class="num">${s.n}</b></div>`).join('')}</div>`;
 }
 function historico(l) {

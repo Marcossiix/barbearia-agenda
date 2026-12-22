@@ -2,6 +2,8 @@
 const SB_URL = 'https://psnpfpoyjqjnnxhqiueq.supabase.co';
 const SB_KEY = 'sb_publishable_JuZPokhVp1HKvDD-zTDIDA_F2AF4vpP';
 
+const fotoUrl = id => `${SB_URL}/functions/v1/barb-foto?id=${encodeURIComponent(id)}`;
+
 async function rpc(fn, args) {
   let r;
   try {
