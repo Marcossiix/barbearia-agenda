@@ -7,19 +7,23 @@
 <meta name="description" content="Escolha o serviço, o dia e o horário e marque seu corte em menos de um minuto.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="cliente.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Vasconcellos">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=15">
-<link rel="stylesheet" href="css/tema.css?v=15">
-<link rel="stylesheet" href="css/layout.css?v=15">
+<link rel="stylesheet" href="css/base.css?v=16">
+<link rel="stylesheet" href="css/tema.css?v=16">
+<link rel="stylesheet" href="css/layout.css?v=16">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
 /* boas-vindas */
 .hi{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden}
 .hi img{position:absolute;top:24px;left:50%;width:100%;max-width:none;transform:translateX(-50%)}
-.hi.ini::before{inset:auto;left:50%;top:17vh;width:min(100vw,520px);height:62vh;transform:translateX(-50%);opacity:.42;background:url(icons/inicio.webp) 60% 12%/cover no-repeat;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.35) 12%,#000 27%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%);mask:linear-gradient(transparent,rgba(0,0,0,.35) 12%,#000 27%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%)}
+.hi.ini::before{inset:auto;left:50%;top:17vh;width:min(100vw,520px);height:62vh;transform:translateX(-50%);opacity:.5;background:url(icons/inicio2.webp) 44% 50%/cover no-repeat;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.16) 12%,#000 32%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%);mask:linear-gradient(transparent,rgba(0,0,0,.16) 12%,#000 32%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%)}
 .hi.ini img{width:min(60vw,25vh,300px);top:12px}
 .hi.ini p{color:#d8d3c6}
 .hi h1{font-size:clamp(36px,10.500vw,44px);line-height:1.12;position:relative}
@@ -110,11 +114,6 @@ main.full{padding:0}
 .two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .two2 div{background:var(--panel);border-radius:20px;padding:16px}.two2 b{display:block;font-size:32px;line-height:1.1;color:var(--brass2)}.two2 span{font-size:14px;color:var(--mute)}
 .hrow{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--panel);margin-bottom:8px;font-size:15px}
-.hrow em{margin-left:auto;font-style:normal;color:var(--mute)}
-.two2.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
-.det{margin-bottom:10px}.det p{margin:0 0 10px;font-weight:600}.ln{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:15px}.ln span{color:var(--mute)}.ln b{font-weight:600;text-align:right}
-.barras{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;min-height:116px}.barras div{display:flex;flex-direction:column;align-items:center;gap:6px}.barras b{font-size:14px}.barras i{width:100%;max-width:34px;border-radius:9px;background:var(--brass)}.barras i.z{background:rgba(255,255,255,.12)}.barras span{font-size:13px;color:var(--mute)}
-.mais summary{list-style:none;text-align:center;padding:14px;font-weight:600;color:var(--brass2);cursor:pointer}.mais summary::-webkit-details-marker{display:none}.mais[open] summary{display:none}
 .hrow b{color:var(--brass2);min-width:48px}.hrow button{margin-left:auto}
 .mini2{border:0;border-radius:99px;background:rgba(212,175,55,.16);color:var(--brass2);font-weight:600;font-size:14px;min-height:44px;padding:0 16px;flex:none}
 .fld2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -125,8 +124,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=15"></script>
-<script src="js/arte.js?v=15"></script>
+<script src="js/comum.js?v=16"></script>
+<script src="js/arte.js?v=16"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -179,7 +178,7 @@ V.oi = () => {
   put(`<div class="hi ini"><img src="${logo()}" alt="${esc(st.shop.name)}">
   <h1>${esc(tx('titulo') || 'Seu corte com hora marcada')}</h1><p>${esc(tx('sub') || (conf() ? 'Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.' : 'Escolha o serviço, o dia e o horário.'))}</p>
   <button class="start" id="start" aria-label="Começar"><u></u><i>${ICO.cut}</i><span>Arraste para começar</span>${ICO.go}</button>
-  <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button></div>`, null, true);
+  <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button>${btInstalar()}</div>`, null, true);
   slide($('start'), () => go('home'));
 };
 
@@ -363,25 +362,25 @@ function login(msg) {
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
   $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d); };
 }
-const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const dataBR = d => `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 function haDias(d) {
   const n = Math.round((new Date(todaySP() + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 864e5);
   return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`;
 }
 function resumo(r) {
-  const d = r.detalhe, top = Math.max(1, ...d.por_mes.map(m => m.n));
-  const cx = `<div class="two2 tres"><div><b class="num">${d.mes}</b><span>este mês</span></div><div><b class="num">${d.ano}</b><span>este ano</span></div><div><b class="num">${d.total}</b><span>no total</span></div></div>`;
-  const tit = '<div class="h" style="margin-top:22px"><h2>Seus atendimentos</h2></div>';
-  if (!d.total) return tit + cx + '<p class="mute" style="font-size:14px;margin:0 0 14px">Seu primeiro atendimento aparece aqui assim que terminar.</p>';
-  return tit + cx + `<div class="tk det"><div class="ln"><span>Último</span><b>${dataBR(d.ultimo)}, ${haDias(d.ultimo)}</b></div><div class="ln"><span>Cliente desde</span><b>${dataBR(d.primeiro)}</b></div></div>
-    <div class="tk det"><p>Últimos 6 meses</p><div class="barras" role="img" aria-label="${d.por_mes.map(m => `${MES3[+m.mes.slice(5) - 1]}: ${m.n}`).join(', ')}">${d.por_mes.map(m => `<div><b class="num">${m.n || ''}</b><i style="height:${m.n ? Math.max(8, m.n / top * 72) : 3}px"${m.n ? '' : ' class="z"'}></i><span>${MES3[+m.mes.slice(5) - 1]}</span></div>`).join('')}</div></div>
-    <div class="tk det"><p>Por serviço</p>${d.por_servico.map(s => `<div class="ln"><span>${esc(s.servico)}</span><b class="num">${s.n}</b></div>`).join('')}</div>`;
+  const d = r.detalhe, pl = r.plano;
+  let s = `<div class="dc"><div class="dlado"><div><h3>Seus cortes</h3><p class="gr num">${d.mes}</p><p>este mês</p></div>${dBarras(d.por_mes)}</div></div>`;
+  if (pl) s += `<div class="dc"><div class="dlado rs"><div><h3>${esc(pl.nome)}</h3><p class="gr num">${Math.max(0, pl.limite - pl.usados)}</p><p>${pl.limite - pl.usados === 1 ? 'disponível' : 'disponíveis'} este mês</p></div>${dRosca([pl.usados], pl.limite, ICO.cut, `${pl.usados} de ${pl.limite} usados`)}</div><p style="margin-top:12px">${pl.usados} de ${pl.limite} do plano já usados ou marcados.</p></div>`;
+  if (!d.total) return s + '<p class="mute" style="font-size:15px;margin:4px 4px 14px">Seu primeiro atendimento aparece aqui assim que terminar.</p>';
+  const l = d.por_servico.slice(0, 4), resto = d.por_servico.slice(4).reduce((a, x) => a + x.n, 0); if (resto) l.push({ servico: 'Outros', n: resto });
+  return s + `<div class="dc"><div class="dlado rs"><div><h3>Total na barbearia</h3><p class="gr num">${d.total}</p><p>${d.total === 1 ? 'atendimento' : 'atendimentos'}, ${d.ano} este ano</p></div>${dRosca(l.map(x => x.n), d.total, ICO.cut, 'Atendimentos por serviço')}</div>
+    <ul class="dleg">${l.map((x, n) => `<li><i style="background:${TOM[n]}"></i><span>${esc(x.servico)}</span><b class="num">${x.n}</b></li>`).join('')}</ul>
+    <ul class="dleg"><li><span>Último</span><b>${dataBR(d.ultimo)}, ${haDias(d.ultimo)}</b></li><li><span>Cliente desde</span><b>${dataBR(d.primeiro)}</b></li></ul></div>`;
 }
 function historico(l) {
   if (!l.length) return '';
-  const li = a => `<div class="hrow"><b class="num">${ddmm(a.starts_at)}</b><span>${esc(a.servico)}${a.plano ? ', pelo plano' : ''}</span><em class="num">${hm(minOfDay(a.starts_at))}</em></div>`;
-  return `<div class="h" style="margin-top:22px"><h2>Histórico</h2></div>${l.slice(0, 5).map(li).join('')}${l.length > 5 ? `<details class="mais"><summary>Ver mais ${l.length - 5}</summary>${l.slice(5).map(li).join('')}</details>` : ''}`;
+  const li = a => { const v = st.shop.services.find(x => x.nome === a.servico) || {}, f = fotosDe(v.id)[0]; return `<div class="dit"><span class="mf">${f ? `<img src="${fotoUrl(f)}" alt="" loading="lazy">` : ARTE(v.id || 'corte')}</span><div class="tx"><b>${esc(a.servico)}</b><span>${dataBR(dateOf(a.starts_at))} às ${hm(minOfDay(a.starts_at))}</span><em>${a.plano ? 'Feito pelo plano' : 'Feito'}</em></div></div>`; };
+  return `<div class="dh"><h2>Últimos cortes</h2></div>${l.slice(0, 4).map(li).join('')}${l.length > 4 ? `<details class="dmais"><summary>Ver mais ${l.length - 4}</summary>${l.slice(4).map(li).join('')}</details>` : ''}`;
 }
 async function openArea(phone) {
   put(title('Perfil') + '<p class="none">Carregando…</p>', 'perfil');
@@ -392,9 +391,8 @@ async function openArea(phone) {
   if (view !== 'perfil') return;
   const px = r.proximos || [], nx = px[0], pl = r.plano;
   put(title('Olá, ' + r.nome) + `<div class="tk">${nx ? `<p class="mute" style="margin:0 0 6px">Próximo horário</p><div class="when num">${hm(minOfDay(nx.starts_at))}</div><div class="day">${esc(fmtRel(dateOf(nx.starts_at)))}</div><p class="mute" style="margin:2px 0 0">${esc(nx.servico)}${nx.plano ? ', pelo plano' : ''}</p>` : '<b>Você não tem horário marcado.</b>'}
-      <div id="myCx"></div></div>
+      <div id="myCx"></div></div><div style="height:12px"></div>
     ${resumo(r)}
-    ${pl ? `<div class="tk" style="margin-bottom:12px"><span class="tag-plano">Seu plano</span><p style="margin:10px 0 0;font-weight:600">${esc(pl.nome)}: ${pl.usados} de ${pl.limite} usados este mês</p><div class="meter${pl.usados >= pl.limite ? ' full' : ''}"><i style="width:${Math.min(100, pl.usados / pl.limite * 100)}%"></i></div><p class="mute" style="margin:8px 0 0;font-size:14px">${pl.usados >= pl.limite ? 'Os atendimentos do plano deste mês acabaram.' : `Restam ${pl.limite - pl.usados} este mês.`}</p></div>` : ''}
     ${px.length > 1 ? `<div class="h" style="margin-top:22px"><h2>Depois desse</h2></div>${px.slice(1).map(a => `<div class="hrow"><b class="num">${hm(minOfDay(a.starts_at))}</b><span>${esc(fmtRel(dateOf(a.starts_at)))}, ${esc(a.servico)}</span></div>`).join('')}` : ''}
     ${historico(r.historico || [])}
     <div class="acts"><button class="btn" data-nav="home">Marcar novo horário</button><button class="btn ghost" id="clOut">Sair</button></div>`, 'perfil');
@@ -459,13 +457,23 @@ document.addEventListener('click', async ev => {
   }
 });
 
+// atualização automática: nunca no meio de uma marcação, e volta para a mesma tela
+window.podeAtualizar = () => ['oi', 'home', 'planos', 'perfil'].includes(view) && !st.q;
+window.guardaTela = () => sessionStorage.setItem('barb_volta', view);
+// ao voltar para o app, busca preços, fotos e serviços que o barbeiro mudou
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !st.shop || !window.podeAtualizar()) return;
+  try { const s = await rpc('barb_public_shop', { p_slug: slug }); if (s && JSON.stringify(s) !== JSON.stringify(st.shop)) { st.shop = s; if (window.podeAtualizar() && view !== 'perfil') V[view](); } } catch (e) {}
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 (async () => {
   try {
     const s = await rpc('barb_public_shop', { p_slug: slug });
     if (!s) { app.innerHTML = '<div class="pt"><h1>Link inválido</h1></div><p class="none">Confira o link com a barbearia.</p>'; return; }
     st.shop = s; document.title = `Agendar na ${s.name}`;
     cxId = new URLSearchParams(location.search).get('cancelar');
-    const v = cxId ? 'cancel' : store('barb_tel') ? 'home' : 'oi';
+    let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
+    const v = cxId ? 'cancel' : ['oi', 'home', 'planos', 'perfil'].includes(volta) ? volta : store('barb_tel') ? 'home' : 'oi';
     history.replaceState({ v: cxId ? 'home' : v }, ''); go(v, !!cxId);
   } catch (e) {
     app.innerHTML = `<div class="pt"><h1>Sem conexão</h1></div><p class="none">${esc(e.message)}</p><div class="acts"><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`;

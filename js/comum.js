@@ -124,3 +124,55 @@ const busyRanges = (list, date) => (list || []).map(b => {
   const e = dateOf(b.e) > date ? 1440 : minOfDay(b.e);
   return [s, e];
 });
+
+/* ---------- peças dos painéis (cliente e barbeiro) ---------- */
+const TOM = ['#dcb24d', '#a98434', '#f0d58c', '#7a6230', '#c9c2b0'];
+function dBarras(l) {
+  const top = Math.max(1, ...l.map(m => m.n)), nm = m => MES3[+m.mes.slice(5) - 1];
+  return `<div class="dbar" role="img" aria-label="${l.map(m => `${nm(m)}: ${m.n}`).join(', ')}">${l.map((m, i) => `<div${i === l.length - 1 ? ' class="on"' : ''}><b class="num">${m.n || ''}</b><i style="height:${m.n ? Math.max(6, Math.round(m.n / top * 56)) : 3}px"></i><span>${nm(m)}</span></div>`).join('')}</div>`;
+}
+// partes: números na ordem das cores; total define a volta inteira
+function dRosca(partes, total, icone, rotulo) {
+  const R = 52, C = 2 * Math.PI * R, vis = partes.filter(v => v > 0).length, gap = vis > 1 ? 4 : 0; let ac = 0;
+  return `<svg class="dros" viewBox="0 0 128 128" role="img" aria-label="${rotulo}"><circle cx="64" cy="64" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13"/>${partes.map((v, i) => { if (!v) return ''; const w = Math.min(1, v / Math.max(1, total)) * C, o = ac; ac += w; return `<circle cx="64" cy="64" r="${R}" fill="none" stroke="${TOM[i % TOM.length]}" stroke-width="13" stroke-dasharray="${Math.max(1, w - gap)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 64 64)"/>`; }).join('')}<g transform="translate(48 48)" color="#dcb24d">${icone.replace('<svg', '<svg width="32" height="32"')}</g></svg>`;
+}
+
+/* ---------- atualização automática ----------
+   compara a versão aberta com versao.json; quando sai uma nova, recarrega sozinho num momento em que ninguém está digitando ou marcando */
+const VERSAO = +((document.querySelector('script[src*="comum.js"]') || {}).src || '').split('v=')[1] || 0;
+let novaV = 0, mexeu = 0, checou = 0;
+['pointerdown', 'keydown', 'scroll'].forEach(t => addEventListener(t, () => { mexeu = Date.now(); }, { passive: true, capture: true }));
+function tentaAtualizar() {
+  if (!novaV) return;
+  const f = document.activeElement, digita = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName);
+  if (digita || document.querySelector('dialog[open]') || (window.podeAtualizar && !window.podeAtualizar())) return;
+  if (!document.hidden && Date.now() - mexeu < 5000) return;
+  // o servidor pode demorar a entregar a versão nova: não insiste em seguida
+  try { const u = JSON.parse(sessionStorage.getItem('barb_upd') || '{}'); if (u.v === novaV && Date.now() - u.t < 120000) return; sessionStorage.setItem('barb_upd', JSON.stringify({ v: novaV, t: Date.now() })); if (window.guardaTela) window.guardaTela(); } catch (e) { return; }
+  location.reload();
+}
+async function checaVersao() {
+  if (Date.now() - checou < 15000) return; checou = Date.now();
+  try { const v = +(await (await fetch('versao.json', { cache: 'no-store' })).json()).v; novaV = v > VERSAO ? v : 0; } catch (e) {}
+  tentaAtualizar();
+}
+setInterval(checaVersao, 60000); setInterval(tentaAtualizar, 3000); setTimeout(checaVersao, 4000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checaVersao(); else tentaAtualizar(); });
+
+/* ---------- instalar na tela inicial (iPhone e Android) ---------- */
+let convInst = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); convInst = e; });
+addEventListener('appinstalled', () => { convInst = null; document.querySelectorAll('[data-inst]').forEach(b => { b.hidden = true; }); });
+const ehIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const btInstalar = () => isStandalone() ? '' : `<button type="button" class="inst" data-inst><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 7v7M9 11.500l3 3 3-3"/></svg>Instalar na tela inicial</button>`;
+async function instalar() {
+  if (convInst) { const c = convInst; convInst = null; c.prompt(); try { await c.userChoice; } catch (e) {} return; }
+  const dentro = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|TikTok|musical_ly/i.test(navigator.userAgent), ios = ehIOS();
+  const passos = dentro ? [`Toque nos três pontinhos e escolha abrir no ${ios ? 'Safari' : 'Chrome'}.`, 'Na página aberta lá, toque de novo em Instalar na tela inicial.']
+    : ios ? ['Toque em Compartilhar, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.', 'Role a lista e toque em Adicionar à Tela de Início.', 'Toque em Adicionar. O ícone da barbearia aparece junto dos seus apps.']
+    : ['Abra o menu do navegador, os três pontinhos no canto.', 'Toque em Instalar app ou Adicionar à tela inicial.', 'Confirme em Instalar. O ícone da barbearia aparece junto dos seus apps.'];
+  let d = document.getElementById('instD'); if (!d) { d = document.createElement('dialog'); d.id = 'instD'; document.body.appendChild(d); }
+  d.innerHTML = `<h2>${dentro ? 'Abra no navegador' : ios ? 'Instalar no iPhone' : 'Instalar no celular'}</h2><ol>${passos.map(p => `<li>${p}</li>`).join('')}</ol><button type="button" class="btn full">Entendi</button>`;
+  d.onclick = e => { if (e.target === d || e.target.closest('button')) d.close(); }; d.showModal();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-inst]')) instalar(); });

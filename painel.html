@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=15">
+<link rel="stylesheet" href="css/base.css?v=16">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=15">
-<link rel="stylesheet" href="css/layout.css?v=15">
-<link rel="stylesheet" href="css/painel.css?v=15">
+<link rel="stylesheet" href="css/tema.css?v=16">
+<link rel="stylesheet" href="css/layout.css?v=16">
+<link rel="stylesheet" href="css/painel.css?v=16">
 </head>
 <body>
 
@@ -159,6 +159,7 @@ dialog[open]{animation:up .22s ease-out}
       <p class="err" id="lerr"></p>
       <button class="btn full" id="loginBtn">Entrar</button>
       <button type="button" class="lk" id="useKey">Ainda não tenho conta ou esqueci a senha</button>
+      <div data-instbox></div>
       <p class="small" id="keyHelp" hidden style="margin:10px 0 0">Abra o link de acesso que você recebeu. Sem o link, peça um novo a quem cuida do app.</p>
     </form>
   </div>
@@ -185,6 +186,7 @@ dialog[open]{animation:up .22s ease-out}
   <div class="view on" id="v-agenda">
     <div class="top"><div class="wrap">
       <div class="shop"><span style="display:flex;gap:8px;align-items:center"><img class="mark" src="icons/emblema-96.png" alt=""><span class="hi2"><small id="oi"></small><b id="shopName"></b></span></span><span style="display:flex;gap:12px;align-items:center"><span class="live" id="live"><i></i><span>ao vivo</span></span><button class="outb" id="topOut" aria-label="Sair">Sair</button></span></div>
+      <div class="sega"><button data-ir="agenda" aria-pressed="true">Agenda</button><button data-ir="res" aria-pressed="false">Resumo</button></div>
       <div class="dnav">
         <button class="ib" id="prev" aria-label="Dia anterior">‹</button>
         <h1 id="dayTitle"></h1>
@@ -197,6 +199,13 @@ dialog[open]{animation:up .22s ease-out}
     <div class="wrap"><div id="timeline"></div></div>
     <button class="fab" id="fab" aria-label="Marcar cliente">+</button>
   </div>
+
+  <!-- RESUMO -->
+  <div class="view" id="v-res"><div class="wrap pg">
+    <div class="sega"><button data-ir="agenda" aria-pressed="false">Agenda</button><button data-ir="res" aria-pressed="true">Resumo</button></div>
+    <div class="mhead"><button class="ib" id="rPrev" aria-label="Mês anterior">‹</button><h1 id="rTitle"></h1><button class="ib" id="rNext" aria-label="Próximo mês">›</button></div>
+    <div id="rBody"></div>
+  </div></div>
 
   <!-- CALENDÁRIO -->
   <div class="view" id="v-cal"><div class="wrap pg">
@@ -258,6 +267,7 @@ dialog[open]{animation:up .22s ease-out}
         <p class="small" style="margin:-4px 0 12px">Receba uma notificação com o nome e o WhatsApp do cliente sempre que alguém marcar pelo link. Ative em cada celular que for usar.</p>
         <div class="two"><button type="button" class="btn" id="pushOn">Ativar avisos</button><button type="button" class="btn ghost" id="pushTest">Testar aviso</button></div>
         <p class="small" id="pushMsg" style="margin:8px 0 0"></p>
+        <div data-instbox style="margin-top:12px"></div>
       </fieldset>
       <fieldset data-sec="whats"><legend>WhatsApp da barbearia</legend>
         <p class="small" style="margin:-4px 0 12px">Por ele o app manda a confirmação do agendamento e o lembrete de 20 minutos para o cliente.</p>
@@ -325,8 +335,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=15"></script>
-<script src="js/arte.js?v=15"></script>
+<script src="js/comum.js?v=16"></script>
+<script src="js/arte.js?v=16"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -360,7 +370,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=15'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=16'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
   setInterval(drawNow, 60000);
@@ -1041,19 +1051,60 @@ $('cfg').addEventListener('submit', async e => {
   } catch (er) { $('cerr').textContent = er.message; }
 });
 
+/* ---------- resumo do mês ---------- */
+let rMes = null;
+const mesMais = (m, k) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + k, 1)); return d.toISOString().slice(0, 7); };
+function linhaDia(l, mes) {
+  const ult = mes === todaySP().slice(0, 7) ? +todaySP().slice(8) : new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5), 0)).getUTCDate();
+  const por = Object.fromEntries(l.map(x => [x.d, +x.v])); let ac = 0; const pt = [];
+  for (let d = 1; d <= ult; d++) { ac += por[d] || 0; pt.push([ult === 1 ? 300 : (d - 1) / (ult - 1) * 300, ac]); }
+  const top = Math.max(1, ac), xy = pt.map(([x, v]) => `${x.toFixed(1)},${(84 - v / top * 74).toFixed(1)}`), f = xy[xy.length - 1].split(',');
+  return `<svg class="dlin" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Valor somado dia a dia até ${money(ac)}"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb24d" stop-opacity=".35"/><stop offset="1" stop-color="#dcb24d" stop-opacity="0"/></linearGradient></defs><polygon points="0,90 ${xy.join(' ')} ${f[0]},90" fill="url(#gl)"/><polyline points="${xy.join(' ')}" fill="none" stroke="#dcb24d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="dpe"><span>dia 1</span><span>dia ${ult}</span></div>`;
+}
+async function loadRes() {
+  const hoje = todaySP().slice(0, 7); rMes = rMes || hoje; const m = rMes;
+  $('rTitle').textContent = MESES[+m.slice(5) - 1].replace(/^./, c => c.toUpperCase()) + ' ' + m.slice(0, 4); $('rNext').disabled = m >= hoje;
+  if (!$('rBody').firstChild) $('rBody').innerHTML = '<p class="mute">Carregando…</p>';
+  let r; try { r = await rpc('barb_admin_resumo', { p_token: TOKEN, p_mes: m + '-01' }); }
+  catch (e) { if (m === rMes) $('rBody').innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn ghost full" id="rRe">Tentar de novo</button>`; return; }
+  if (m !== rMes) return;
+  const tot = r.feitos + r.faltas, pc = tot ? Math.round(r.feitos / tot * 100) : 0, foto = id => { const f = fotosDe(id)[0]; return f ? `<img src="${fotoUrl(f)}" alt="" loading="lazy">` : ARTE(id); };
+  const cli = (c, i) => `<div class="dit"><span class="dpos num">${i + 1}</span><div class="tx"><b>${esc(c.nome)}</b><span>${c.mes} no mês, último em ${c.ultimo.slice(8)}/${c.ultimo.slice(5, 7)}</span></div><strong class="num">${c.total} ${c.total === 1 ? 'corte' : 'cortes'}</strong></div>`;
+  $('rBody').innerHTML = `<div class="dc"><div class="dlado"><div><h3>Cortes feitos</h3><p class="gr num">${r.feitos}</p><p>no mês</p></div>${dBarras(r.por_mes)}</div>
+      <div class="dtres"><div><b class="num">${r.clientes}</b><span>${r.clientes === 1 ? 'cliente' : 'clientes'}</span></div><div><b class="num">${r.a_fazer}</b><span>${r.a_fazer === 1 ? 'marcado' : 'marcados'}</span></div><div><b class="num">${r.total}</b><span>desde o início</span></div></div></div>
+    <div class="dc"><h3>Valor dos atendimentos</h3><p class="gr num">${money(r.valor)}</p>${r.pelo_plano ? `<p>sem contar ${r.pelo_plano} ${r.pelo_plano === 1 ? "feito" : "feitos"} pelo plano</p>` : ""}${r.feitos ? linhaDia(r.por_dia, m) : ''}${m === hoje ? `<ul class="dleg"><li><span>Planos ativos hoje (${r.planos_n})</span><b class="num">${money(r.planos_valor)} por mês</b></li></ul>` : ''}</div>
+    <div class="dc"><div class="dlado rs"><div><h3>Comparecimento</h3><p class="gr num">${tot ? pc + '%' : '0'}</p><p>${tot ? `${r.feitos} de ${tot} horários` : 'nenhum horário ainda'}</p></div>${dRosca([r.feitos], tot, ICO.cut, `${pc}% dos horários foram com presença`)}</div><ul class="dleg"><li><span>Cancelados antes da hora</span><b class="num">${r.cancelados}</b></li><li><span>Faltas</span><b class="num">${r.faltas}</b></li></ul></div>
+    ${r.por_servico.length ? `<div class="dc"><h3>Serviços do mês</h3><ul class="dleg" style="border:0;padding:0;margin-top:8px">${r.por_servico.map(x => `<li><span>${esc(x.servico)}, ${money(x.v)}</span><b class="num">${x.n}</b></li>`).join('')}</ul></div>` : ''}
+    ${r.top.length ? `<div class="dh"><h2>Quantos cortes cada cliente fez</h2></div>${r.top.slice(0, 5).map(cli).join('')}${r.top.length > 5 ? `<details class="dmais"><summary>Ver mais ${r.top.length - 5}</summary>${r.top.slice(5).map((c, i) => cli(c, i + 5)).join('')}</details>` : ''}` : ''}
+    ${r.ultimos.length ? `<div class="dh"><h2>Últimos atendimentos</h2></div>${r.ultimos.map(a => `<div class="dit"><span class="mf">${foto(a.service_id)}</span><div class="tx"><b>${esc(a.nome)}</b><span>${esc(a.servico)}</span><span>${fmtRel(dateOf(a.starts_at))}, ${hm(minOfDay(a.starts_at))}</span></div><strong class="num">${a.plano ? 'Plano' : a.preco != null ? money(a.preco) : ''}</strong></div>`).join('')}` : ''}`;
+}
+$('rPrev').onclick = () => { rMes = mesMais(rMes, -1); loadRes(); };
+$('rNext').onclick = () => { if (rMes < todaySP().slice(0, 7)) { rMes = mesMais(rMes, 1); loadRes(); } };
+$('v-res').addEventListener('click', e => { if (e.target.id === 'rRe') loadRes(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) goView(b.dataset.ir); });
+
 /* ---------- navegação ---------- */
 function goView(v) {
-  document.querySelectorAll('nav button').forEach(x => { if (x.dataset.v === v) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  if (typeof sujo !== 'undefined') sujo = false;
+  document.querySelectorAll('nav button').forEach(x => { if (x.dataset.v === (v === 'res' ? 'agenda' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
   if (v === 'aj') fillCfg();
   if (v === 'cal') { calSel = calSel || todaySP(); loadMonth(); }
   if (v === 'planos') loadAss();
+  if (v === 'res') loadRes();
   if (v === 'adm' && abreAdm) abreAdm();
   scrollTo(0, 0);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goView(b.dataset.v); });
 
 /* ---------- início ---------- */
+document.querySelectorAll('[data-instbox]').forEach(x => { x.innerHTML = btInstalar(); });
+// atualização automática: espera se houver algo digitado e ainda não salvo
+let sujo = false;
+document.addEventListener('input', e => { if (!e.target.matches('[data-confirma]')) sujo = true; });
+document.addEventListener('submit', () => { sujo = false; });
+window.podeAtualizar = () => !sujo;
+window.guardaTela = () => { const v = document.querySelector('.view.on'); if (TOKEN && v) sessionStorage.setItem('barb_volta', v.id.slice(2)); };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 checkHashPop();
 {
@@ -1061,7 +1112,7 @@ checkHashPop();
   if (hk) history.replaceState(null, '', location.pathname);
   addEventListener('hashchange', () => { const k = new URLSearchParams(location.hash.slice(1)).get('k'); if (k) { history.replaceState(null, '', location.pathname); if (!TOKEN) firstAccess(k); } });
   const sess = sessGet();
-  if (sess && !hk) enter(sess).catch(() => { sessClear(); showLogin('Sua sessão expirou. Entre de novo.'); });
+  if (sess && !hk) enter(sess).then(() => { let v = null; try { v = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {} if (v && v !== 'agenda' && $('v-' + v)) goView(v); }).catch(() => { sessClear(); showLogin('Sua sessão expirou. Entre de novo.'); });
   else if (hk) firstAccess(hk);
   else showLogin();
 }

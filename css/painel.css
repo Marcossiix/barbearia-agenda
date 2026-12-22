@@ -72,3 +72,5 @@ nav.pillnav.seis button[aria-current=page] span{padding:0 12px 0 6px}
 .fadd{aspect-ratio:1;border:1.5px dashed rgba(212,175,55,.55);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:600;color:var(--brass2);cursor:pointer}.fadd small{color:var(--mute);font-weight:400;font-size:14px;margin-top:4px}.fadd.env{opacity:.6;pointer-events:none}
 .svf{display:grid;gap:12px}.svf .two,.svf .tres{margin:0}
 .svcset{scroll-margin-top:110px}
+.sega{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border-radius:99px;padding:4px;margin:4px 0 14px}.sega button{border:0;background:none;min-height:44px;border-radius:99px;color:var(--mute);font-weight:500;font-size:15px}.sega [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.dpe{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
