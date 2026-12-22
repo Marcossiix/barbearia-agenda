@@ -62,9 +62,17 @@ function waLink(phone, msg) {
   if (d.length <= 11) d = '55' + d;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
 }
+// tira o +55 do Brasil e o zero da operadora antes de cortar em DDD + número
+function foneBR(v) {
+  let d = String(v || '').replace(/\D/g, '').replace(/^0+/, '');
+  if (d.startsWith('55') && (d.length > 11 || /^\s*\+/.test(String(v)))) d = d.slice(2).replace(/^0+/, '');
+  return d.slice(0, 11);
+}
+// 10 números (fixo) ou 11 com o 9 depois do DDD
+const foneOk = d => d.length === 10 || (d.length === 11 && d[2] === '9');
 function maskPhone(el) {
   el.addEventListener('input', () => {
-    const d = el.value.replace(/\D/g, '').slice(0, 11);
+    const d = foneBR(el.value);
     let v = d;
     if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
     if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length === 11 ? 7 : 6)}-${d.slice(d.length === 11 ? 7 : 6)}`;

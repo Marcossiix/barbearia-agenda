@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=12">
+<link rel="stylesheet" href="css/base.css?v=13">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=12">
-<link rel="stylesheet" href="css/layout.css?v=12">
-<link rel="stylesheet" href="css/painel.css?v=12">
+<link rel="stylesheet" href="css/tema.css?v=13">
+<link rel="stylesheet" href="css/layout.css?v=13">
+<link rel="stylesheet" href="css/painel.css?v=13">
 </head>
 <body>
 
@@ -262,6 +262,7 @@ dialog[open]{animation:up .22s ease-out}
       <fieldset data-sec="whats"><legend>WhatsApp da barbearia</legend>
         <p class="small" style="margin:-4px 0 12px">Por ele o app manda a confirmação do agendamento e o lembrete de 20 minutos para o cliente.</p>
         <div class="wastate"><span id="waState">…</span><button type="button" class="chip" id="waRe">Atualizar</button></div>
+        <label class="liga" style="margin-top:10px"><span><b>Confirmação automática</b><small id="cfTxt"></small></span><input type="checkbox" role="switch" data-confirma></label>
         <div id="waConnect" hidden>
           <div class="two" style="margin-top:12px"><button type="button" class="btn" id="waQr">Conectar com QR code</button><button type="button" class="btn ghost" id="waPair">Conectar com código</button></div>
           <div class="field" style="margin-top:12px"><label for="waNum">Número do WhatsApp da barbearia (para conectar com código)</label><input class="inp" id="waNum" type="tel" inputmode="tel" placeholder="(21) 97495-9714"></div>
@@ -324,7 +325,7 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=12"></script>
+<script src="js/comum.js?v=13"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -358,7 +359,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=12'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=13'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
   setInterval(drawNow, 60000);
@@ -604,20 +605,47 @@ function openNew(date, m) {
 
 /* ---------- popup de novo agendamento ---------- */
 let pendingPop = null;
-function showPop(a, extra) {
-  const d = dateOf(a.starts_at), m = minOfDay(a.starts_at), first = (a.client_name || '').split(' ')[0];
+/* confirmação automática: um interruptor só, em dois lugares (aviso de novo agendamento e Ajustes) */
+function drawConfirma() {
+  const on = shop.confirma_auto !== false;
+  document.querySelectorAll('[data-confirma]').forEach(x => { x.checked = on; });
+  $('cfTxt').textContent = on ? 'O cliente recebe a confirmação assim que marca.' : 'Desligada. Você confirma cada cliente pelo aviso de novo agendamento.';
+}
+document.addEventListener('change', async e => {
+  const x = e.target.closest('[data-confirma]'); if (!x) return;
+  const quer = x.checked; x.disabled = true;
+  try { const r = await rpc('barb_admin_confirma', { p_token: TOKEN, p_ligado: quer }); shop.confirma_auto = r.confirma_auto; toast(quer ? 'Confirmação automática ligada' : 'Confirmação automática desligada'); }
+  catch (er) { toast(er.message); }
+  x.disabled = false; drawConfirma(); if ($('pop').open && popA) popConf(popA);
+});
+let popA = null;
+async function popConf(a) {
+  const box = $('popConf'); if (!box) return;
+  const d = dateOf(a.starts_at), first = (a.client_name || '').split(' ')[0];
   const quando = d === todaySP() ? 'hoje' : d === addDays(todaySP(), 1) ? 'amanhã' : fmtLong(d);
+  const manual = a.client_phone ? `<a class="btn wa full" target="_blank" rel="noopener" href="${waLink(a.client_phone, `Olá, ${first}! Seu horário na ${shop.name} está confirmado: ${a.service_nome}, ${quando} às ${hm(minOfDay(a.starts_at))}.\n\nPrecisa cancelar? ${new URL('./', location.href).href}?cancelar=${a.id}`)}">Confirmar no WhatsApp</a>` : '';
+  let env = [];
+  try { env = (await rpc('barb_admin_envios', { p_token: TOKEN, p_appt: a.id }) || []).filter(x => x.tipo === 'confirmacao' && x.canal === 'whatsapp'); } catch (e) {}
+  if (popA !== a || !$('popConf')) return;
+  if (env.some(x => x.ok)) box.innerHTML = '<p class="feito">Confirmação já enviada no WhatsApp</p>';
+  else if (shop.confirma_auto === false) box.innerHTML = manual;
+  else if (env.length) box.innerHTML = `<p class="err" style="margin:0 0 8px">A confirmação automática não foi enviada.</p>${manual}`;
+  else { box.innerHTML = '<p class="feito">Enviando a confirmação…</p>'; a._t = (a._t || 0) + 1; if (a._t < 6) setTimeout(() => { if (popA === a && $('pop').open) popConf(a); }, 3000); else box.innerHTML = manual; }
+}
+function showPop(a, extra) {
+  const d = dateOf(a.starts_at); popA = a; a._t = 0;
   $('popBody').innerHTML = `<p class="kicker">Novo agendamento pelo link</p>
-    <h2 style="font-size:38px">${esc(a.client_name)}</h2>
-    <p class="meta" style="color:var(--mute);margin:6px 0 10px">${esc(a.service_nome)} · ${esc(fmtRel(d))}</p>
-    <div class="when num">${hm(m)}</div>
+    <h2 style="font-size:30px">${esc(a.client_name)}</h2>
+    <p class="meta" style="color:var(--mute);margin:6px 0 10px">${esc(a.service_nome)}, ${esc(fmtRel(d).toLowerCase())}</p>
+    <div class="when num">${hm(minOfDay(a.starts_at))}</div>
     ${a.client_phone ? `<a class="ph" href="tel:${esc(a.client_phone)}">WhatsApp ${esc(phoneFmt(a.client_phone))}</a>` : '<p class="ph mute">Sem telefone</p>'}
-    <div class="stack" style="margin-top:0">
-      ${a.client_phone ? `<a class="btn wa" target="_blank" rel="noopener" href="${waLink(a.client_phone, `Olá ${first}! Seu horário na ${shop.name} está confirmado: ${a.service_nome}, ${quando} às ${hm(m)}.`)}">Confirmar no WhatsApp</a>` : ''}
+    <div class="stack" style="margin-top:0"><div id="popConf"></div>
+      <label class="liga"><span><b>Confirmação automática</b></span><input type="checkbox" role="switch" data-confirma></label>
       <button class="btn ghost" id="popVer">Ver na agenda</button>
       <button class="btn ghost" id="popOk">Fechar</button>
-    </div>${extra > 0 ? `<p class="small" style="margin:12px 0 0">Mais ${extra} novo${extra > 1 ? 's' : ''} em Próximos.</p>` : ''}`;
+    </div>${extra > 0 ? `<p class="small" style="margin:12px 0 0">Mais ${extra} novo${extra > 1 ? 's' : ''} na agenda.</p>` : ''}`;
   const p = $('pop'); if (!p.open) p.showModal();
+  drawConfirma(); popConf(a);
   p.onclick = e => {
     if (e.target === p || e.target.id === 'popOk') return p.close();
     if (e.target.id === 'popVer') { p.close(); goView('agenda'); day = d; refresh(); }
@@ -855,6 +883,7 @@ function fillCfg() {
   editPlanos = JSON.parse(JSON.stringify(shop.planos || []));
   drawPlanos();
   whatsStatus();
+  drawConfirma();
   let sec = 'loja'; try { sec = sessionStorage.getItem('barb_sec') || 'loja'; } catch (e) {}
   showSec(sec);
   $('senhaInfo').textContent = `Você entrou como ${eu ? eu.usuario : ''}. Ao trocar a senha, os outros aparelhos conectados precisam entrar de novo.`;

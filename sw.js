@@ -1,6 +1,6 @@
 // Cache simples da casca do app + notificações de novo agendamento
-const C = 'agenda-v12';
-const SHELL = ['painel.html', 'css/base.css?v=12', 'css/tema.css?v=12', 'css/layout.css?v=12', 'css/painel.css?v=12', 'icons/hero.webp', 'js/comum.js?v=12', 'icons/icon-192.png'];
+const C = 'agenda-v13';
+const SHELL = ['painel.html', 'css/base.css?v=13', 'css/tema.css?v=13', 'css/layout.css?v=13', 'css/painel.css?v=13', 'icons/hero.webp', 'js/comum.js?v=13', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {

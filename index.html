@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=12">
-<link rel="stylesheet" href="css/tema.css?v=12">
-<link rel="stylesheet" href="css/layout.css?v=12">
+<link rel="stylesheet" href="css/base.css?v=13">
+<link rel="stylesheet" href="css/tema.css?v=13">
+<link rel="stylesheet" href="css/layout.css?v=13">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -63,6 +63,8 @@ main.full{padding:0}
 .card .ft i{width:34px;height:34px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center}
 .card .ft i svg{width:18px}
 .aviso{margin:0 0 14px;padding:12px 18px;border-radius:18px;background:#f0d58c;color:#141005;font-weight:600;font-size:15px}
+.lemb{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:14px 18px;border-radius:20px;background:var(--panel);font-size:15px;line-height:1.4}
+.lemb svg{width:22px;color:var(--brass2);flex:none}
 /* agendar */
 .cover{position:relative;height:250px;background:linear-gradient(160deg,#5d4715,#17120a 75%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:26px}
 .cover>svg{height:206px}
@@ -112,8 +114,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=12"></script>
-<script src="js/arte.js?v=12"></script>
+<script src="js/comum.js?v=13"></script>
+<script src="js/arte.js?v=13"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -124,6 +126,8 @@ let toastT;
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); };
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ''; };
 const saved = () => { try { return JSON.parse(store('barb_cli') || '{}'); } catch (e) { return {}; } };
+// apaga telefone que ficou salvo cortado por causa do +55
+{ const t = store('barb_tel'); if (t && !foneOk(t)) store('barb_tel', null); const c = saved(); if (c.p && !foneOk(c.p.replace(/\D/g, ''))) store('barb_cli', JSON.stringify({ ...c, p: '' })); }
 const cancelTxt = m => m % 60 === 0 ? `${m / 60} hora${m === 60 ? '' : 's'}` : `${m} minutos`;
 const svcOf = id => st.shop.services.find(x => x.id === id);
 const durOf = v => v.min === v.max ? durTxt(v.min) : `${durTxt(v.min)} a ${durTxt(v.max)}`;
@@ -143,6 +147,7 @@ function put(html, nav, full) {
   $('navbox').innerHTML = nav ? `<nav class="pillnav" aria-label="Menu">${[['home', 'home', 'Início'], ['planos', 'star', 'Planos'], ['perfil', 'user', 'Perfil']].map(([v, i, l]) => `<button data-nav="${v}" aria-label="${l}" ${nav === v ? 'aria-current="page"' : ''}><i>${ICO[i]}</i><span>${l}</span></button>`).join('')}</nav>` : '';
 }
 const logo = () => /^data:image\//.test(st.shop.logo || '') ? esc(st.shop.logo) : 'icons/hero.webp';
+const conf = () => st.shop.confirma_auto !== false;
 const tx = k => (st.shop.textos || {})[k];
 const title = t => `<div class="pt"><button class="rnd" data-nav="home" aria-label="Voltar para o início">${ICO.back}</button><h1>${esc(t)}</h1></div>`;
 
@@ -161,7 +166,7 @@ function slide(el, fim) {
 }
 V.oi = () => {
   put(`<div class="hi"><img src="${logo()}" alt="${esc(st.shop.name)}">
-  <h1>${esc(tx('titulo') || 'Seu corte com hora marcada')}</h1><p>${esc(tx('sub') || 'Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.')}</p>
+  <h1>${esc(tx('titulo') || 'Seu corte com hora marcada')}</h1><p>${esc(tx('sub') || (conf() ? 'Escolha o serviço, o dia e o horário. A confirmação chega no seu WhatsApp.' : 'Escolha o serviço, o dia e o horário.'))}</p>
   <button class="start" id="start" aria-label="Começar"><u></u><i>${ICO.cut}</i><span>Arraste para começar</span>${ICO.go}</button>
   <button class="lnk" data-nav="perfil">Já é cliente? <b>Entrar com o telefone</b></button></div>`, null, true);
   slide($('start'), () => go('home'));
@@ -231,7 +236,7 @@ V.book = () => {
     <div class="h"><h2>Horário</h2></div>${hora}` : `<div class="info">
       ${s.address ? `<div><span>Endereço</span>${esc(s.address)}</div>` : ''}${s.phone ? `<div><span>WhatsApp</span>${esc(phoneFmt(s.phone))}</div>` : ''}
       <div><span>Funcionamento</span>${[1, 2, 3, 4, 5, 6, 0].map(w => { const h = s.hours[String(w)]; return `${DIAS[w]}: ${h ? `${h.abre} às ${h.fecha}` : 'fechado'}`; }).join('<br>')}</div>
-      <div><span>Aviso</span>Você recebe a confirmação e um lembrete 20 minutos antes pelo WhatsApp.</div></div>`}</div>
+      <div><span>Aviso</span>${conf() ? 'Você recebe a confirmação ao marcar e um lembrete 20 minutos antes pelo WhatsApp.' : 'Você recebe um lembrete 20 minutos antes pelo WhatsApp.'}</div></div>`}</div>
   <div class="foot"><div class="in"><div class="ln">${ICO.cal}<span>${dt ? esc(fmtRel(dt)) : 'Escolha o dia'}</span><span class="num">${st.time != null ? `${hm(st.time)} às ${hm(st.time + v.reserva)}` : 'Escolha o horário'}</span></div>
     <button class="btn full" id="next" ${st.time == null ? 'disabled' : ''}>Agendar</button></div></div>`, null, true);
   const dd = app.querySelector('.dd'), on = dd && dd.querySelector('[aria-pressed=true]');
@@ -270,7 +275,7 @@ async function confirmBook(ev) {
   const n = $('nm').value.trim(), s = $('sn').value.trim(), phone = $('ph').value.replace(/\D/g, ''), err = $('err'), b = $('go');
   if (n.length < 2) { err.textContent = 'Escreva seu nome.'; return $('nm').focus(); }
   if (s.length < 2) { err.textContent = 'Escreva seu sobrenome.'; return $('sn').focus(); }
-  if (phone.length < 10) { err.textContent = 'Escreva seu WhatsApp com DDD.'; return $('ph').focus(); }
+  if (!foneOk(phone)) { err.textContent = 'Confira o WhatsApp: DDD e número, como (21) 99999-9999.'; return $('ph').focus(); }
   err.textContent = ''; b.disabled = true; b.textContent = 'Marcando…';
   try {
     const name = `${n} ${s}`.replace(/\s+/g, ' ');
@@ -307,13 +312,11 @@ function checkPlan() {
 
 /* ---------- confirmado ---------- */
 V.done = () => {
-  const d = st.done, s = st.shop, date = dateOf(d.starts_at), m = minOfDay(d.starts_at), e = minOfDay(d.ends_at);
-  const msg = `Olá! Marquei ${d.servico} para ${date === todaySP() ? 'hoje' : fmtLong(date)} às ${hm(m)}. Nome: ${d.cliente}.`;
+  const d = st.done, date = dateOf(d.starts_at), m = minOfDay(d.starts_at), e = minOfDay(d.ends_at);
   put(title('Horário marcado') + `<div class="tk"><div class="when num">${hm(m)}</div><div class="day">${esc(fmtLong(date))}</div>
     <dl><dt>Serviço</dt><dd>${esc(d.servico)}${d.plano ? ' <span class="tag-plano">pelo plano</span>' : ''}</dd><dt>Reservado</dt><dd class="num">${hm(m)} até ${hm(e)}</dd><dt>Nome</dt><dd>${esc(d.cliente)}</dd></dl></div>
-    <div class="acts"><button class="btn" id="lembrar">Me lembrar 20 min antes</button>
-      ${s.phone ? `<a class="btn wa" href="${waLink(s.phone, msg)}" target="_blank" rel="noopener">Avisar a barbearia no WhatsApp</a>` : ''}
-      <button class="btn ghost" id="ics">Salvar na agenda do celular</button><button class="btn ghost" data-nav="home">Marcar outro horário</button>
+    <p class="lemb">${ICO.chat}<span>${conf() ? 'A confirmação chega no seu WhatsApp, e o lembrete 20 minutos antes é automático.' : 'O lembrete chega no seu WhatsApp 20 minutos antes, sem você precisar fazer nada.'}</span></p>
+    <div class="acts"><button class="btn" data-nav="home">Voltar para o início</button><button class="btn ghost" id="ics">Salvar na agenda do celular</button>
       <button class="btn warn" data-cx="${esc(d.id)}">Cancelar este horário</button></div>`, 'home');
 };
 function ics() {
@@ -340,7 +343,7 @@ function login(msg) {
     <form id="cl" novalidate style="position:relative"><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
     <p class="err" id="clErr" role="alert">${esc(msg || '')}</p><button class="btn full">Entrar</button><button type="button" class="lnk" data-nav="home">Primeira vez? <b>Marcar um horário</b></button></form></div>`, 'perfil');
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
-  $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (d.length < 10) { $('clErr').textContent = 'Digite seu telefone com DDD.'; return; } openArea(d); };
+  $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d); };
 }
 async function openArea(phone) {
   put(title('Perfil') + '<p class="none">Carregando…</p>', 'perfil');
@@ -410,11 +413,6 @@ document.addEventListener('click', async ev => {
   else if (b.id === 'next') openForm();
   else if (b.id === 'ics') ics();
   else if (b.id === 'clOut') { store('barb_tel', null); store('barb_cli', null); store('barb_meus', null); st.next = []; go('oi'); }
-  else if (b.id === 'lembrar') {
-    b.disabled = true; b.textContent = 'Ativando…';
-    try { const sub = await pushSubscribe(); await rpc('barb_client_push_save', { p_appt: st.done.id, p_sub: sub }); b.textContent = 'Lembrete ativado'; toast('Você vai receber um aviso 20 minutos antes.'); }
-    catch (e) { b.disabled = false; b.textContent = 'Me lembrar 20 min antes'; toast(e.message); }
-  }
   else if (b.id === 'doCancel') {
     if (!D.c) { D.c = 1; b.textContent = 'Toque de novo para confirmar'; return; }
     b.disabled = true;

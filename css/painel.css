@@ -59,3 +59,9 @@ nav.pillnav button[aria-current=page] span{padding:0 14px 0 8px}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
 nav.pillnav.seis{gap:4px;padding:5px}nav.pillnav.seis i{width:42px;height:42px}nav.pillnav.seis button{min-height:42px;font-size:13px}
 nav.pillnav.seis button[aria-current=page] span{padding:0 12px 0 6px}
+.liga{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-radius:20px;background:var(--panel2);cursor:pointer}
+.liga span{flex:1;line-height:1.35}.liga b{font-weight:600}.liga small{display:block;font-size:14px;color:var(--mute)}
+.liga input{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;border-radius:99px;background:#4a4a4a;position:relative;margin:0;transition:background .2s;cursor:pointer}
+.liga input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.liga input:checked{background:var(--brass)}.liga input:checked::after{transform:translateX(22px)}.liga input:disabled{opacity:.5}
+.feito{margin:0;padding:14px 16px;border-radius:20px;background:rgba(63,191,122,.14);color:#8fe0b4;font-weight:600;text-align:center}
