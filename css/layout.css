@@ -61,3 +61,5 @@ legend{padding:0}
 .hi h1,.login .lt{font-weight:800!important}.hi>p,.login .lt+p{font-weight:400;color:#ece7da!important}
 /* a foto fica mais apagada atrás da logo e dos campos */
 .hi:not(.ini)::before,.login::before{opacity:.15!important}
+/* fotos dos cortes em preto e branco: o dourado fica sendo a única cor da tela */
+.card .pic img,.ban>img,.pl>img,.gal img,.mf img,.fto img{filter:grayscale(1) contrast(1.06) brightness(.92)}
