@@ -1,6 +1,6 @@
 // Cache simples da casca do app + notificações de novo agendamento
-const C = 'agenda-v31';
-const SHELL = ['painel.html', 'css/base.css?v=31', 'css/tema.css?v=31', 'css/layout.css?v=31', 'css/painel.css?v=31', 'icons/hero.webp', 'js/gsap.min.js?v=31', 'js/abertura.js?v=31', 'js/comum.js?v=31', 'icons/icon-192.png'];
+const C = 'agenda-v32';
+const SHELL = ['painel.html', 'css/base.css?v=32', 'css/tema.css?v=32', 'css/layout.css?v=32', 'css/painel.css?v=32', 'icons/hero.webp', 'js/gsap.min.js?v=32', 'js/abertura.js?v=32', 'js/comum.js?v=32', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
@@ -15,22 +15,29 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch (er) { d = { title: 'Novo horário', body: e.data ? e.data.text() : '' }; }
   const opts = {
-    body: d.body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
-    tag: d.id || 'teste', renotify: true, requireInteraction: !d.test, vibrate: [200, 100, 200],
+    body: d.body, icon: 'icons/icon-192.png', badge: 'icons/selo.png',
+    tag: d.id || 'teste', renotify: true, requireInteraction: !d.test && !d.cliente, vibrate: [200, 100, 200],
     data: d,
     actions: d.phone ? [{ action: 'whats', title: 'Chamar no WhatsApp' }, { action: 'ver', title: 'Ver na agenda' }] : []
   };
   e.waitUntil((async () => {
     await self.registration.showNotification(d.title || 'Novo horário', opts);
     const list = await clients.matchAll({ type: 'window', includeUncontrolled: true });
-    list.forEach(c => c.postMessage({ type: d.cancel ? 'cancelado' : 'novo', data: d }));
+    list.forEach(c => c.postMessage({ type: d.cliente ? 'cliente' : d.cancel ? 'cancelado' : 'novo', data: d }));
   })());
 });
 
 self.addEventListener('notificationclick', e => {
   const d = e.notification.data || {};
   e.notification.close();
-  if (d.cliente) { e.waitUntil(clients.openWindow(self.registration.scope)); return; }
+  if (d.cliente) {
+    e.waitUntil((async () => {
+      const l = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const c of l) if (!c.url.includes('painel.html')) return c.focus();
+      return clients.openWindow(self.registration.scope + (d.id ? '?cancelar=' + d.id : ''));
+    })());
+    return;
+  }
   if (e.action === 'whats' && d.phone) {
     const first = String(d.name || '').split(' ')[0];
     e.waitUntil(clients.openWindow(waUrl(d.phone, `Olá ${first}! Recebi seu agendamento de ${d.servico}. Te espero!`)));

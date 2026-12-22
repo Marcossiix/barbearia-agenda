@@ -101,6 +101,20 @@ async function pushSubscribe() {
   return sub.toJSON();
 }
 
+// pede a permissão no toque da pessoa (o iPhone só aceita assim); não segura nada enquanto ela decide
+const pedePermissao = () => pushOk() && Notification.permission === 'default' ? Promise.resolve(Notification.requestPermission()).catch(() => 'default') : Promise.resolve(pushOk() ? Notification.permission : 'denied');
+// aviso que desce do alto da tela, como mensagem que chega
+function avisoTopo(titulo, texto) {
+  document.querySelectorAll('.avt').forEach(x => x.remove());
+  const d = document.createElement('div'); d.className = 'avt'; d.setAttribute('role', 'status');
+  d.innerHTML = `<img src="icons/emblema-96.png" alt=""><div><p><b></b><span>agora</span></p><p></p></div>`;
+  d.querySelector('b').textContent = titulo; d.querySelector('div').lastChild.textContent = texto; document.body.append(d);
+  let y0 = null; const sai = () => { d.classList.remove('on'); setTimeout(() => d.remove(), 350); };
+  d.onclick = sai; d.onpointerdown = e => { y0 = e.clientY; }; d.onpointermove = e => { if (y0 !== null && y0 - e.clientY > 14) sai(); };
+  requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('on'))); if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+  setTimeout(sai, 7000);
+}
+
 // Horários livres de um dia para um serviço (em minutos do dia)
 function slotsFor(shop, date, reserva, busy, step = 10) {
   const h = shop.hours && shop.hours[String(dow(date))];
@@ -173,9 +187,42 @@ function ofereceInst() {
   let ja = null; try { ja = localStorage.getItem('barb_inst'); } catch (e) {}
   if (ehAndroid() && convInst && !ja && !isStandalone()) pedeInst();
 }
+/* iPhone: a Apple só instala pelo menu Compartilhar do Safari, e nenhum site consegue abrir esse menu.
+   Então o botão leva direto ao Safari (com ?instalar=1) e lá o guia já aparece apontando o lugar certo. */
+const ehSafari = () => ehIOS() && /Version\/[\d.]+.*Safari\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|Ddg\/|YaBrowser|Brave/i.test(navigator.userAgent) && !dentroDeApp();
+const ICO_INST = {
+  comp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H6a1.500 1.500 0 0 0-1.500 1.500v8A1.500 1.500 0 0 0 6 21h12a1.500 1.500 0 0 0 1.500-1.500v-8A1.500 1.500 0 0 0 18 10h-1"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M12 8.500v7M8.500 12h7"/></svg>',
+  pts: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.500" cy="12" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="18.500" cy="12" r="1.900"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'
+};
+function guiaIphone(foraDoSafari) {
+  const v = +(navigator.userAgent.match(/Version\/(\d+)/) || [])[1] || 0, ipad = !/iPhone|iPod/.test(navigator.userAgent), novo = v >= 26 && !ipad;
+  const passos = foraDoSafari ? [['pts', 'Toque nos três pontinhos e escolha <b>Abrir no Safari</b>'], ['comp', 'No Safari, toque de novo em <b>Instalar na tela inicial</b>']]
+    : [novo ? ['pts', 'Toque nos três pontinhos e em <b>Compartilhar</b>'] : ['comp', `Toque em <b>Compartilhar</b>, ${ipad ? 'no alto da tela' : 'na barra de baixo'}`], ['mais', 'Role a lista e toque em <b>Adicionar à Tela de Início</b>'], ['ok', 'Toque em <b>Adicionar</b>']];
+  let d = document.getElementById('instI'); if (!d) { d = document.createElement('dialog'); d.id = 'instI'; document.body.appendChild(d); }
+  d.className = foraDoSafari ? 'sem' : ipad ? 'alto' : novo ? 'dir' : '';
+  d.innerHTML = `<button type="button" class="fx" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>${foraDoSafari ? 'Abra no Safari' : 'Falta só adicionar à tela'}</h2><ol>${passos.map(p => `<li><i>${ICO_INST[p[0]]}</i><span>${p[1]}</span></li>`).join('')}</ol><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13.500l7 7 7-7"/></svg>`;
+  d.onclick = e => { if (e.target === d) d.close(); }; if (!d.open) d.showModal();
+}
+function instalarIphone() {
+  if (ehSafari()) return guiaIphone();
+  let saiu = false; const s = () => { saiu = true; };
+  addEventListener('pagehide', s, { once: true }); document.addEventListener('visibilitychange', s, { once: true }); addEventListener('blur', s, { once: true });
+  location.href = `x-safari-https://${location.host}${location.pathname}?instalar=1`;
+  // o Instagram e o Facebook podem segurar a página: se nada abriu, mostra o caminho manual
+  setTimeout(() => { if (!saiu && !document.hidden) guiaIphone(true); }, 2200);
+}
+// chegou pelo botão: espera a abertura terminar e já mostra o guia
+if (/[?&]instalar=1/.test(location.search)) addEventListener('load', () => {
+  history.replaceState(null, '', location.pathname);
+  if (isStandalone() || !ehIOS()) return;
+  const t = setInterval(() => { if (document.getElementById('abre')) return; clearInterval(t); setTimeout(() => ehSafari() ? guiaIphone() : guiaIphone(true), 500); }, 200);
+});
 async function instalar() {
   if (convInst) return pedeInst();
-  const dentro = dentroDeApp(), ios = ehIOS();
+  if (ehIOS()) return instalarIphone();
+  const dentro = dentroDeApp();
   if (ehAndroid()) {
     // dentro do Instagram e parecidos não dá para instalar: abre a mesma página no Chrome
     if (dentro) { location.href = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`; return; }
@@ -185,11 +232,10 @@ async function instalar() {
     b.forEach(x => { x.style.opacity = ''; });
     if (convInst) return pedeInst();
   }
-  const passos = dentro ? [`Toque nos três pontinhos e escolha abrir no ${ios ? 'Safari' : 'Chrome'}.`, 'Na página aberta lá, toque de novo em Instalar na tela inicial.']
-    : ios ? ['Toque em Compartilhar, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.', 'Role a lista e toque em Adicionar à Tela de Início.', 'Toque em Adicionar. O ícone da barbearia aparece junto dos seus apps.']
+  const passos = dentro ? [`Toque nos três pontinhos e escolha abrir no Chrome.`, 'Na página aberta lá, toque de novo em Instalar na tela inicial.']
     : ['Abra o menu do navegador, os três pontinhos no canto.', 'Toque em Instalar app ou Adicionar à tela inicial.', 'Confirme em Instalar. Se o ícone da barbearia já está no celular, é só abrir por ele.'];
   let d = document.getElementById('instD'); if (!d) { d = document.createElement('dialog'); d.id = 'instD'; document.body.appendChild(d); }
-  d.innerHTML = `<button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>${dentro ? 'Abra no navegador' : ios ? 'Instalar no iPhone' : 'Instalar no celular'}</h2><ol>${passos.map(p => `<li>${p}</li>`).join('')}</ol><button type="button" class="btn full">Entendi</button>`;
+  d.innerHTML = `<button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>${dentro ? 'Abra no navegador' : 'Instalar no celular'}</h2><ol>${passos.map(p => `<li>${p}</li>`).join('')}</ol><button type="button" class="btn full">Entendi</button>`;
   d.onclick = e => { if (e.target === d || e.target.closest('button')) d.close(); }; d.showModal();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-inst]')) instalar(); });
