@@ -2,7 +2,7 @@
 :root{
   --bg:#000000; --panel:#111111; --panel2:#1a1a1a; --line:#2c2c2c;
   --ink:#f5f1e6; --mute:#a3a09a; --dim:#6b6862;
-  --brass:#d4af37; --brass2:#f0d27a; --steel:#8c7424; --wine:#d4af37; --ok:#d4af37;
+  --brass:#f9b81c; --brass2:#ffd75e; --steel:#8c7424; --wine:#f9b81c; --ok:#f9b81c;
   --r:14px; --rs:9px;
   --disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -24,7 +24,7 @@ button{cursor:pointer}
 .inp{width:100%;min-height:50px;padding:12px 14px;border-radius:var(--rs);border:1px solid var(--line);background:var(--panel);font-size:16px}
 .inp:focus{border-color:var(--brass);outline:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:var(--rs);
-  border:0;background:var(--brass);color:#000;font-weight:700;font-size:16px;text-decoration:none}
+  border:0;background:var(--gold-grad);color:#000;font-weight:700;font-size:16px;text-decoration:none}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}

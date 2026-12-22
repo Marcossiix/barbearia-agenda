@@ -1,6 +1,6 @@
 /* Layout do app (cliente e barbeiro): superfícies lisas, tudo em pílulas, menu flutuante. Preto e dourado. */
-:root{--bg:#0a0a0a;--panel:#1a1a1a;--panel2:#232323;--brass:#dcb350;--brass2:#edcd7e;--ink:#f7f4ec;--mute:#aaa59a;--dim:#8a857a;
-  --gold-grad:var(--brass);--line2:transparent;--disp:"Figtree",system-ui,sans-serif;--r:22px;--rs:18px}
+:root{--bg:#0a0a0a;--panel:#1a1a1a;--panel2:#232323;--brass:#f9b81c;--brass2:#ffd75e;--ink:#f7f4ec;--mute:#aaa59a;--dim:#8a857a;
+  --gold-grad:linear-gradient(180deg,#ffd45c,#f4ab0c);--line2:transparent;--disp:"Figtree",system-ui,sans-serif;--r:22px;--rs:18px}
 body{background:var(--bg)}
 h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;line-height:1.2}
 h1{background:none;color:var(--ink)}
@@ -16,7 +16,7 @@ dialog{background:#141414;border:0;border-radius:28px 28px 0 0}
 .pillnav svg{width:22px;height:22px}
 .pillnav button span{display:none}
 .pillnav button[aria-current=page]{background:#fff;color:#141005}
-.pillnav button[aria-current=page] i{background:var(--brass)}
+.pillnav button[aria-current=page] i{background:var(--gold-grad)}
 .pillnav button[aria-current=page] span{display:block;padding:0 18px 0 10px}
 /* folha que sobe de baixo */
 dialog{padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;color:var(--ink);overflow:auto}
@@ -35,11 +35,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .dc h3{font-size:16px;font-weight:600;margin:0}.dc .gr{font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);margin:8px 0 0}.dc .gr small{font-size:15px;font-weight:400;color:var(--mute);margin-left:8px;letter-spacing:0}
 .dc p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 .dlado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:end}.dlado.rs{grid-template-columns:minmax(0,1fr) 128px;align-items:center}
-.dbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;min-height:96px}.dbar div{display:flex;flex-direction:column;align-items:center;gap:4px}.dbar b{font-size:13px;color:var(--mute)}.dbar i{width:100%;max-width:18px;border-radius:6px;background:#7a6230}.dbar .on i{background:var(--brass)}.dbar .on b{color:var(--brass2)}.dbar span{font-size:12px;color:var(--mute)}
+.dbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;min-height:96px}.dbar div{display:flex;flex-direction:column;align-items:center;gap:4px}.dbar b{font-size:13px;color:var(--mute)}.dbar i{width:100%;max-width:18px;border-radius:6px;background:#957010}.dbar .on i{background:var(--gold-grad)}.dbar .on b{color:var(--brass2)}.dbar span{font-size:12px;color:var(--mute)}
 .dros{width:128px;display:block}
 .dleg{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.08)}.dleg li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px;color:var(--mute)}.dleg i{width:10px;height:10px;border-radius:50%;flex:none}.dleg b{margin-left:auto;color:var(--ink);font-weight:600;white-space:nowrap}
 .dtres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}.dtres b{display:block;font-size:20px;color:var(--brass2)}.dtres span{font-size:14px;color:var(--mute)}
-.dit{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:22px;padding:10px 16px 10px 10px;margin-bottom:8px}.dit .mf{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#4a3913,#1d170b);display:grid;place-items:end center}.dit .mf img{width:100%;height:100%;object-fit:cover}.dit .mf svg{width:100%;display:block}
+.dit{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:22px;padding:10px 16px 10px 10px;margin-bottom:8px}.dit .mf{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#5c4408,#1d170b);display:grid;place-items:end center}.dit .mf img{width:100%;height:100%;object-fit:cover}.dit .mf svg{width:100%;display:block}
 .dit .tx{flex:1;min-width:0}.dit .tx b{display:block;font-weight:600;font-size:16px}.dit .tx span{display:block;font-size:14px;color:var(--mute)}.dit .tx em{font-style:normal;font-size:14px;color:#8fe0b4}.dit>strong{color:var(--brass2);white-space:nowrap}
 .dh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px}.dh h2{font-size:19px;margin:0}
 .dmais summary{list-style:none;text-align:center;padding:14px;font-weight:600;color:var(--brass2);cursor:pointer}.dmais summary::-webkit-details-marker{display:none}.dmais[open] summary{display:none}
@@ -64,4 +64,17 @@ legend{padding:0}
 /* fotos dos cortes em preto e branco: o dourado fica sendo a única cor da tela */
 .card .pic img,.ban>img,.pl>img,.gal img,.mf img,.fto img{filter:grayscale(1) contrast(1.06) brightness(.92)}
 .login .brand{width:min(100%,38vh)!important;margin:0 auto 8px!important}
-html,main{overflow-x:clip}
+/* X para sair sem alterar */
+.fx{position:sticky;top:14px;float:right;z-index:4;width:44px;height:44px;margin:14px 14px -58px 0;border:0;border-radius:50%;background:#2b2b2b;color:var(--ink);display:grid;place-items:center;cursor:pointer}.fx svg{width:20px}
+.sh h2:first-of-type,.sh .kicker,#instD h2{padding-right:54px}#instD .fx{margin:-8px -6px -36px 0;top:0}
+/* botão ainda não liberado: cinza, para não parecer dourado apagado */
+.btn[disabled]:not(.ghost):not(.warn){opacity:1;background:#2a2a2a;color:#a19b8e}
+/* comporta-se como app: sem zoom, sem a tela balançar para os lados; só as fileiras de botões e fotos correm na horizontal */
+html{overflow-x:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+main,.wrap,.view{max-width:100%}main{overflow-x:clip}img,svg{max-width:100%}
+.pills,.dd,.gal,.secnav{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+button,nav,.pillnav,.start{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 16px nos campos: abaixo disso o iPhone dá zoom sozinho ao digitar */
+input,select,textarea{font-size:16px!important}

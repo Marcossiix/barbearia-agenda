@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Vasconcellos Barbearia: agende seu horário</title>
 <!-- cartão que aparece no WhatsApp, Instagram e Facebook quando alguém cola o link -->
 <meta property="og:type" content="website">
@@ -10,7 +10,7 @@
 <meta property="og:title" content="Vasconcellos Barbearia: agende seu horário">
 <meta property="og:description" content="Escolha o serviço, o dia e a hora. A gente te lembra 20 minutos antes.">
 <meta property="og:url" content="https://barbearia.nuvyq.com.br/">
-<meta property="og:image" content="https://barbearia.nuvyq.com.br/icons/convite.jpg">
+<meta property="og:image" content="https://barbearia.nuvyq.com.br/icons/convite2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,6 +18,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Escolha o serviço, o dia e o horário e marque seu corte em menos de um minuto.">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="cliente.webmanifest">
@@ -27,9 +28,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=25">
-<link rel="stylesheet" href="css/tema.css?v=25">
-<link rel="stylesheet" href="css/layout.css?v=25">
+<link rel="stylesheet" href="css/base.css?v=27">
+<link rel="stylesheet" href="css/tema.css?v=27">
+<link rel="stylesheet" href="css/layout.css?v=27">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -51,7 +52,7 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 .hi p{color:var(--mute);margin:12px 0 26px;max-width:34ch;position:relative}
 .start{--x:0px;--p:0;position:relative;display:flex;align-items:center;width:100%;height:70px;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-weight:600;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .start u{position:absolute;left:7px;top:7px;bottom:7px;width:calc(54px + var(--x));border-radius:99px;background:rgba(220,179,80,calc(var(--p)*.55));transition:width .4s cubic-bezier(.2,.9,.3,1),background .4s}
-.start i{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center;flex:none;transform:translateX(var(--x));transition:transform .4s cubic-bezier(.2,.9,.3,1);animation:dica 3s 1.2s ease-in-out infinite}
+.start i{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:var(--gold-grad);color:#141005;display:grid;place-items:center;flex:none;transform:translateX(var(--x));transition:transform .4s cubic-bezier(.2,.9,.3,1);animation:dica 3s 1.2s ease-in-out infinite}
 .start i svg{width:25px;transform:rotate(calc(var(--p)*360deg));transition:transform .4s}
 .start span{flex:1;text-align:center;opacity:calc(1 - var(--p)*1.8);background:linear-gradient(100deg,#b9b3a6 40%,#fff 50%,#b9b3a6 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:luz 3s linear infinite}
 .start>svg{width:24px;margin-right:14px;color:var(--brass2);opacity:calc(1 - var(--p)*1.8);flex:none}
@@ -80,25 +81,25 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 .pills{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 22px;padding:0 18px;scrollbar-width:none}
 .pills::-webkit-scrollbar,.dd::-webkit-scrollbar{display:none}
 .pills button,.seg button{flex:none;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--panel);color:var(--mute);font-size:15px;font-weight:500}
-.pills [aria-pressed=true],.seg [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.pills [aria-pressed=true],.seg [aria-pressed=true]{background:var(--gold-grad);color:#141005;font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{border:0;border-radius:22px;background:var(--panel);padding:8px 8px 12px;text-align:left;display:flex;flex-direction:column}
-.card .pic{display:block;border-radius:16px;background:linear-gradient(160deg,#4a3913,#1d170b);overflow:hidden;padding-top:10px}
+.card .pic{display:block;border-radius:16px;background:linear-gradient(160deg,#5c4408,#1d170b);overflow:hidden;padding-top:10px}
 .card .pic svg{display:block;width:100%}
 .card .pic.ft1{position:relative;aspect-ratio:6/5;padding:0}.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .nm{font-weight:600;font-size:15px;line-height:1.25;padding:10px 6px 0}
 .card .du{font-size:13px;color:var(--mute);padding:2px 6px 8px}
 .card .ft{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 6px;margin-top:auto;font-weight:700;font-size:17px}
-.card .ft i{width:34px;height:34px;border-radius:50%;background:var(--brass);color:#141005;display:grid;place-items:center}
+.card .ft i{width:34px;height:34px;border-radius:50%;background:var(--gold-grad);color:#141005;display:grid;place-items:center}
 .card .ft i svg{width:18px}
-.aviso{margin:0 0 14px;padding:12px 18px;border-radius:18px;background:#f0d58c;color:#141005;font-weight:600;font-size:15px}
+.aviso{margin:0 0 14px;padding:12px 18px;border-radius:18px;background:#ffe08a;color:#141005;font-weight:600;font-size:15px}
 .lemb{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:14px 18px;border-radius:20px;background:var(--panel);font-size:15px;line-height:1.4}
 .lemb svg{width:22px;color:var(--brass2);flex:none}
 /* agendar */
-.cover{position:relative;height:250px;background:linear-gradient(160deg,#5d4715,#17120a 75%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:26px}
+.cover{position:relative;height:250px;background:linear-gradient(160deg,#76570a,#17120a 75%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:26px}
 .cover>svg{height:206px}
 .cover.cf{height:340px;padding:0}.gal{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.pts{position:absolute;left:0;right:0;bottom:42px;display:flex;gap:6px;justify-content:center;pointer-events:none}.pts i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .2s}.pts i.on{width:22px;background:var(--brass)}
+.pts{position:absolute;left:0;right:0;bottom:42px;display:flex;gap:6px;justify-content:center;pointer-events:none}.pts i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .2s}.pts i.on{width:22px;background:var(--gold-grad)}
 .cover .rnd{position:absolute;top:18px;background:rgba(10,10,10,.6)}
 .sheetp{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:var(--bg);padding:24px 18px 200px}
 .ttl{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
@@ -108,12 +109,12 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 .dd{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 24px;padding:0 18px;scrollbar-width:none}
 .dd button{flex:none;width:54px;padding:12px 5px 5px;border:0;border-radius:99px;background:var(--panel);display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .dd button b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--ink);font-weight:600}
-.dd [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:600}
+.dd [aria-pressed=true]{background:var(--gold-grad);color:#141005;font-weight:600}
 .dd [aria-pressed=true] b{background:#fff;color:#141005}
 .dd button:disabled{opacity:.35}
 .tt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tt button{min-height:46px;border-radius:99px;border:0;background:var(--panel);font-size:15px;font-weight:500}
-.tt [aria-pressed=true]{background:var(--brass);color:#141005;font-weight:700}
+.tt [aria-pressed=true]{background:var(--gold-grad);color:#141005;font-weight:700}
 .foot{position:fixed;z-index:6;left:0;right:0;bottom:0;background:#141414;border-radius:26px 26px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.5)}
 .foot .in{max-width:480px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
 .foot .ln{display:flex;gap:10px;align-items:center;font-size:15px;margin-bottom:12px}
@@ -135,17 +136,17 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 .two2 div{background:var(--panel);border-radius:20px;padding:16px}.two2 b{display:block;font-size:32px;line-height:1.1;color:var(--brass2)}.two2 span{font-size:14px;color:var(--mute)}
 .hrow{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--panel);margin-bottom:8px;font-size:15px}
 .hrow b{color:var(--brass2);min-width:48px}.hrow button{margin-left:auto}
-.mini2{border:0;border-radius:99px;background:rgba(212,175,55,.16);color:var(--brass2);font-weight:600;font-size:14px;min-height:44px;padding:0 16px;flex:none}
+.mini2{border:0;border-radius:99px;background:rgba(249,184,28,.16);color:var(--brass2);font-weight:600;font-size:14px;min-height:44px;padding:0 16px;flex:none}
 .fld2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 </style>
 </head>
 <body>
 <main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
 <div id="navbox"></div>
-<dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
+<dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=25"></script>
-<script src="js/arte.js?v=25"></script>
+<script src="js/comum.js?v=27"></script>
+<script src="js/arte.js?v=27"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -261,7 +262,7 @@ V.book = () => {
   const fts = fotosDe(v.id), gal = app.querySelector('.gal'), gx = gal && gal.dataset.id === v.id ? gal.scrollLeft : 0;
   put(`<div class="cover cf">${fts.length ? `<div class="gal" data-id="${esc(v.id)}" tabindex="0" aria-label="Fotos de ${esc(v.nome)}">${fts.map((f, i) => `<img src="${fotoUrl(f)}" alt="${esc(v.nome)}, foto ${i + 1} de ${fts.length}">`).join('')}</div>${fts.length > 1 ? `<div class="pts">${fts.map((f, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}` : `<div class="gal">${fotoServ(v.id, null, esc(v.nome))}</div>`}<button class="rnd" data-nav="home" style="left:18px" aria-label="Voltar">${ICO.back}</button>
     ${s.phone ? `<a class="rnd" style="right:18px" href="${waLink(s.phone, `Olá! Quero saber sobre ${v.nome}.`)}" target="_blank" rel="noopener" aria-label="Perguntar no WhatsApp">${ICO.chat}</a>` : ''}</div>
-  <div class="sheetp"><div class="ttl"><div><h1>${esc(v.nome)}</h1><p>${durOf(v)}, ${esc(s.name)}</p></div>${v.preco ? `<b class="num">${money(v.preco)}</b>` : ''}</div>
+  <div class="sheetp"><div class="ttl"><div><h1>${esc(v.nome)}</h1><p>${durOf(v)}, ${s.barbeiro ? 'com ' + esc(s.barbeiro) : esc(s.name)}</p></div>${v.preco ? `<b class="num">${money(v.preco)}</b>` : ''}</div>
     <div class="seg"><button data-tab="hora" aria-pressed="${st.tab === 'hora'}">Horário</button><button data-tab="sobre" aria-pressed="${st.tab === 'sobre'}">Sobre</button></div>
     ${st.tab === 'hora' ? `<div class="h"><h2>${dt ? MESES[+dt.slice(5, 7) - 1].replace(/^./, c => c.toUpperCase()) + ' ' + dt.slice(0, 4) : 'Dia'}</h2></div>
     <div class="dd">${days().map(k => `<button data-d="${k.d}" aria-pressed="${k.d === dt}" ${k.open ? '' : 'disabled'} aria-label="${esc(fmtLong(k.d))}${k.open ? '' : ', fechado'}">${k.d === todaySP() ? 'hoje' : DIAS3[k.w]}<b class="num">${+k.d.slice(8)}</b></button>`).join('')}</div>

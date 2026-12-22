@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Agenda do barbeiro</title>
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=25">
+<link rel="stylesheet" href="css/base.css?v=27">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -53,7 +54,7 @@
 .now::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#fff}
 .closed{margin:18px 0;padding:16px;border-radius:var(--r);border:1px dashed var(--line);color:var(--mute)}
 .fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(86px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;
-  background:var(--brass);color:#000;border:0;font-size:32px;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:7}
+  background:var(--gold-grad);color:#000;border:0;font-size:32px;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:7}
 /* navegação inferior */
 nav{position:fixed;left:0;right:0;bottom:0;background:#050505;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:8}
 nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
@@ -83,7 +84,7 @@ legend{font-family:var(--disp);font-size:26px;font-weight:800;margin-bottom:12px
 .svcset .h b{font-family:var(--disp);font-size:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
-.chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#000}
+.chip[aria-pressed=true]{background:var(--gold-grad);border-color:var(--brass);color:#000}
 .wk{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
 .wk label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
 .wk input[type=checkbox],.sw input{width:22px;height:22px;accent-color:var(--brass)}
@@ -106,7 +107,7 @@ dialog[open]{animation:up .22s ease-out}
 .sh .sec{margin-top:18px}
 .sh .sec>p{margin:0 0 8px;font-size:14px;color:var(--mute)}
 .btn.warn{background:transparent;border:1px solid #5a2a26;color:#f0a39c}
-.btn.okb{background:var(--brass);color:#000}
+.btn.okb{background:var(--gold-grad);color:#000}
 /* calendário */
 .mhead{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
 .mhead h1{flex:1;font-size:36px}
@@ -115,7 +116,7 @@ dialog[open]{animation:up .22s ease-out}
 .cal button{min-height:74px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:4px 3px;text-align:left;display:flex;flex-direction:column;gap:2px;overflow:hidden}
 .cal button .d{font-family:var(--disp);font-size:18px;font-weight:800;line-height:1;padding-left:2px}
 .cal button .nm{font-size:11px;line-height:1.15;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#1d1a10;border-left:2px solid var(--brass);padding:1px 3px;border-radius:2px}
-.cal button .cnt{align-self:flex-start;margin-top:4px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--brass);color:#000;font-weight:800;font-size:14px;display:grid;place-items:center}
+.cal button .cnt{align-self:flex-start;margin-top:4px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--gold-grad);color:#000;font-weight:800;font-size:14px;display:grid;place-items:center}
 .cal button .who{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
 .cal button.out{opacity:.25}
 .cal button.closedd{background:#080808}
@@ -138,9 +139,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=25">
-<link rel="stylesheet" href="css/layout.css?v=25">
-<link rel="stylesheet" href="css/painel.css?v=25">
+<link rel="stylesheet" href="css/tema.css?v=27">
+<link rel="stylesheet" href="css/layout.css?v=27">
+<link rel="stylesheet" href="css/painel.css?v=27">
 </head>
 <body>
 
@@ -183,9 +184,15 @@ dialog[open]{animation:up .22s ease-out}
 
 <div id="appv" hidden>
   <!-- AGENDA -->
+  <!-- CABEÇALHO: aparece em todas as telas -->
+  <header class="topo"><div class="wrap">
+    <img class="mark" src="icons/emblema-96.png" alt="Logo da Vasconcellos Barbearia">
+    <span class="hi2"><small id="shopName"></small><b><span id="oi"></span><span id="euNome"></span></b></span>
+    <span class="live" id="live"><i></i><span>ao vivo</span></span>
+    <button class="outb" id="topOut">Sair</button>
+  </div></header>
   <div class="view on" id="v-agenda">
     <div class="top"><div class="wrap">
-      <div class="shop"><span style="display:flex;gap:8px;align-items:center"><img class="mark" src="icons/emblema-96.png" alt=""><span class="hi2"><small id="oi"></small><b id="shopName"></b></span></span><span style="display:flex;gap:12px;align-items:center"><span class="live" id="live"><i></i><span>ao vivo</span></span><button class="outb" id="topOut" aria-label="Sair">Sair</button></span></div>
       <div class="sega"><button data-ir="res" aria-pressed="false">Dashboard</button><button data-ir="agenda" aria-pressed="true">Agenda</button></div>
       <div class="dnav">
         <button class="ib" id="prev" aria-label="Dia anterior">‹</button>
@@ -244,7 +251,7 @@ dialog[open]{animation:up .22s ease-out}
     <p class="mute" style="margin:0">Mande para os clientes ou coloque na bio do Instagram. Eles escolhem o horário e já cai aqui na agenda.</p>
     <div class="linkgrid">
       <section><div class="dh"><h2>Convite no WhatsApp</h2></div>
-        <div class="zap" aria-label="Prévia da mensagem"><div class="card2"><img src="icons/convite.jpg" alt="Cartão com a logo da barbearia"><div><b>Vasconcellos Barbearia: agende seu horário</b><span id="pubUrl"></span></div></div><p id="zapTx"></p></div>
+        <div class="zap" aria-label="Prévia da mensagem"><div class="card2"><img src="icons/convite2.jpg" alt="Cartão com a logo da barbearia"><div><b>Vasconcellos Barbearia: agende seu horário</b><span id="pubUrl"></span></div></div><p id="zapTx"></p></div>
         <div class="field" style="margin-top:14px"><label for="zapMsg">Mensagem que vai com o link</label><textarea class="inp" id="zapMsg" rows="4" maxlength="400"></textarea></div>
         <div class="stack" style="margin-top:0">
           <a class="btn wa" id="shareWa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
@@ -303,7 +310,8 @@ dialog[open]{animation:up .22s ease-out}
             <button type="button" class="btn ghost" id="logoDel" style="min-height:44px;font-size:15px">Remover logo</button>
           </div>
         </div>
-        <div class="field"><label for="c-name">Nome</label><input class="inp" id="c-name" maxlength="50"></div>
+        <div class="field"><label for="c-name">Nome da barbearia</label><input class="inp" id="c-name" maxlength="50"></div>
+        <div class="field"><label for="c-barb">Nome do barbeiro</label><input class="inp" id="c-barb" maxlength="40"></div>
         <div class="field"><label for="c-phone">WhatsApp da barbearia</label><input class="inp" id="c-phone" type="tel" inputmode="tel"></div>
         <div class="field"><label for="c-addr">Endereço</label><input class="inp" id="c-addr" maxlength="120"></div>
       </fieldset>
@@ -344,13 +352,13 @@ dialog[open]{animation:up .22s ease-out}
   </nav>
 </div>
 
-<dialog id="pop"><div class="sh" id="popBody"></div></dialog>
-<dialog id="sheet"><div class="sh" id="sheetBody"></div></dialog>
+<dialog id="pop"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="popBody"></div></dialog>
+<dialog id="sheet"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="sheetBody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=25"></script>
-<script src="js/arte.js?v=25"></script>
+<script src="js/comum.js?v=27"></script>
+<script src="js/arte.js?v=27"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -384,7 +392,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=25'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=27'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
   goView(volta && $('v-' + volta) ? volta : 'res');
@@ -454,9 +462,12 @@ function dayRange() {
   dayList.forEach(a => { s = Math.min(s, minOfDay(a.starts_at)); e = Math.max(e, dateOf(a.ends_at) > day ? 1440 : minOfDay(a.ends_at)); });
   return [Math.floor(s / 60) * 60, Math.ceil(e / 60) * 60, !!h];
 }
+// o barbeiro aparece pelo nome cadastrado em Ajustes; o ADM, pelo usuário dele
+const quem = () => { const n = (eu && eu.papel !== 'adm' && shop.barbeiro) || (eu && eu.usuario) || ''; return n.charAt(0).toUpperCase() + n.slice(1); };
 function renderAgenda() {
   $('dayTitle').innerHTML = `${esc(fmtRel(day))}${fmtRel(day) !== fmtLong(day) ? `<small>${esc(fmtLong(day))}</small>` : ''}`;
-  const h = Math.floor(nowMin() / 60); $('oi').textContent = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const h = Math.floor(nowMin() / 60); $('oi').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + (quem() ? ', ' : '');
+  $('euNome').textContent = quem();
   const w0 = addDays(day, -((dow(day) + 6) % 7));
   $('week').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(w0, i); return `<button data-wd="${d}" aria-pressed="${d === day}" class="${shop.hours[String(dow(d))] ? '' : 'off'}" aria-label="${esc(fmtLong(d))}">${d === todaySP() ? 'hoje' : DIAS3[dow(d)]}<b class="num">${+d.slice(8)}</b></button>`; }).join('');
   const live = dayList.filter(a => active(a) && a.service_id !== 'bloqueio');
@@ -827,7 +838,7 @@ function openCli(c) {
 function sugere(inp, box, pega, filtro) {
   const des = () => {
     const l = achaCli(inp.value).filter(filtro || (() => true)).slice(0, 5);
-    box.innerHTML = document.activeElement === inp && l.length ? l.map(c => `<button type="button" data-sug="${c.id}"><b>${esc(c.nome)}</b><span>${esc(phoneFmt(c.telefone))}${c.plano ? ', cliente do plano' : ''}</span></button>`).join('') : '';
+    box.innerHTML = document.activeElement === inp && inp.value.trim() && l.length ? l.map(c => `<button type="button" data-sug="${c.id}"><b>${esc(c.nome)}</b><span>${esc(phoneFmt(c.telefone))}${c.plano ? ', cliente do plano' : ''}</span></button>`).join('') : '';
   };
   inp.addEventListener('input', des); inp.addEventListener('focus', des); inp.addEventListener('blur', () => setTimeout(() => { box.innerHTML = ''; }, 250));
   box.addEventListener('pointerdown', e => e.preventDefault());
@@ -996,7 +1007,7 @@ $('logoDel').onclick = async () => { try { shop = await rpc('barb_admin_logo', {
 
 /* ---------- ajustes ---------- */
 function fillCfg() {
-  $('c-name').value = shop.name || ''; $('c-phone').value = phoneFmt(shop.phone); $('c-addr').value = shop.address || '';
+  $('c-name').value = shop.name || ''; $('c-barb').value = shop.barbeiro || ''; $('c-phone').value = phoneFmt(shop.phone); $('c-addr').value = shop.address || '';
   editSvcs = JSON.parse(JSON.stringify(shop.services)); svcOpen = -1;
   drawSvcs();
   editPlanos = JSON.parse(JSON.stringify(shop.planos || []));
@@ -1154,7 +1165,7 @@ $('cfg').addEventListener('submit', async e => {
     pausa = { inicio: $('c-pzi').value, fim: $('c-pzf').value };
   }
   try {
-    shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: { name: $('c-name').value, phone: $('c-phone').value, address: $('c-addr').value, hours, pausa, services: editSvcs, planos: editPlanos, antecedencia_min: +$('c-ant').value, cancel_min: +$('c-cancel').value, dias_abertos: +$('c-dias').value } });
+    shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: { name: $('c-name').value, barbeiro: $('c-barb').value, phone: $('c-phone').value, address: $('c-addr').value, hours, pausa, services: editSvcs, planos: editPlanos, antecedencia_min: +$('c-ant').value, cancel_min: +$('c-cancel').value, dias_abertos: +$('c-dias').value } });
     $('shopName').textContent = shop.name; fillLink(); renderAgenda(); editSvcs = JSON.parse(JSON.stringify(shop.services)); svcOpen = -1; drawSvcs(); drawPlanos(); toast('Ajustes salvos');
   } catch (er) { $('cerr').textContent = er.message; }
 });
@@ -1167,7 +1178,7 @@ function linhaDia(l, mes) {
   const por = Object.fromEntries(l.map(x => [x.d, +x.v])); let ac = 0; const pt = [];
   for (let d = 1; d <= ult; d++) { ac += por[d] || 0; pt.push([ult === 1 ? 300 : (d - 1) / (ult - 1) * 300, ac]); }
   const top = Math.max(1, ac), xy = pt.map(([x, v]) => `${x.toFixed(1)},${(84 - v / top * 74).toFixed(1)}`), f = xy[xy.length - 1].split(',');
-  return `<svg class="dlin" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Valor somado dia a dia até ${money(ac)}"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb24d" stop-opacity=".35"/><stop offset="1" stop-color="#dcb24d" stop-opacity="0"/></linearGradient></defs><polygon points="0,90 ${xy.join(' ')} ${f[0]},90" fill="url(#gl)"/><polyline points="${xy.join(' ')}" fill="none" stroke="#dcb24d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="dpe"><span>dia 1</span><span>dia ${ult}</span></div>`;
+  return `<svg class="dlin" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Valor somado dia a dia até ${money(ac)}"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9b81c" stop-opacity=".35"/><stop offset="1" stop-color="#f9b81c" stop-opacity="0"/></linearGradient></defs><polygon points="0,90 ${xy.join(' ')} ${f[0]},90" fill="url(#gl)"/><polyline points="${xy.join(' ')}" fill="none" stroke="#f9b81c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="dpe"><span>dia 1</span><span>dia ${ult}</span></div>`;
 }
 async function loadRes() {
   const hoje = todaySP().slice(0, 7); rMes = rMes || hoje; const m = rMes;
