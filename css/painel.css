@@ -88,3 +88,7 @@ nav.pillnav.seis button[aria-current=page] span{padding:0 12px 0 6px}
 @media(min-width:760px){.wrap{max-width:1120px!important}#rBody{columns:2;column-gap:16px}#rBody>*{break-inside:avoid}#rBody section{padding-top:1px}#rBody .dh{margin-top:6px}.login .box{max-width:420px}
 #cfg fieldset,#cfgSave,.pg>h1+.mute,#v-link .linkbox{max-width:720px;margin-left:auto;margin-right:auto}#c-svcs{max-width:none}.fab{right:max(24px,calc(50vw - 540px))!important}}
 @media(min-width:1080px){#rBody{columns:3}}
+.zap{background:#005c4b;border-radius:20px 6px 20px 20px;padding:6px;max-width:440px;font-size:15px;line-height:1.4}.zap p{margin:0;padding:8px 8px 6px;color:#e9edef;overflow-wrap:anywhere}.zap u{color:#7fd6ff}
+.card2{border-radius:15px;overflow:hidden;background:#02493b}.card2 img{display:block;width:100%}.card2 div{padding:10px 12px}.card2 b{display:block;font-weight:600}.card2 span{font-size:14px;color:#a9c6bf}
+textarea.inp{height:auto;padding:14px 16px;line-height:1.45;resize:vertical;border-radius:20px}
+@media(min-width:760px){.linkgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}}

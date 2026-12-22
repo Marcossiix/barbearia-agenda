@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=23">
+<link rel="stylesheet" href="css/base.css?v=24">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=23">
-<link rel="stylesheet" href="css/layout.css?v=23">
-<link rel="stylesheet" href="css/painel.css?v=23">
+<link rel="stylesheet" href="css/tema.css?v=24">
+<link rel="stylesheet" href="css/layout.css?v=24">
+<link rel="stylesheet" href="css/painel.css?v=24">
 </head>
 <body>
 
@@ -233,14 +233,19 @@ dialog[open]{animation:up .22s ease-out}
   <div class="view" id="v-link"><div class="wrap pg">
     <h1>Link de agendamento</h1>
     <p class="mute" style="margin:0">Mande para os clientes ou coloque na bio do Instagram. Eles escolhem o horário e já cai aqui na agenda.</p>
-    <div class="linkbox"><div class="u" id="pubUrl"></div>
-      <div class="qr" id="qr" aria-label="QR code do link"></div>
-      <p class="small" style="text-align:center;margin:0">Imprima o QR code e cole no espelho</p>
-    </div>
-    <div class="stack">
-      <button class="btn" id="copyLink">Copiar link</button>
-      <a class="btn wa" id="shareWa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-      <a class="btn ghost" id="openLink" target="_blank" rel="noopener">Abrir como cliente</a>
+    <div class="linkgrid">
+      <section><div class="dh"><h2>Convite no WhatsApp</h2></div>
+        <div class="zap" aria-label="Prévia da mensagem"><div class="card2"><img src="icons/convite.jpg" alt="Cartão com a logo da barbearia"><div><b>Vasconcellos Barbearia: agende seu horário</b><span id="pubUrl"></span></div></div><p id="zapTx"></p></div>
+        <div class="field" style="margin-top:14px"><label for="zapMsg">Mensagem que vai com o link</label><textarea class="inp" id="zapMsg" rows="4" maxlength="400"></textarea></div>
+        <div class="stack" style="margin-top:0">
+          <a class="btn wa" id="shareWa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <button class="btn ghost" id="copyMsg">Copiar mensagem com o link</button>
+          <button class="btn ghost" id="copyLink">Copiar só o link</button>
+        </div></section>
+      <section><div class="dh"><h2>QR code</h2></div>
+        <div class="linkbox" style="margin-top:0"><div class="qr" id="qr" aria-label="QR code do link"></div>
+          <p class="small" style="text-align:center;margin:0">Imprima e cole no espelho</p></div>
+        <a class="btn ghost full" id="openLink" target="_blank" rel="noopener" style="margin-top:12px">Abrir como cliente</a></section>
     </div>
   </div></div>
 
@@ -335,8 +340,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=23"></script>
-<script src="js/arte.js?v=23"></script>
+<script src="js/comum.js?v=24"></script>
+<script src="js/arte.js?v=24"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -370,7 +375,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=23'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=24'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
   goView(volta && $('v-' + volta) ? volta : 'res');
@@ -853,11 +858,21 @@ maskPhone($('waNum'));
 
 /* ---------- link ---------- */
 function pubUrl() { const u = new URL('./', location.href).href; return shop.slug === 'barbearia' ? u : u + '?b=' + encodeURIComponent(shop.slug); }
+// o link vai sempre no fim da mensagem, para o WhatsApp montar o cartão com a imagem
+const convite = () => `${$('zapMsg').value.trim()}\n${pubUrl()}`.trim();
+function drawConvite() {
+  $('shareWa').href = `https://wa.me/?text=${encodeURIComponent(convite())}`;
+  $('zapTx').innerHTML = esc(convite()).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(https?:\/\/\S+)/, '<u>$1</u>').replace(/\n/g, '<br>');
+}
+$('zapMsg').addEventListener('input', () => { try { localStorage.setItem('barb_convite', $('zapMsg').value.trim()); } catch (e) {} drawConvite(); });
+$('copyMsg').onclick = async () => { try { await navigator.clipboard.writeText(convite()); toast('Mensagem copiada'); } catch (e) { toast('Não deu para copiar neste aparelho.'); } };
 function fillLink() {
   const u = pubUrl();
   $('pubUrl').textContent = u.replace(/^https?:\/\//, '');
   $('openLink').href = u;
-  $('shareWa').href = `https://wa.me/?text=${encodeURIComponent(`Agende seu horário na ${shop.name}: ${u}`)}`;
+  const padrao = `*${shop.name}* 💈\n\nSeu corte com hora marcada, sem espera.\nEscolha o serviço, o dia e o horário:`;
+  let m = null; try { m = localStorage.getItem('barb_convite'); } catch (e) {}
+  $('zapMsg').value = m || padrao; drawConvite();
   try { const q = qrcode(0, 'M'); q.addData(u); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }); } catch (e) { $('qr').hidden = true; }
 }
 $('copyLink').onclick = async () => {
@@ -1106,7 +1121,7 @@ document.querySelector('nav').addEventListener('click', e => { const b = e.targe
 document.querySelectorAll('[data-instbox]').forEach(x => { x.innerHTML = btInstalar(); });
 // atualização automática: espera se houver algo digitado e ainda não salvo
 let sujo = false;
-document.addEventListener('input', e => { if (!e.target.matches('[data-confirma]')) sujo = true; });
+document.addEventListener('input', e => { if (!e.target.matches('[data-confirma],#zapMsg')) sujo = true; });
 document.addEventListener('submit', () => { sujo = false; });
 window.podeAtualizar = () => !sujo;
 window.guardaTela = () => { const v = document.querySelector('.view.on'); if (TOKEN && v) sessionStorage.setItem('barb_volta', v.id.slice(2)); };
