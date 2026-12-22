@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=37">
+<link rel="stylesheet" href="css/base.css?v=38">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -140,13 +140,13 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=37">
-<link rel="stylesheet" href="css/layout.css?v=37">
-<link rel="stylesheet" href="css/painel.css?v=37">
+<link rel="stylesheet" href="css/tema.css?v=38">
+<link rel="stylesheet" href="css/layout.css?v=38">
+<link rel="stylesheet" href="css/painel.css?v=38">
 </head>
 <body>
-<script src="js/gsap.min.js?v=37"></script>
-<script src="js/abertura.js?v=37"></script>
+<script src="js/gsap.min.js?v=38"></script>
+<script src="js/abertura.js?v=38"></script>
 
 
 <section id="login" class="login" hidden>
@@ -360,8 +360,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=37"></script>
-<script src="js/arte.js?v=37"></script>
+<script src="js/comum.js?v=38"></script>
+<script src="js/arte.js?v=38"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -394,7 +394,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox(); autoAvisos();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=37'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=38'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
   goView(volta && $('v-' + volta) ? volta : 'res'); abriu();
@@ -955,6 +955,7 @@ async function whatsStatus() {
 let waT = 0, waOcupado = false;
 const codTxt = c => esc(String(c).length === 8 ? c.slice(0, 4) + '-' + c.slice(4) : c);
 // acompanha até conectar e troca o código ou o QR na tela quando o WhatsApp gera outro
+const mostraWa = () => setTimeout(() => $('waOut').scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
 function acompanha(tipo, fim = Date.now() + 180000) {
   clearTimeout(waT);
   waT = setTimeout(async () => {
@@ -975,7 +976,7 @@ $('waQr').onclick = async () => {
   const r = await whats('qr').catch(() => ({ error: 'Sem conexão com a internet. Tente de novo.' })); waOcupado = false;
   if (r.qr) $('waOut').innerHTML = `<div class="qr" style="padding:10px"><img src="${esc(r.qr)}" alt="QR code do WhatsApp" style="width:100%;display:block"></div><p class="small" style="text-align:center">No celular da barbearia: WhatsApp › Aparelhos conectados › Conectar aparelho, e aponte para o código.</p>`;
   else $('waOut').innerHTML = `<p class="err">${esc(r.state === 'open' ? 'O WhatsApp já está conectado.' : (r.error || 'Não veio o QR code. Tente de novo.'))}</p>`;
-  if (r.qr) acompanha('qr'); else whatsStatus();
+  if (r.qr) { mostraWa(); acompanha('qr'); } else whatsStatus();
 };
 $('waPair').onclick = async () => {
   const n = $('waNum').value;
@@ -983,7 +984,7 @@ $('waPair').onclick = async () => {
   if (waOcupado) return; clearTimeout(waT); waOcupado = true; $('waOut').innerHTML = '<p class="small">Gerando código… pode levar até 30 segundos.</p>';
   const r = await whats('pair', { number: n }).catch(() => ({ error: 'Sem conexão com a internet. Tente de novo.' })); waOcupado = false;
   $('waOut').innerHTML = r.pairingCode ? `<div class="paircode num" id="waCod">${codTxt(r.pairingCode)}</div><button type="button" class="btn full" id="waCopia">Copiar código</button><p class="small" style="text-align:center;margin-top:12px">No WhatsApp do número ${esc(n)}: Aparelhos conectados › Conectar aparelho › Conectar com número de telefone. Digite o código logo, ele troca depois de um tempo.</p>` : `<p class="err">${esc(r.error || 'Não veio o código.')}</p>`;
-  if (r.pairingCode) acompanha('cod'); else whatsStatus();
+  if (r.pairingCode) { mostraWa(); acompanha('cod'); } else whatsStatus();
 };
 $('waTest').onclick = async () => { const r = await whats('test'); toast(r.ok ? 'Mensagem de teste enviada para o WhatsApp da barbearia' : (r.error || 'Falhou')); };
 $('waOff').onclick = async e => {
