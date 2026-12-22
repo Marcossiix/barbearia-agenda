@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://psnpfpoyjqjnnxhqiueq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=42">
-<link rel="stylesheet" href="css/tema.css?v=42">
-<link rel="stylesheet" href="css/layout.css?v=42">
+<link rel="stylesheet" href="css/base.css?v=43">
+<link rel="stylesheet" href="css/tema.css?v=43">
+<link rel="stylesheet" href="css/layout.css?v=43">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -143,14 +143,14 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 </style>
 </head>
 <body>
-<script src="js/gsap.min.js?v=42"></script>
-<script src="js/abertura.js?v=42"></script>
+<script src="js/gsap.min.js?v=43"></script>
+<script src="js/abertura.js?v=43"></script>
 <main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=42"></script>
-<script src="js/arte.js?v=42"></script>
+<script src="js/comum.js?v=43"></script>
+<script src="js/arte.js?v=43"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -438,7 +438,7 @@ function login(msg) {
     <form id="cl" novalidate style="position:relative"><div class="field"><label for="clTel">Telefone (WhatsApp) com DDD</label><input class="inp" id="clTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></div>
     <p class="err" id="clErr" role="alert">${esc(msg || '')}</p><button class="btn full">Entrar</button><button type="button" class="lnk" data-nav="home">Primeira vez? <b>Marcar um horário</b></button></form></div>`, 'perfil');
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
-  $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d); };
+  $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d, true); };
 }
 // telefone novo: pede só o nome e já cadastra
 function cadastro(tel) {
@@ -478,13 +478,19 @@ function historico(l) {
   const li = a => { const v = st.shop.services.find(x => x.nome === a.servico) || {}, f = fotosDe(v.id)[0]; return `<div class="dit"><span class="mf">${fotoServ(v.id, f ? [f] : null)}</span><div class="tx"><b>${esc(a.servico)}</b><span>${dataBR(dateOf(a.starts_at))} às ${hm(minOfDay(a.starts_at))}</span><em>${a.plano ? 'Feito pelo plano' : 'Feito'}</em></div></div>`; };
   return `<div class="dh"><h2>Últimos cortes</h2></div>${l.slice(0, 4).map(li).join('')}${l.length > 4 ? `<details class="dmais"><summary>Ver mais ${l.length - 4}</summary>${l.slice(4).map(li).join('')}</details>` : ''}`;
 }
-async function openArea(phone) {
+async function openArea(phone, digitou) {
   // mostra na hora o perfil da última visita e atualiza em seguida
   let r, velho = null; try { velho = JSON.parse(store('barb_perfil') || 'null'); if (!velho || velho.t !== phone) velho = null; } catch (e) {}
   const bt = document.querySelector('#cl .btn, #cdGo');
   if (velho) mostraPerfil(velho.r); else if (bt) { bt.disabled = true; bt.textContent = 'Entrando…'; } else put(title('Perfil') + '<p class="none">Carregando…</p>', 'perfil');
   try { r = await rpc('barb_client_dashboard', { p_slug: slug, p_phone: phone }); }
-  catch (e) { if (velho && /Sem conexão|Muitas consultas/.test(e.message)) return; if (view === 'perfil') { if (/não está cadastrado/.test(e.message)) cadastro(phone); else login(e.message); } return; }
+  catch (e) { if (velho && /Sem conexão|Muitas consultas/.test(e.message)) return; if (view === 'perfil') {
+    if (!/não está cadastrado/.test(e.message)) return login(e.message);
+    // cadastro que não foi terminado não fica guardado: ao voltar aqui, o número é pedido de novo
+    if (digitou) cadastro(phone);
+    ['barb_tel', 'barb_nome', 'barb_cli', 'barb_perfil'].forEach(k => store(k, null));
+    if (!digitou) login();
+  } return; }
   store('barb_tel', phone); store('barb_nome', r.nome || null);
   const novo = JSON.stringify({ t: phone, r }), igual = velho && JSON.stringify(velho) === novo; store('barb_perfil', novo);
   if (view !== 'perfil' || igual) return;
