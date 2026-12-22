@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir na hora (mesmo com internet ruim) + notificações
-const V = 40, C = 'agenda-v' + V, FIXO = 'agenda-fixo';
+const V = 41, C = 'agenda-v' + V, FIXO = 'agenda-fixo';
 const q = f => f + '?v=' + V;
 const SHELL = ['./', 'painel.html', ...['css/base.css', 'css/tema.css', 'css/layout.css', 'css/painel.css', 'js/gsap.min.js', 'js/abertura.js', 'js/comum.js', 'js/arte.js'].map(q), 'icons/logo-ouro.webp', 'icons/inicio3.webp', 'icons/emblema-96.png', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
@@ -7,8 +7,8 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(C);
     await Promise.all(SHELL.map(async u => {
-      const r = await fetch(new Request(u, { cache: 'reload' })); if (!r.ok) throw new Error(u);
-      if (!u.includes('?') && !u.startsWith('icons/') && !(await r.clone().text()).includes('?v=' + V)) throw new Error('página antiga');
+      const pg = !u.includes('?') && !u.startsWith('icons/'), r = await fetch(new Request(pg ? u + '?n=' + V : u, { cache: 'reload' })); if (!r.ok) throw new Error(u);
+      if (pg && !(await r.clone().text()).includes('?v=' + V)) throw new Error('página antiga');
       await c.put(new URL(u, location.href).href, r);
     }));
     await self.skipWaiting();

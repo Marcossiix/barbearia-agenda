@@ -91,7 +91,7 @@ async function pushSubscribe() {
   if (!pushOk()) throw new Error(isIOS() && !isStandalone() ? 'No iPhone, primeiro adicione o app à tela inicial (Compartilhar › Adicionar à Tela de Início) e abra por lá.' : 'Este navegador não aceita notificações.');
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error('Notificações bloqueadas. Libere nas configurações do navegador para este site.');
-  const reg = await navigator.serviceWorker.register('sw.js');
+  const reg = await navigator.serviceWorker.register('sw.js?v=' + VERSAO);
   await navigator.serviceWorker.ready;
   let sub = await reg.pushManager.getSubscription();
   if (!sub) {
@@ -172,11 +172,12 @@ async function trocaVersao() {
     const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration();
     if (reg) {
       const pronto = async () => (await caches.keys()).includes('agenda-v' + v) && !!(await (await caches.open('agenda-v' + v)).match(new URL('painel.html', location.href).href));
-      await reg.update().catch(() => {});
+      // endereço com a versão: a Cloudflare guarda uma cópia de sw.js e entregaria o antigo
+      await navigator.serviceWorker.register('sw.js?v=' + v).catch(() => {});
       for (let i = 0; i < 40 && !(await pronto() && reg.active && !reg.installing && !reg.waiting); i++) await new Promise(k => setTimeout(k, 250));
       if (!(await pronto())) { sessionStorage.removeItem('barb_volta'); return; } // servidor ainda não entregou: tenta depois
       // enquanto baixava, a pessoa pode ter começado a digitar ou marcar
-      if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) || (window.podeAtualizar && !window.podeAtualizar())) { sessionStorage.removeItem('barb_upd'); return; }
+      if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) || (window.podeAtualizar && !window.podeAtualizar()) || (!document.hidden && Date.now() - mexeu < 3000)) { sessionStorage.removeItem('barb_upd'); return; }
       sessionStorage.setItem('barb_upd', JSON.stringify({ v, t: Date.now() }));
     }
   } catch (e) {}
@@ -188,7 +189,7 @@ async function checaVersao() {
   try { const v = +(await (await fetch('versao.json', { cache: 'no-store' })).json()).v; novaV = v > VERSAO ? v : 0; } catch (e) {}
   tentaAtualizar();
 }
-setInterval(checaVersao, 60000); setInterval(tentaAtualizar, 3000); setTimeout(checaVersao, 4000);
+setInterval(checaVersao, 60000); setInterval(tentaAtualizar, 3000); setTimeout(checaVersao, 300);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checaVersao(); else tentaAtualizar(); });
 
 /* ---------- instalar na tela inicial (iPhone e Android) ---------- */

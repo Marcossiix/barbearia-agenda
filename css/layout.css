@@ -85,3 +85,6 @@ button,nav,.pillnav,.start{-webkit-user-select:none;user-select:none;-webkit-tou
 /* 16px nos campos: abaixo disso o iPhone dá zoom sozinho ao digitar */
 input,select,textarea{font-size:16px!important}
 .resta{display:flex;align-items:center;gap:16px}.resta>b{font-size:52px;line-height:1;color:var(--brass2);min-width:34px;text-align:center}.resta p{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
+
+/* o preenchimento automático do celular não deixa o campo amarelo */
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:#f7f3ea!important;caret-color:#f7f3ea;-webkit-box-shadow:0 0 0 1000px #141414 inset!important;box-shadow:0 0 0 1000px #141414 inset!important}
