@@ -30,9 +30,9 @@
 <link rel="preconnect" href="https://psnpfpoyjqjnnxhqiueq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=41">
-<link rel="stylesheet" href="css/tema.css?v=41">
-<link rel="stylesheet" href="css/layout.css?v=41">
+<link rel="stylesheet" href="css/base.css?v=42">
+<link rel="stylesheet" href="css/tema.css?v=42">
+<link rel="stylesheet" href="css/layout.css?v=42">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -143,14 +143,14 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 </style>
 </head>
 <body>
-<script src="js/gsap.min.js?v=41"></script>
-<script src="js/abertura.js?v=41"></script>
+<script src="js/gsap.min.js?v=42"></script>
+<script src="js/abertura.js?v=42"></script>
 <main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=41"></script>
-<script src="js/arte.js?v=41"></script>
+<script src="js/comum.js?v=42"></script>
+<script src="js/arte.js?v=42"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -497,7 +497,7 @@ async function mostraPerfil(r) {
     ${resumo(r)}
     ${px.length > 1 ? `<div class="h" style="margin-top:22px"><h2>Depois desse</h2></div>${px.slice(1).map(a => `<div class="hrow"><b class="num">${hm(minOfDay(a.starts_at))}</b><span>${esc(fmtRel(dateOf(a.starts_at)))}, ${esc(a.servico)}</span></div>`).join('')}` : ''}
     ${historico(r.historico || [])}
-    <div class="acts"><button class="btn" data-nav="home">Marcar novo horário</button><button class="btn ghost" id="clOut">Sair</button></div>`, 'perfil');
+    <div class="acts"><button class="btn" data-nav="home">Marcar novo horário</button><button class="btn ghost" id="clOut">Sair</button></div><p class="mute" style="font-size:13px;text-align:center;margin:16px 0 0">Versão ${VERSAO}</p>`, 'perfil');
   if (nx) { await loadNext(); const box = $('myCx'), a = st.next.find(x => x.starts_at && +new Date(x.starts_at) === +new Date(nx.starts_at)); if (box) box.innerHTML = a ? `<button class="mini2" style="margin-top:14px" data-cx="${esc(a.id)}">Ver ou cancelar</button>` : '<p class="mute" style="font-size:14px;margin:12px 0 0">Para cancelar, use o link que chegou no seu WhatsApp.</p>'; }
 }
 
@@ -567,7 +567,7 @@ document.addEventListener('visibilitychange', async () => {
   if (document.hidden || !st.shop || !window.podeAtualizar()) return;
   try { const s = await rpc('barb_public_shop', { p_slug: slug }); if (s && JSON.stringify(s) !== JSON.stringify(st.shop)) { st.shop = s; if (window.podeAtualizar() && view !== 'perfil') V[view](); } } catch (e) {}
 });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=' + VERSAO).catch(() => {});
+ligaSW().catch(() => {});
 (async () => {
   try {
     // abre com o que já está no aparelho e confere preços e fotos em seguida

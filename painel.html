@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://psnpfpoyjqjnnxhqiueq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=41">
+<link rel="stylesheet" href="css/base.css?v=42">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -141,13 +141,13 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=41">
-<link rel="stylesheet" href="css/layout.css?v=41">
-<link rel="stylesheet" href="css/painel.css?v=41">
+<link rel="stylesheet" href="css/tema.css?v=42">
+<link rel="stylesheet" href="css/layout.css?v=42">
+<link rel="stylesheet" href="css/painel.css?v=42">
 </head>
 <body>
-<script src="js/gsap.min.js?v=41"></script>
-<script src="js/abertura.js?v=41"></script>
+<script src="js/gsap.min.js?v=42"></script>
+<script src="js/abertura.js?v=42"></script>
 
 
 <section id="login" class="login" hidden>
@@ -282,7 +282,7 @@ dialog[open]{animation:up .22s ease-out}
       <button type="button" data-go="senha" aria-pressed="false">Minha conta</button>
     </div>
     <form id="cfg" style="margin-top:14px">
-      <fieldset data-sec="senha"><legend>Minha conta</legend>
+      <fieldset data-sec="senha"><legend>Minha conta</legend><p class="small" data-versao style="margin:-4px 0 12px"></p>
         <p class="small" id="senhaInfo" style="margin:-4px 0 12px"></p>
         <div class="field"><label for="senhaAtual">Senha atual</label><div class="pw"><input class="inp" id="senhaAtual" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="senhaAtual" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
         <div class="field"><label for="novaSenha">Nova senha (mínimo 6 caracteres)</label><div class="pw"><input class="inp" id="novaSenha" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="novaSenha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
@@ -361,8 +361,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=41"></script>
-<script src="js/arte.js?v=41"></script>
+<script src="js/comum.js?v=42"></script>
+<script src="js/arte.js?v=42"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -395,7 +395,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox(); autoAvisos();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=41'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=42'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
   goView(volta && $('v-' + volta) ? volta : 'res'); abriu();
@@ -1265,8 +1265,9 @@ let sujo = false;
 document.addEventListener('input', e => { if (!e.target.matches('[data-confirma],#zapMsg')) sujo = true; });
 document.addEventListener('submit', () => { sujo = false; });
 window.podeAtualizar = () => !sujo;
+document.querySelectorAll('[data-versao]').forEach(x => { x.textContent = 'Versão ' + VERSAO; });
 window.guardaTela = () => { const v = document.querySelector('.view.on'); if (TOKEN && v) sessionStorage.setItem('barb_volta', v.id.slice(2)); };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=' + VERSAO).catch(() => {});
+ligaSW().catch(() => {});
 checkHashPop();
 {
   const hk = new URLSearchParams(location.hash.slice(1)).get('k');

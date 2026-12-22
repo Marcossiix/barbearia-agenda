@@ -91,7 +91,7 @@ async function pushSubscribe() {
   if (!pushOk()) throw new Error(isIOS() && !isStandalone() ? 'No iPhone, primeiro adicione o app à tela inicial (Compartilhar › Adicionar à Tela de Início) e abra por lá.' : 'Este navegador não aceita notificações.');
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error('Notificações bloqueadas. Libere nas configurações do navegador para este site.');
-  const reg = await navigator.serviceWorker.register('sw.js?v=' + VERSAO);
+  const reg = await ligaSW();
   await navigator.serviceWorker.ready;
   let sub = await reg.pushManager.getSubscription();
   if (!sub) {
@@ -156,41 +156,50 @@ function dRosca(partes, total, icone, rotulo) {
 const VERSAO = +((document.querySelector('script[src*="comum.js"]') || {}).src || '').split('v=')[1] || 0;
 let novaV = 0, mexeu = 0, checou = 0;
 ['pointerdown', 'keydown', 'scroll'].forEach(t => addEventListener(t, () => { mexeu = Date.now(); }, { passive: true, capture: true }));
-function tentaAtualizar() {
-  if (!novaV) return;
-  const f = document.activeElement, digita = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName);
-  if (digita || document.querySelector('dialog[open]') || (window.podeAtualizar && !window.podeAtualizar())) return;
-  if (!document.hidden && Date.now() - mexeu < 5000) return;
-  // o servidor pode demorar a entregar a versão nova: não insiste em seguida
-  try { const u = JSON.parse(sessionStorage.getItem('barb_upd') || '{}'); if (u.v === novaV && Date.now() - u.t < 120000) return; sessionStorage.setItem('barb_upd', JSON.stringify({ v: novaV, t: Date.now() })); if (window.guardaTela) window.guardaTela(); } catch (e) { return; }
-  // instala a versão nova antes de recarregar, senão abriria de novo a que está guardada
-  trocaVersao();
+// só espera se a pessoa estiver no meio de algo: campo preenchido, janela aberta, marcação em andamento ou tocando na tela
+function ocupado() {
+  const f = document.activeElement, digita = f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) && !/^(checkbox|radio|button)$/.test(f.type) && !!f.value;
+  return digita || !!document.querySelector('dialog[open]') || !!(window.podeAtualizar && !window.podeAtualizar()) || (!document.hidden && Date.now() - mexeu < 3000);
 }
-async function trocaVersao() {
-  const v = novaV;
+const leUpd = () => { try { return JSON.parse(sessionStorage.getItem('barb_upd') || '{}'); } catch (e) { return {}; } };
+let trocando = false;
+async function tentaAtualizar() {
+  if (!novaV || trocando || ocupado()) return;
+  const v = novaV, u = leUpd(); if (u.v === v && Date.now() - u.t < 30000) return; // acabou de tentar
+  trocando = true;
   try {
-    const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration();
-    if (reg) {
-      const pronto = async () => (await caches.keys()).includes('agenda-v' + v) && !!(await (await caches.open('agenda-v' + v)).match(new URL('painel.html', location.href).href));
-      // endereço com a versão: a Cloudflare guarda uma cópia de sw.js e entregaria o antigo
-      await navigator.serviceWorker.register('sw.js?v=' + v).catch(() => {});
-      for (let i = 0; i < 40 && !(await pronto() && reg.active && !reg.installing && !reg.waiting); i++) await new Promise(k => setTimeout(k, 250));
-      if (!(await pronto())) { sessionStorage.removeItem('barb_volta'); return; } // servidor ainda não entregou: tenta depois
-      // enquanto baixava, a pessoa pode ter começado a digitar ou marcar
-      if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) || (window.podeAtualizar && !window.podeAtualizar()) || (!document.hidden && Date.now() - mexeu < 3000)) { sessionStorage.removeItem('barb_upd'); return; }
-      sessionStorage.setItem('barb_upd', JSON.stringify({ v, t: Date.now() }));
+    const n = u.v === v ? (u.n || 0) + 1 : 1; sessionStorage.setItem('barb_upd', JSON.stringify({ v, n, t: Date.now() }));
+    let forca = false;
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      const pronto = async () => { const c = (await caches.keys()).includes('agenda-v' + v) && await caches.open('agenda-v' + v), r = await navigator.serviceWorker.getRegistration(); return !!c && !!(await c.match(new URL('painel.html', location.href).href)) && !!r && !!r.active && !r.installing && !r.waiting && r.active.scriptURL.includes('v=' + v); };
+      // instala a versão nova antes de recarregar; endereço sempre diferente, para nenhum servidor no caminho entregar cópia velha
+      if (!(await pronto())) await navigator.serviceWorker.register(`sw.js?v=${v}&r=${Date.now()}`).catch(() => {});
+      let ok = false; for (let i = 0; i < 60 && !(ok = await pronto()); i++) await new Promise(k => setTimeout(k, 250));
+      if (!ok) { if (n < 3) return; forca = true; } // terceira tentativa sem sucesso: busca a página direto na internet
     }
-  } catch (e) {}
-  if (window.guardaTela) try { window.guardaTela(); } catch (e) {}
-  location.reload();
+    if (ocupado()) { sessionStorage.removeItem('barb_upd'); return; } // começou a mexer enquanto baixava: troca assim que parar
+    if (forca && !(await fetch('painel.html?direto=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => t.includes('?v=' + v)).catch(() => false))) return;
+    sessionStorage.setItem('barb_upd', JSON.stringify({ v, n, t: Date.now() }));
+    if (window.guardaTela) try { window.guardaTela(); } catch (e) {}
+    if (forca) location.replace(location.pathname + '?direto=' + Date.now()); else location.reload();
+  } catch (e) {} finally { trocando = false; }
 }
 async function checaVersao() {
-  if (Date.now() - checou < 15000) return; checou = Date.now();
-  try { const v = +(await (await fetch('versao.json', { cache: 'no-store' })).json()).v; novaV = v > VERSAO ? v : 0; } catch (e) {}
+  if (Date.now() - checou < 4000) return; checou = Date.now();
+  try { const v = +(await (await fetch('versao.json?t=' + Date.now(), { cache: 'no-store' })).json()).v; novaV = v > VERSAO ? v : 0; } catch (e) {}
   tentaAtualizar();
 }
-setInterval(checaVersao, 60000); setInterval(tentaAtualizar, 3000); setTimeout(checaVersao, 300);
+// tempo real: confere ao abrir, ao voltar para o app, quando a internet volta e a cada 15 segundos com o app aberto
+setInterval(() => { if (!document.hidden) checaVersao(); }, 15000); setInterval(tentaAtualizar, 1500); setTimeout(checaVersao, 300);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checaVersao(); else tentaAtualizar(); });
+addEventListener('pageshow', e => { if (e.persisted) checaVersao(); }); addEventListener('online', checaVersao); addEventListener('focus', checaVersao);
+if (/[?&]direto=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+// registra o arquivo desta versão uma vez só
+async function ligaSW() {
+  if (!('serviceWorker' in navigator)) return null;
+  const r = await navigator.serviceWorker.getRegistration().catch(() => null), a = r && (r.installing || r.waiting || r.active);
+  return a && a.scriptURL.includes('v=' + VERSAO) ? r : navigator.serviceWorker.register('sw.js?v=' + VERSAO);
+}
 
 /* ---------- instalar na tela inicial (iPhone e Android) ---------- */
 let convInst = null;

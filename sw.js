@@ -1,16 +1,14 @@
 // Guarda o app no aparelho para abrir na hora (mesmo com internet ruim) + notificações
-const V = 41, C = 'agenda-v' + V, FIXO = 'agenda-fixo';
+const V = 42, C = 'agenda-v' + V, FIXO = 'agenda-fixo';
 const q = f => f + '?v=' + V;
 const SHELL = ['./', 'painel.html', ...['css/base.css', 'css/tema.css', 'css/layout.css', 'css/painel.css', 'js/gsap.min.js', 'js/abertura.js', 'js/comum.js', 'js/arte.js'].map(q), 'icons/logo-ouro.webp', 'icons/inicio3.webp', 'icons/emblema-96.png', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
   // só troca quando o servidor já entrega as páginas desta versão
   e.waitUntil((async () => {
-    const c = await caches.open(C);
-    await Promise.all(SHELL.map(async u => {
-      const pg = !u.includes('?') && !u.startsWith('icons/'), r = await fetch(new Request(pg ? u + '?n=' + V : u, { cache: 'reload' })); if (!r.ok) throw new Error(u);
-      if (pg && !(await r.clone().text()).includes('?v=' + V)) throw new Error('página antiga');
-      await c.put(new URL(u, location.href).href, r);
-    }));
+    const c = await caches.open(C), pega = async (u, busca) => { const r = await fetch(new Request(busca, { cache: 'reload' })); if (!r.ok) throw new Error(u); return r; };
+    // páginas primeiro: se o servidor ainda entrega as antigas, para aqui e tenta depois
+    for (const u of SHELL.slice(0, 2)) { const r = await pega(u, u + '?n=' + Date.now()); if (!(await r.clone().text()).includes('?v=' + V)) throw new Error('página antiga'); await c.put(new URL(u, location.href).href, r); }
+    await Promise.all(SHELL.slice(2).map(async u => c.put(new URL(u, location.href).href, await pega(u, u))));
     await self.skipWaiting();
   })());
 });
@@ -28,6 +26,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(guardado(new Request(r.url, { mode: 'cors', credentials: 'omit' }), FIXO, r.url).catch(() => fetch(r))); return;
   }
   if (u.origin !== location.origin || u.pathname.endsWith('/versao.json') || u.pathname.endsWith('/sw.js')) return;
+  if (u.searchParams.has('direto')) return; // pedido para ignorar o que está guardado
   if (r.mode === 'navigate') {
     const pg = u.pathname.endsWith('/index.html') ? u.pathname.slice(0, -10) : u.pathname, k = u.origin + pg;
     // abre a página guardada na hora; a versão nova entra pela atualização automática
