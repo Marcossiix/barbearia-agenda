@@ -38,7 +38,7 @@
   const comeca = () => {
     const t = G.timeline();
     t.to([q('.pc'), q('.bx')], { opacity: 1, duration: .3 }, .3)
-      .to(n, { v: 90, duration: 1.9, ease: 'power1.inOut', onUpdate: pinta, onComplete: () => { contou = true; tenta(); } }, 0);
+      .to(n, { v: 90, duration: 1.6, ease: 'power1.inOut', onUpdate: pinta, onComplete: () => { contou = true; tenta(); } }, 0);
     if (calmo) { t.to(lg, { opacity: 1, '--luz': 1, duration: .5 }, 0); return; }
     t.set(lg, { y: () => innerHeight * .75, scale: .45, rotation: -7, opacity: 1 }, 0)
       .to(lg, { y: () => -innerHeight * .13, scale: 1.12, rotation: 3, duration: .55, ease: 'power3.out' }, 0)       // salta

@@ -29,9 +29,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=28">
-<link rel="stylesheet" href="css/tema.css?v=28">
-<link rel="stylesheet" href="css/layout.css?v=28">
+<link rel="stylesheet" href="css/base.css?v=29">
+<link rel="stylesheet" href="css/tema.css?v=29">
+<link rel="stylesheet" href="css/layout.css?v=29">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -142,14 +142,14 @@ main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
 </style>
 </head>
 <body>
-<script src="js/gsap.min.js?v=28"></script>
-<script src="js/abertura.js?v=28"></script>
+<script src="js/gsap.min.js?v=29"></script>
+<script src="js/abertura.js?v=29"></script>
 <main id="app"><p class="mute" style="padding:40px 0;text-align:center">Carregando…</p></main>
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="fx" aria-label="Fechar sem salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=28"></script>
-<script src="js/arte.js?v=28"></script>
+<script src="js/comum.js?v=29"></script>
+<script src="js/arte.js?v=29"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -329,6 +329,7 @@ function openRapido(msg) {
   $('goR').onclick = async () => {
     const b = $('goR'); b.disabled = true; b.textContent = 'Marcando…'; $('err').textContent = '';
     try {
+      clearTimeout(planT); planReq++; await lePlano(tel);
       const r = await rpc('barb_book_conectado', { p_slug: slug, p_service: st.svc, p_start: isoAt(st.date, st.time), p_phone: tel, p_plano: !!st.plano });
       rememberMine(r.id); st.done = { ...r, cliente: nome || phoneFmt(tel) }; st.time = null; st.busy = {}; go('done');
     } catch (e) {
@@ -349,6 +350,7 @@ async function confirmBook(ev) {
   err.textContent = ''; b.disabled = true; b.textContent = 'Marcando…';
   try {
     const name = `${n} ${s}`.replace(/\s+/g, ' ');
+    clearTimeout(planT); planReq++; await lePlano(phone);
     const r = await rpc('barb_book', { p_slug: slug, p_service: st.svc, p_start: isoAt(st.date, st.time), p_name: name, p_phone: phone, p_plano: !!st.plano });
     if (!paraOutro) { store('barb_cli', JSON.stringify({ n, s, p: $('ph').value })); store('barb_tel', phone); store('barb_nome', n); }
     rememberMine(r.id);
@@ -359,27 +361,27 @@ async function confirmBook(ev) {
   }
 }
 
-/* plano mensal: libera a opção quando o telefone está cadastrado */
+/* plano mensal: quem é do plano usa o plano sozinho; aqui só mostra quantos restam */
 let planT, planReq = 0;
+async function lePlano(tel) {
+  st.plano = false;
+  if (tel.length < 10) return '';
+  const r = await rpc('barb_plano_check', { p_slug: slug, p_phone: tel, p_start: isoAt(st.date, st.time) });
+  if (!r) return '';
+  const cobre = (r.cobre || []).includes(st.svc), resta = Math.max(0, r.limite - r.usados), cx = (n, t) => `<div class="planbox resta">${n === null ? '' : `<b class="num">${n}</b>`}<div><span class="tag-plano">Seu plano</span><p>${t}</p></div></div>`;
+  if (!cobre) return cx(null, `O plano "${esc(r.plano)}" não inclui este serviço. Ele será cobrado normalmente.`);
+  if (!resta) return cx(0, `Você já usou os ${r.limite} deste mês. Este horário será cobrado normalmente.`);
+  st.plano = true;
+  return cx(resta, `${resta === 1 ? 'corte restante' : 'cortes restantes'} este mês. ${resta === 1 ? 'Este é o último.' : `Depois deste, ${resta - 1 === 1 ? 'fica 1' : `ficam ${resta - 1}`}.`}`);
+}
 function checkPlan() {
   clearTimeout(planT);
   planT = setTimeout(async () => {
-    const area = document.getElementById('planArea'), ph = document.getElementById('ph'); if (!area || !ph) return;
-    const d = ph.value.replace(/\D/g, ''); st.plano = false;
-    if (d.length < 10) { area.innerHTML = ''; return; }
-    const my = ++planReq;
-    let r = null;
-    try { r = await rpc('barb_plano_check', { p_slug: slug, p_phone: d, p_start: isoAt(st.date, st.time) }); } catch (e) { r = null; }
-    if (my !== planReq) return;
-    if (!r) { area.innerHTML = ''; return; }
-    const cobre = (r.cobre || []).includes(st.svc), resta = r.limite - r.usados;
-    if (!cobre) { area.innerHTML = `<div class="planbox"><span class="tag-plano">Cliente do plano</span><p class="small" style="margin:8px 0 0">${esc(r.primeiro_nome)}, seu plano "${esc(r.plano)}" não cobre este serviço. Escolha um serviço do plano para usar.</p></div>`; return; }
-    if (resta <= 0) { area.innerHTML = `<div class="planbox"><span class="tag-plano">Cliente do plano</span><p class="small" style="margin:8px 0 0">Você já usou os ${r.limite} do seu plano neste mês. Este horário será cobrado normalmente.</p></div>`; return; }
-    st.plano = true;
-    area.innerHTML = `<div class="planbox"><label><input type="checkbox" id="usePlan" checked><span>Usar meu plano<small>${esc(r.plano)} · este será o ${r.usados + 1}º de ${r.limite} do mês</small></span></label></div>`;
-    const rv = document.getElementById('rv'), cheio = rv && rv.textContent, val = () => { if (rv) rv.textContent = st.plano ? 'Pelo plano' : cheio; }; val();
-    document.getElementById('usePlan').onchange = e => { st.plano = e.target.checked; val(); };
-  }, 350);
+    const area = $('planArea'), ph = $('ph'); if (!area || !ph) return;
+    const my = ++planReq; let t = ''; try { t = await lePlano(ph.value.replace(/\D/g, '')); } catch (e) {}
+    if (my !== planReq || !area.isConnected) return;
+    area.innerHTML = t; const rv = $('rv'); if (rv && st.plano) rv.textContent = 'Pelo plano';
+  }, $('goR') ? 0 : 350);
 }
 
 /* ---------- confirmado ---------- */
