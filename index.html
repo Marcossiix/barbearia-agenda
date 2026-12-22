@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=13">
-<link rel="stylesheet" href="css/tema.css?v=13">
-<link rel="stylesheet" href="css/layout.css?v=13">
+<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/tema.css?v=14">
+<link rel="stylesheet" href="css/layout.css?v=14">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -104,6 +104,11 @@ main.full{padding:0}
 .two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .two2 div{background:var(--panel);border-radius:20px;padding:16px}.two2 b{display:block;font-size:32px;line-height:1.1;color:var(--brass2)}.two2 span{font-size:14px;color:var(--mute)}
 .hrow{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--panel);margin-bottom:8px;font-size:15px}
+.hrow em{margin-left:auto;font-style:normal;color:var(--mute)}
+.two2.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.det{margin-bottom:10px}.det p{margin:0 0 10px;font-weight:600}.ln{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:15px}.ln span{color:var(--mute)}.ln b{font-weight:600;text-align:right}
+.barras{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;min-height:116px}.barras div{display:flex;flex-direction:column;align-items:center;gap:6px}.barras b{font-size:14px}.barras i{width:100%;max-width:34px;border-radius:9px;background:var(--brass)}.barras i.z{background:rgba(255,255,255,.12)}.barras span{font-size:13px;color:var(--mute)}
+.mais summary{list-style:none;text-align:center;padding:14px;font-weight:600;color:var(--brass2);cursor:pointer}.mais summary::-webkit-details-marker{display:none}.mais[open] summary{display:none}
 .hrow b{color:var(--brass2);min-width:48px}.hrow button{margin-left:auto}
 .mini2{border:0;border-radius:99px;background:rgba(212,175,55,.16);color:var(--brass2);font-weight:600;font-size:14px;min-height:44px;padding:0 16px;flex:none}
 .fld2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -114,8 +119,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=13"></script>
-<script src="js/arte.js?v=13"></script>
+<script src="js/comum.js?v=14"></script>
+<script src="js/arte.js?v=14"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -345,6 +350,26 @@ function login(msg) {
   const t = $('clTel'); maskPhone(t); t.value = saved().p || '';
   $('cl').onsubmit = e => { e.preventDefault(); const d = t.value.replace(/\D/g, ''); if (!foneOk(d)) { $('clErr').textContent = 'Confira o telefone: DDD e número, como (21) 99999-9999.'; return; } openArea(d); };
 }
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dataBR = d => `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
+function haDias(d) {
+  const n = Math.round((new Date(todaySP() + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 864e5);
+  return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`;
+}
+function resumo(r) {
+  const d = r.detalhe, top = Math.max(1, ...d.por_mes.map(m => m.n));
+  const cx = `<div class="two2 tres"><div><b class="num">${d.mes}</b><span>este mês</span></div><div><b class="num">${d.ano}</b><span>este ano</span></div><div><b class="num">${d.total}</b><span>no total</span></div></div>`;
+  const tit = '<div class="h" style="margin-top:22px"><h2>Seus atendimentos</h2></div>';
+  if (!d.total) return tit + cx + '<p class="mute" style="font-size:14px;margin:0 0 14px">Seu primeiro atendimento aparece aqui assim que terminar.</p>';
+  return tit + cx + `<div class="tk det"><div class="ln"><span>Último</span><b>${dataBR(d.ultimo)}, ${haDias(d.ultimo)}</b></div><div class="ln"><span>Cliente desde</span><b>${dataBR(d.primeiro)}</b></div></div>
+    <div class="tk det"><p>Últimos 6 meses</p><div class="barras" role="img" aria-label="${d.por_mes.map(m => `${MESES[+m.mes.slice(5) - 1]}: ${m.n}`).join(', ')}">${d.por_mes.map(m => `<div><b class="num">${m.n || ''}</b><i style="height:${m.n ? Math.max(8, m.n / top * 72) : 3}px"${m.n ? '' : ' class="z"'}></i><span>${MESES[+m.mes.slice(5) - 1]}</span></div>`).join('')}</div></div>
+    <div class="tk det"><p>Por serviço</p>${d.por_servico.map(s => `<div class="ln"><span>${esc(s.servico)}</span><b class="num">${s.n}</b></div>`).join('')}</div>`;
+}
+function historico(l) {
+  if (!l.length) return '';
+  const li = a => `<div class="hrow"><b class="num">${ddmm(a.starts_at)}</b><span>${esc(a.servico)}${a.plano ? ', pelo plano' : ''}</span><em class="num">${hm(minOfDay(a.starts_at))}</em></div>`;
+  return `<div class="h" style="margin-top:22px"><h2>Histórico</h2></div>${l.slice(0, 5).map(li).join('')}${l.length > 5 ? `<details class="mais"><summary>Ver mais ${l.length - 5}</summary>${l.slice(5).map(li).join('')}</details>` : ''}`;
+}
 async function openArea(phone) {
   put(title('Perfil') + '<p class="none">Carregando…</p>', 'perfil');
   let r;
@@ -355,10 +380,10 @@ async function openArea(phone) {
   const px = r.proximos || [], nx = px[0], pl = r.plano;
   put(title('Olá, ' + r.nome) + `<div class="tk">${nx ? `<p class="mute" style="margin:0 0 6px">Próximo horário</p><div class="when num">${hm(minOfDay(nx.starts_at))}</div><div class="day">${esc(fmtRel(dateOf(nx.starts_at)))}</div><p class="mute" style="margin:2px 0 0">${esc(nx.servico)}${nx.plano ? ', pelo plano' : ''}</p>` : '<b>Você não tem horário marcado.</b>'}
       <div id="myCx"></div></div>
-    <div class="two2"><div><b class="num">${r.cortes_mes}</b><span>${r.cortes_mes === 1 ? 'atendimento' : 'atendimentos'} este mês</span></div><div><b class="num">${r.total}</b><span>no total</span></div></div>
+    ${resumo(r)}
     ${pl ? `<div class="tk" style="margin-bottom:12px"><span class="tag-plano">Seu plano</span><p style="margin:10px 0 0;font-weight:600">${esc(pl.nome)}: ${pl.usados} de ${pl.limite} usados este mês</p><div class="meter${pl.usados >= pl.limite ? ' full' : ''}"><i style="width:${Math.min(100, pl.usados / pl.limite * 100)}%"></i></div><p class="mute" style="margin:8px 0 0;font-size:14px">${pl.usados >= pl.limite ? 'Os atendimentos do plano deste mês acabaram.' : `Restam ${pl.limite - pl.usados} este mês.`}</p></div>` : ''}
     ${px.length > 1 ? `<div class="h" style="margin-top:22px"><h2>Depois desse</h2></div>${px.slice(1).map(a => `<div class="hrow"><b class="num">${hm(minOfDay(a.starts_at))}</b><span>${esc(fmtRel(dateOf(a.starts_at)))}, ${esc(a.servico)}</span></div>`).join('')}` : ''}
-    ${(r.historico || []).length ? `<div class="h" style="margin-top:22px"><h2>Últimos atendimentos</h2></div>${r.historico.map(a => `<div class="hrow"><b class="num">${ddmm(a.starts_at)}</b><span>${esc(a.servico)}</span></div>`).join('')}` : ''}
+    ${historico(r.historico || [])}
     <div class="acts"><button class="btn" data-nav="home">Marcar novo horário</button><button class="btn ghost" id="clOut">Sair</button></div>`, 'perfil');
   if (nx) { await loadNext(); const box = $('myCx'), a = st.next.find(x => x.starts_at && +new Date(x.starts_at) === +new Date(nx.starts_at)); if (box) box.innerHTML = a ? `<button class="mini2" style="margin-top:14px" data-cx="${esc(a.id)}">Ver ou cancelar</button>` : '<p class="mute" style="font-size:14px;margin:12px 0 0">Para cancelar, use o link que chegou no seu WhatsApp.</p>'; }
 }
