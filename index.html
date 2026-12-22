@@ -14,19 +14,24 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=20">
-<link rel="stylesheet" href="css/tema.css?v=20">
-<link rel="stylesheet" href="css/layout.css?v=20">
+<link rel="stylesheet" href="css/base.css?v=21">
+<link rel="stylesheet" href="css/tema.css?v=21">
+<link rel="stylesheet" href="css/layout.css?v=21">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
 /* boas-vindas */
 .hi{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden}
 .hi img{position:absolute;top:24px;left:50%;width:100%;max-width:none;transform:translateX(-50%)}
-.hi.ini::before{inset:auto;left:50%;top:17vh;width:min(100vw,520px);height:62vh;transform:translateX(-50%);opacity:.24;filter:grayscale(1);background:url(icons/inicio2.webp) 44% 50%/cover no-repeat;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.16) 12%,#000 32%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%);mask:linear-gradient(transparent,rgba(0,0,0,.16) 12%,#000 32%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%)}
+.hi.ini::before{opacity:.27;background:url(icons/inicio3.webp) 42% 38%/cover no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.22) 20%,#000 38%,#000 50%,rgba(0,0,0,.3) 68%,rgba(0,0,0,.12));mask:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.22) 20%,#000 38%,#000 50%,rgba(0,0,0,.3) 68%,rgba(0,0,0,.12))}
 .hi.ini img{width:min(60vw,25vh,300px);top:12px}
 .hi.ini h1{font-weight:800}.hi.ini p{color:#ece7da}
-@media(min-width:521px){.hi.ini::after{content:"";position:fixed;left:50%;top:17vh;width:522px;height:62vh;transform:translateX(-50%);background:linear-gradient(90deg,#0a0a0a,transparent 22%,transparent 78%,#0a0a0a);pointer-events:none}.hi.ini>*{z-index:1}}
+/* aproveita a tela: mais largura e mais colunas quando há espaço */
+.hi.ini p{max-width:none}
+@media(min-width:560px){main,.foot .in{max-width:860px!important}.hi.ini h1{font-size:clamp(52px,7.6vw,72px)}.hi.ini p{font-size:19px}.hi.ini img{width:min(48vw,34vh,420px)}.hi.ini .start{max-width:620px;margin:0 auto}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tt{grid-template-columns:repeat(6,minmax(0,1fr))!important}.ban{min-height:230px!important}.ban strong{font-size:28px!important}.cover.cf{height:440px!important}
+main form,.acts{max-width:560px;margin-left:auto;margin-right:auto;width:100%}}
+@media(min-width:780px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .hi h1{font-size:clamp(36px,10.500vw,44px);line-height:1.12;position:relative}
 .hi p{color:var(--mute);margin:12px 0 26px;max-width:34ch;position:relative}
 .start{--x:0px;--p:0;position:relative;display:flex;align-items:center;width:100%;height:70px;padding:7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-weight:600;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -50,10 +55,10 @@ main.full{padding:0}
 .find{position:relative;margin-bottom:18px}
 .find svg{position:absolute;left:18px;top:15px;width:20px;color:var(--mute)}
 .find input{padding-left:48px;border-radius:99px;border-color:transparent;background:var(--panel)}
-.ban{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(110deg,#17130a 45%,#5d4715);min-height:158px;padding:20px 140px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.ban{position:relative;overflow:hidden;border-radius:24px;background:#17130a;min-height:158px;padding:20px 140px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
 .ban strong{font-size:21px;line-height:1.22;font-weight:600}
 .ban small{display:block;font-size:14px;color:#cfc4a8;font-weight:400;margin-top:4px}
-.ban>svg{position:absolute;right:-26px;bottom:-8px;width:196px}
+.ban>img,.pl>img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 62%);mask:linear-gradient(90deg,transparent,#000 62%)}.ban>*:not(img),.pl>*:not(img){position:relative;z-index:1}
 .ban .btn{min-height:44px;padding:0 20px;font-size:15px}
 .h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
 .h h2{font-size:19px}.h span{font-size:14px;color:var(--mute)}
@@ -65,7 +70,7 @@ main.full{padding:0}
 .card{border:0;border-radius:22px;background:var(--panel);padding:8px 8px 12px;text-align:left;display:flex;flex-direction:column}
 .card .pic{display:block;border-radius:16px;background:linear-gradient(160deg,#4a3913,#1d170b);overflow:hidden;padding-top:10px}
 .card .pic svg{display:block;width:100%}
-.card .pic.ft1{position:relative}.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .pic.ft1{position:relative;aspect-ratio:6/5;padding:0}.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .nm{font-weight:600;font-size:15px;line-height:1.25;padding:10px 6px 0}
 .card .du{font-size:13px;color:var(--mute);padding:2px 6px 8px}
 .card .ft{display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 6px;margin-top:auto;font-weight:700;font-size:17px}
@@ -109,8 +114,7 @@ main.full{padding:0}
 .tk dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0 0;padding-top:16px;border-top:1px dashed rgba(255,255,255,.16);font-size:15px}
 .tk dt{color:var(--mute)}.tk dd{margin:0;text-align:right}
 .acts{display:grid;gap:10px;margin-top:18px}
-.pl{position:relative;overflow:hidden;border-radius:24px;padding:20px 130px 20px 20px;background:linear-gradient(110deg,#17130a 45%,#5d4715);margin-bottom:12px}
-.pl>svg{position:absolute;right:-22px;bottom:-6px;width:166px}
+.pl{position:relative;overflow:hidden;border-radius:24px;padding:20px 130px 20px 20px;background:#17130a;margin-bottom:12px}
 .pl b{display:block;font-size:18px;font-weight:600}.pl .v{font-size:26px;font-weight:700;color:var(--brass2);margin-top:12px}.pl small{color:#cfc4a8;font-size:14px}
 .two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .two2 div{background:var(--panel);border-radius:20px;padding:16px}.two2 b{display:block;font-size:32px;line-height:1.1;color:var(--brass2)}.two2 span{font-size:14px;color:var(--mute)}
@@ -125,8 +129,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=20"></script>
-<script src="js/arte.js?v=20"></script>
+<script src="js/comum.js?v=21"></script>
+<script src="js/arte.js?v=21"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -190,13 +194,13 @@ function cardsHtml() {
   const q = st.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const l = st.shop.services.filter(v => q ? v.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q) : (v.cat || 'Serviços') === st.cat);
   return `<div class="h"><h2>${q ? 'Resultado da busca' : esc(st.cat)}</h2><span>${l.length} serviço${l.length === 1 ? '' : 's'}</span></div>` +
-    (l.length ? `<div class="cards">${l.map(v => `<button class="card" data-s="${esc(v.id)}"><span class="pic${fotosDe(v.id)[0] ? ' ft1' : ''}">${ARTE(v.id)}${fotosDe(v.id)[0] ? `<img src="${fotoUrl(fotosDe(v.id)[0])}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="nm">${esc(v.nome)}</span><span class="du">${durOf(v)}</span><span class="ft num">${v.preco ? money(v.preco) : 'Consultar'}<i>${ICO.plus}</i></span></button>`).join('')}</div>` : '<p class="none">Nenhum serviço com esse nome. Tente "corte" ou "barba".</p>');
+    (l.length ? `<div class="cards">${l.map(v => `<button class="card" data-s="${esc(v.id)}"><span class="pic ft1">${fotoServ(v.id, fotosDe(v.id))}</span><span class="nm">${esc(v.nome)}</span><span class="du">${durOf(v)}</span><span class="ft num">${v.preco ? money(v.preco) : 'Consultar'}<i>${ICO.plus}</i></span></button>`).join('')}</div>` : '<p class="none">Nenhum serviço com esse nome. Tente "corte" ou "barba".</p>');
 }
 function banner() {
   const a = st.next[0];
-  if (a) return `<div class="ban"><strong>${esc(fmtRel(dateOf(a.starts_at)))} às ${hm(minOfDay(a.starts_at))}<small>${esc(a.servico)}</small></strong><button class="btn" data-cx="${esc(a.id)}">Ver horário</button>${ARTE('cabelo-barba')}</div>`;
+  if (a) return `<div class="ban"><strong>${esc(fmtRel(dateOf(a.starts_at)))} às ${hm(minOfDay(a.starts_at))}<small>${esc(a.servico)}</small></strong><button class="btn" data-cx="${esc(a.id)}">Ver horário</button>${(x => fotoServ(x.id, fotosDe(x.id)))(st.shop.services.find(x => x.nome === a.servico) || { id: 'cabelo-barba' })}</div>`;
   const v = svcOf(tx('destaque')) || svcOf('cabelo-barba') || st.shop.services[0];
-  return `<div class="ban"><strong>${esc(v.id === 'cabelo-barba' ? 'Cabelo e barba no mesmo horário' : v.nome)}${v.preco ? `<small>${money(v.preco)}</small>` : ''}</strong><button class="btn" data-s="${esc(v.id)}">Agendar</button>${ARTE(v.id)}</div>`;
+  return `<div class="ban"><strong>${esc(v.id === 'cabelo-barba' ? 'Cabelo e barba no mesmo horário' : v.nome)}${v.preco ? `<small>${money(v.preco)}</small>` : ''}</strong><button class="btn" data-s="${esc(v.id)}">Agendar</button>${fotoServ(v.id, fotosDe(v.id))}</div>`;
 }
 V.home = () => {
   const s = st.shop, c = cats(), h = Math.floor(nowMin() / 60), n = saved().n;
@@ -240,7 +244,7 @@ V.book = () => {
   }
   const keep = app.querySelector('.dd'), x = keep ? keep.scrollLeft : null;
   const fts = fotosDe(v.id), gal = app.querySelector('.gal'), gx = gal && gal.dataset.id === v.id ? gal.scrollLeft : 0;
-  put(`<div class="cover${fts.length ? ' cf' : ''}">${fts.length ? `<div class="gal" data-id="${esc(v.id)}" tabindex="0" aria-label="Fotos de ${esc(v.nome)}">${fts.map((f, i) => `<img src="${fotoUrl(f)}" alt="${esc(v.nome)}, foto ${i + 1} de ${fts.length}">`).join('')}</div>${fts.length > 1 ? `<div class="pts">${fts.map((f, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}` : ARTE(v.id)}<button class="rnd" data-nav="home" style="left:18px" aria-label="Voltar">${ICO.back}</button>
+  put(`<div class="cover cf">${fts.length ? `<div class="gal" data-id="${esc(v.id)}" tabindex="0" aria-label="Fotos de ${esc(v.nome)}">${fts.map((f, i) => `<img src="${fotoUrl(f)}" alt="${esc(v.nome)}, foto ${i + 1} de ${fts.length}">`).join('')}</div>${fts.length > 1 ? `<div class="pts">${fts.map((f, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}` : `<div class="gal">${fotoServ(v.id, null, esc(v.nome))}</div>`}<button class="rnd" data-nav="home" style="left:18px" aria-label="Voltar">${ICO.back}</button>
     ${s.phone ? `<a class="rnd" style="right:18px" href="${waLink(s.phone, `Olá! Quero saber sobre ${v.nome}.`)}" target="_blank" rel="noopener" aria-label="Perguntar no WhatsApp">${ICO.chat}</a>` : ''}</div>
   <div class="sheetp"><div class="ttl"><div><h1>${esc(v.nome)}</h1><p>${durOf(v)}, ${esc(s.name)}</p></div>${v.preco ? `<b class="num">${money(v.preco)}</b>` : ''}</div>
     <div class="seg"><button data-tab="hora" aria-pressed="${st.tab === 'hora'}">Horário</button><button data-tab="sobre" aria-pressed="${st.tab === 'sobre'}">Sobre</button></div>
@@ -254,6 +258,7 @@ V.book = () => {
     <button class="btn full" id="next" ${st.time == null ? 'disabled' : ''}>Agendar</button></div></div>`, null, true);
   const g = app.querySelector('.gal');
   if (g) {
+    if (!g.dataset.id) g.style.overflow = 'hidden';
     const mark = () => { const k = Math.round(g.scrollLeft / g.clientWidth); app.querySelectorAll('.pts i').forEach((x, i) => x.classList.toggle('on', i === k)); };
     g.scrollLeft = gx; mark(); g.addEventListener('scroll', mark, { passive: true });
   }
@@ -350,7 +355,7 @@ function ics() {
 /* ---------- planos ---------- */
 V.planos = () => {
   const s = st.shop, p = s.planos || [];
-  put(title('Planos mensais') + (p.length ? p.map(x => `<div class="pl"><b>${esc(x.nome)}</b><small>${x.limite ? `${x.limite} atendimentos por mês` : 'Por mês'}</small><div class="v num">${money(x.preco)}</div>${ARTE((x.cobre || []).includes('cabelo-barba') ? 'cabelo-barba' : 'disfarcado')}</div>`).join('') + (s.phone ? `<a class="btn full" target="_blank" rel="noopener" href="${waLink(s.phone, 'Olá! Quero assinar um plano mensal.')}">Assinar pelo WhatsApp</a>` : '') + '<p class="mute" style="font-size:14px;margin-top:14px">Quem já tem plano marca normalmente. O plano aparece quando você digita seu telefone.</p>' : '<p class="none">Nenhum plano disponível agora.</p>'), 'planos');
+  put(title('Planos mensais') + (p.length ? p.map(x => `<div class="pl"><b>${esc(x.nome)}</b><small>${x.limite ? `${x.limite} atendimentos por mês` : 'Por mês'}</small><div class="v num">${money(x.preco)}</div>${(k => fotoServ(k, fotosDe(k)))((x.cobre || []).includes('cabelo-barba') ? 'cabelo-barba' : 'disfarcado')}</div>`).join('') + (s.phone ? `<a class="btn full" target="_blank" rel="noopener" href="${waLink(s.phone, 'Olá! Quero assinar um plano mensal.')}">Assinar pelo WhatsApp</a>` : '') + '<p class="mute" style="font-size:14px;margin-top:14px">Quem já tem plano marca normalmente. O plano aparece quando você digita seu telefone.</p>' : '<p class="none">Nenhum plano disponível agora.</p>'), 'planos');
 };
 
 /* ---------- perfil: entra com o telefone ---------- */
@@ -380,7 +385,7 @@ function resumo(r) {
 }
 function historico(l) {
   if (!l.length) return '';
-  const li = a => { const v = st.shop.services.find(x => x.nome === a.servico) || {}, f = fotosDe(v.id)[0]; return `<div class="dit"><span class="mf">${f ? `<img src="${fotoUrl(f)}" alt="" loading="lazy">` : ARTE(v.id || 'corte')}</span><div class="tx"><b>${esc(a.servico)}</b><span>${dataBR(dateOf(a.starts_at))} às ${hm(minOfDay(a.starts_at))}</span><em>${a.plano ? 'Feito pelo plano' : 'Feito'}</em></div></div>`; };
+  const li = a => { const v = st.shop.services.find(x => x.nome === a.servico) || {}, f = fotosDe(v.id)[0]; return `<div class="dit"><span class="mf">${fotoServ(v.id, f ? [f] : null)}</span><div class="tx"><b>${esc(a.servico)}</b><span>${dataBR(dateOf(a.starts_at))} às ${hm(minOfDay(a.starts_at))}</span><em>${a.plano ? 'Feito pelo plano' : 'Feito'}</em></div></div>`; };
   return `<div class="dh"><h2>Últimos cortes</h2></div>${l.slice(0, 4).map(li).join('')}${l.length > 4 ? `<details class="dmais"><summary>Ver mais ${l.length - 4}</summary>${l.slice(4).map(li).join('')}</details>` : ''}`;
 }
 async function openArea(phone) {

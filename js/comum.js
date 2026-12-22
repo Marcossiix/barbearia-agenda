@@ -193,3 +193,8 @@ async function instalar() {
   d.onclick = e => { if (e.target === d || e.target.closest('button')) d.close(); }; d.showModal();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-inst]')) instalar(); });
+
+/* ---------- foto de cada serviço: a que o barbeiro enviou ou, sem ela, uma foto de exemplo ---------- */
+const EXEMPLO = ['corte', 'corte-tesoura', 'maquina-tesoura', 'disfarcado', 'infantil', 'feminino', 'taliba', 'jaca', 'cabelo-barba', 'pigmentacao', 'corte-pigmentacao', 'reflexo-cor', 'corte-nevou', 'pe-cabelo', 'sobrancelha', 'pai-filho'];
+const exemplo = id => `icons/serv/${EXEMPLO.includes(id) ? id : 'padrao'}.webp`;
+const fotoServ = (id, fotos, alt) => `<img src="${fotos && fotos[0] ? fotoUrl(fotos[0]) : exemplo(id)}" alt="${alt || ''}" loading="lazy" onerror="this.onerror=null;this.src='${exemplo(id)}'">`;

@@ -26,7 +26,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 14px}
 /* foto ao fundo, em preto e branco e quase preta; a logo se mistura para não formar um quadrado preto */
 .hi,.login{position:relative}
-.hi::before,.login::before{content:"";position:fixed;inset:0;background:url(../icons/inicio2.webp) 44% 50%/cover no-repeat;filter:grayscale(1);opacity:.2;pointer-events:none}
+.hi::before,.login::before{content:"";position:fixed;inset:0;background:url(../icons/inicio3.webp) 42% 38%/cover no-repeat;filter:grayscale(1);opacity:.2;pointer-events:none}
 .login .box{position:relative}
 .hi img,.login .brand{mix-blend-mode:lighten}
 
@@ -59,3 +59,5 @@ legend{padding:0}
 .tk .when,#pop .when{margin-left:-.065em}.dc .gr{margin-left:-.04em}
 .info>div{padding-left:20px!important;padding-right:20px!important}
 .hi h1,.login .lt{font-weight:800!important}.hi>p,.login .lt+p{font-weight:400;color:#ece7da!important}
+/* a foto fica mais apagada atrás da logo e dos campos */
+.hi:not(.ini)::before,.login::before{opacity:.15!important}

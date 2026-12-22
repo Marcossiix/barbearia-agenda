@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=20">
+<link rel="stylesheet" href="css/base.css?v=21">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=20">
-<link rel="stylesheet" href="css/layout.css?v=20">
-<link rel="stylesheet" href="css/painel.css?v=20">
+<link rel="stylesheet" href="css/tema.css?v=21">
+<link rel="stylesheet" href="css/layout.css?v=21">
+<link rel="stylesheet" href="css/painel.css?v=21">
 </head>
 <body>
 
@@ -335,8 +335,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=20"></script>
-<script src="js/arte.js?v=20"></script>
+<script src="js/comum.js?v=21"></script>
+<script src="js/arte.js?v=21"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -370,7 +370,7 @@ async function enter(tok, keep = true) {
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
   showLogo(); await refresh(); fillLink(); updNbox();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=20'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=21'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   setInterval(() => { if (!document.hidden && TOKEN) refresh(); }, 30000);
   setInterval(drawNow, 60000);
@@ -953,7 +953,7 @@ const catDe = s => s.cat || 'Serviços';
 const fotosDe = id => (shop.fotos || {})[id] || [];
 function fotosHtml(id) {
   const l = fotosDe(id);
-  return l.map((f, k) => `<div class="fto"><img src="${fotoUrl(f)}" alt="Foto ${k + 1}">${k ? `<button type="button" class="chip" data-fcapa="${f}">Usar de capa</button>` : '<span class="capa">Capa</span>'}<button type="button" class="chip" data-ftira="${f}">Excluir</button></div>`).join('') +
+  return (l.length ? '' : `<div class="fto"><img src="${exemplo(id)}" alt=""><span class="capa">Foto de exemplo</span></div>`) + l.map((f, k) => `<div class="fto"><img src="${fotoUrl(f)}" alt="Foto ${k + 1}">${k ? `<button type="button" class="chip" data-fcapa="${f}">Usar de capa</button>` : '<span class="capa">Capa</span>'}<button type="button" class="chip" data-ftira="${f}">Excluir</button></div>`).join('') +
     (l.length < 6 ? `<label class="fadd" for="svFoto">${l.length ? 'Adicionar mais' : 'Adicionar fotos'}<small>${l.length} de 6</small></label>` : '');
 }
 function readSvc() {
@@ -976,7 +976,7 @@ function drawSvcs() {
   $('c-svcs').innerHTML = `<div class="catnav">${cats.map(c => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === svcCat}">${esc(c)}</button>`).join('')}</div>` + editSvcs.map((s, i) => {
     if (catDe(s) !== svcCat) return '';
     const f = fotosDe(s.id)[0];
-    if (i !== svcOpen) return `<button type="button" class="plsum svs" data-sopen="${i}"><span class="mf">${f ? `<img src="${fotoUrl(f)}" alt="" loading="lazy">` : ARTE(s.id)}</span><span class="tx"><b>${esc(s.nome)}</b><span class="small">${durTxt(s.min)} a ${durTxt(s.max)}</span></span><span class="num pv">${s.preco != null ? money(s.preco) : 'Sem preço'}<small>Alterar</small></span></button>`;
+    if (i !== svcOpen) return `<button type="button" class="plsum svs" data-sopen="${i}"><span class="mf">${fotoServ(s.id, f ? [f] : null)}</span><span class="tx"><b>${esc(s.nome)}</b><span class="small">${durTxt(s.min)} a ${durTxt(s.max)}</span></span><span class="num pv">${s.preco != null ? money(s.preco) : 'Sem preço'}<small>Alterar</small></span></button>`;
     return `<div class="svcset"><p class="small" style="margin:0 0 8px">Fotos do corte</p><div class="ftos" id="svFotos">${fotosHtml(s.id)}</div><input type="file" id="svFoto" accept="image/*" multiple hidden>
       <div class="svf">${F('svNome', 'Nome', s.nome, 'maxlength="40"')}
       <div class="two">${F('svCat', 'Categoria', s.cat, 'maxlength="24" list="svCats"')}${F('svPreco', 'Preço (R$)', s.preco != null ? String(s.preco).replace('.', ',') : '', 'inputmode="decimal"')}</div><datalist id="svCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
@@ -1068,7 +1068,7 @@ async function loadRes() {
   let r; try { r = await rpc('barb_admin_resumo', { p_token: TOKEN, p_mes: m + '-01' }); }
   catch (e) { if (m === rMes) $('rBody').innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn ghost full" id="rRe">Tentar de novo</button>`; return; }
   if (m !== rMes) return;
-  const tot = r.feitos + r.faltas, pc = tot ? Math.round(r.feitos / tot * 100) : 0, foto = id => { const f = fotosDe(id)[0]; return f ? `<img src="${fotoUrl(f)}" alt="" loading="lazy">` : ARTE(id); };
+  const tot = r.feitos + r.faltas, pc = tot ? Math.round(r.feitos / tot * 100) : 0, foto = id => fotoServ(id, fotosDe(id));
   const cli = (c, i) => `<div class="dit"><span class="dpos num">${i + 1}</span><div class="tx"><b>${esc(c.nome)}</b><span>${c.mes} no mês, último em ${c.ultimo.slice(8)}/${c.ultimo.slice(5, 7)}</span></div><strong class="num">${c.total} ${c.total === 1 ? 'corte' : 'cortes'}</strong></div>`;
   $('rBody').innerHTML = `<div class="dc"><div class="dlado"><div><h3>Cortes feitos</h3><p class="gr num">${r.feitos}</p><p>no mês</p></div>${dBarras(r.por_mes)}</div>
       <div class="dtres"><div><b class="num">${r.clientes}</b><span>${r.clientes === 1 ? 'cliente' : 'clientes'}</span></div><div><b class="num">${r.a_fazer}</b><span>${r.a_fazer === 1 ? 'marcado' : 'marcados'}</span></div><div><b class="num">${r.total}</b><span>desde o início</span></div></div></div>
