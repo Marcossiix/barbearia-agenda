@@ -49,6 +49,15 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
       `<p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="wSalva">Salvar conexão</button>`;
   }
   let copia = null;
+  // conexão caiu no meio: espera e tenta de novo (zerar duas vezes dá no mesmo)
+  const insiste = async (fn, a) => { for (let i = 0; ; i++) { try { return await rpc(fn, a); } catch (e) { if (i > 1 || !/Sem conexão/.test(e.message)) throw e; await new Promise(k => setTimeout(k, 1200)); } } };
+  const mostraCopia = () => { if (!$('zCop')) body.insertAdjacentHTML('beforeend', '<button type="button" class="btn ghost full" id="zCop" style="margin-top:14px">Guardar a cópia do que foi apagado</button>'); };
+  async function guardaCopia() {
+    const nome = `copia-barbearia-${todaySP()}.json`, txt = JSON.stringify(copia, null, 2), f = new File([txt], nome, { type: 'application/json' });
+    // iPhone: abre o menu para salvar em Arquivos ou mandar para alguém
+    if (ehIOS() && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== 'AbortError') toast('Não foi possível guardar a cópia'); } return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nome; document.body.append(a); a.click(); a.remove();
+  }
   async function zer() {
     body.innerHTML = '<p class="small">Contando o que existe hoje…</p>';
     try { copia = await rpc('barb_adm_copia', { p_token: token() }); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
@@ -57,7 +66,7 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
     body.innerHTML = `<div class="dc"><h3>Zerar agendamentos</h3><p class="gr num">${ag}</p><p>${ag === 1 ? 'agendamento, contando' : 'agendamentos, contando'} o histórico e os números do Dashboard</p></div>
       <div class="dc"><h3>Continua como está</h3><p style="margin-top:8px">Preços, serviços, fotos, planos, horários, clientes, logo, textos, WhatsApp e acessos.</p></div>
       ${ag || cl || pl ? `${cl || pl ? `<label class="planbox" style="display:flex;gap:12px;align-items:center;margin:14px 0"><input type="checkbox" id="zCli" style="width:22px;height:22px;flex:none;accent-color:#f5b01b"><span>Apagar também os clientes de teste<small style="display:block;opacity:.7">${cl} na aba Clientes, ${pl} no plano mensal</small></span></label>` : ''}
-      <p class="small" style="margin:14px 0">Não dá para desfazer. Antes de apagar, uma cópia é baixada neste aparelho.</p>${F('zPal', 'Digite ZERAR para liberar o botão', '', 'autocomplete="off" autocapitalize="characters" maxlength="10"')}
+      <p class="small" style="margin:14px 0">Não dá para desfazer. Depois de zerar, você pode guardar uma cópia do que foi apagado.</p>${F('zPal', 'Digite ZERAR para liberar o botão', '', 'autocomplete="off" autocapitalize="characters" maxlength="10"')}
       <p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="zVai" disabled style="--gold-grad:#c8402f;color:#fff">Zerar agendamentos</button>` : '<div class="closed">Já está zerado. Pronto para entregar.</div>'}`;
     if (!$('zPal')) return;
     const comCli = () => !!($('zCli') && $('zCli').checked);
@@ -95,13 +104,15 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
         $('aCopia').onclick = ev => { ev.stopPropagation(); navigator.clipboard.writeText(u).then(() => toast('Link copiado'), () => toast('Segure o link para copiar')); };
       }
       else if (b.id === 'wSalva') { await rpc('barb_adm_whats', { p_token: token(), p_url: $('wUrl').value, p_instancia: $('wIns').value, p_chave: $('wKey').value }); $('wKey').value = ''; $('admErr').textContent = ''; toast('Conexão salva'); }
+      else if (b.id === 'zCop') await guardaCopia();
       else if (b.id === 'zVai') {
         const cli = !!($('zCli') && $('zCli').checked), txt = b.textContent; b.disabled = true; b.textContent = 'Apagando…';
         try {
-          copia = await rpc('barb_adm_copia', { p_token: token() });
-          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 2)], { type: 'application/json' })); a.download = `copia-barbearia-${new Date().toISOString().slice(0, 10)}.json`; document.body.append(a); a.click(); a.remove();
-          const r = await rpc('barb_adm_zerar', { p_token: token(), p_palavra: $('zPal').value, p_clientes: cli });
-          toast(`Agenda zerada: ${r.agendamentos} agendamentos${cli ? ` e ${r.clientes} clientes` : ''} apagados`); await zer(); document.dispatchEvent(new Event('visibilitychange'));
+          copia = await insiste('barb_adm_copia', { p_token: token() });
+// no iPhone, baixar um arquivo agora derrubaria o pedido seguinte: guarda a cópia e oferece depois
+          try { localStorage.setItem('barb_copia', JSON.stringify(copia)); } catch (e) {}
+          const r = await insiste('barb_adm_zerar', { p_token: token(), p_palavra: $('zPal').value, p_clientes: cli });
+          toast(`Agenda zerada: ${r.agendamentos} agendamentos${cli ? ` e ${r.clientes} clientes` : ''} apagados`); const guardada = copia; await zer(); copia = guardada; mostraCopia(); document.dispatchEvent(new Event('visibilitychange'));
         } catch (er) { b.disabled = false; b.textContent = txt; throw er; }
       }
     } catch (er) { falha(er); }
