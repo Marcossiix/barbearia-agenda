@@ -118,7 +118,4 @@ dialog{background:#0d0d0d;border:1px solid var(--line2);border-radius:24px 24px 
 .login .box{width:100%;max-width:400px}
 .login .brand{display:block;margin:0 auto 10px}
 .lt{text-align:center;font-size:30px!important;margin:6px 0 6px}
-.pw{position:relative}
-.pw .inp{padding-right:78px}
-.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:var(--mute);font-weight:600;font-size:13px}
 .outb{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mute);font-size:13px;font-weight:600}

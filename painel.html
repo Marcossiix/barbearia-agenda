@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/base.css?v=9">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -138,9 +138,9 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/painel.css">
+<link rel="stylesheet" href="css/tema.css?v=9">
+<link rel="stylesheet" href="css/layout.css?v=9">
+<link rel="stylesheet" href="css/painel.css?v=9">
 </head>
 <body>
 
@@ -152,7 +152,7 @@ dialog[open]{animation:up .22s ease-out}
     <p class="mute" style="margin:0 0 20px">Entre com a sua senha para ver a agenda.</p>
     <form id="lf" novalidate>
       <div class="field"><label for="pass">Senha</label>
-        <div class="pw"><input class="inp" id="pass" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pass" aria-label="Mostrar senha">Ver</button></div></div>
+        <div class="pw"><input class="inp" id="pass" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pass" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
       <div class="field" id="keyBox" hidden><label for="key">Chave de acesso (do link que você recebeu)</label><input class="inp" id="key" autocomplete="off" spellcheck="false"></div>
       <label class="sw"><input type="checkbox" id="keep" checked> Manter conectado neste celular</label>
       <p class="err" id="lerr"></p>
@@ -169,8 +169,8 @@ dialog[open]{animation:up .22s ease-out}
     <p class="mute" style="margin:0 0 20px">É o seu primeiro acesso. Crie uma senha para entrar depois por login-barbearia.nuvyq.com.br em qualquer celular.</p>
     <form id="cf" novalidate>
       <div class="field"><label for="np1">Nova senha (mínimo 6 caracteres)</label>
-        <div class="pw"><input class="inp" id="np1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="np1" aria-label="Mostrar senha">Ver</button></div></div>
-      <div class="field"><label for="np2">Repita a senha</label><input class="inp" id="np2" type="password" autocomplete="new-password"></div>
+        <div class="pw"><input class="inp" id="np1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="np1" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
+      <div class="field"><label for="np2">Repita a senha</label><div class="pw"><input class="inp" id="np2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="np2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
       <p class="err" id="cerr2"></p>
       <button class="btn full">Criar senha e entrar</button>
     </form>
@@ -247,7 +247,7 @@ dialog[open]{animation:up .22s ease-out}
     <form id="cfg" style="margin-top:14px">
       <fieldset data-sec="senha"><legend>Senha de acesso</legend>
         <p class="small" id="senhaInfo" style="margin:-4px 0 12px"></p>
-        <div class="field"><label for="novaSenha">Nova senha (mínimo 6 caracteres)</label><input class="inp" id="novaSenha" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="novaSenha">Nova senha (mínimo 6 caracteres)</label><div class="pw"><input class="inp" id="novaSenha" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="novaSenha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div></div>
         <button type="button" class="btn ghost full" id="salvaSenha">Salvar senha</button>
       </fieldset>
       <fieldset data-sec="avisos"><legend>Avisos no celular</legend>
@@ -320,7 +320,7 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js"></script>
+<script src="js/comum.js?v=9"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -357,7 +357,7 @@ async function enter(tok, keep = true) {
   setInterval(drawNow, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) refresh(); });
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-eye]'); if (!b) return; const i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? 'Ver' : 'Ocultar'; });
+document.addEventListener('click', e => { const b = e.target.closest('[data-eye]'); if (!b) return; const i = $(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; const on = i.type === 'text'; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Ocultar senha' : 'Mostrar senha'); });
 $('useKey').onclick = () => { $('keyBox').hidden = false; $('useKey').hidden = true; $('key').focus(); };
 $('lf').addEventListener('submit', async e => {
   e.preventDefault(); $('lerr').textContent = '';
