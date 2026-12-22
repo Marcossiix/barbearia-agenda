@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=19">
-<link rel="stylesheet" href="css/tema.css?v=19">
-<link rel="stylesheet" href="css/layout.css?v=19">
+<link rel="stylesheet" href="css/base.css?v=20">
+<link rel="stylesheet" href="css/tema.css?v=20">
+<link rel="stylesheet" href="css/layout.css?v=20">
 <style>
 main{max-width:480px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));min-height:100dvh}
 main.full{padding:0}
@@ -25,7 +25,7 @@ main.full{padding:0}
 .hi img{position:absolute;top:24px;left:50%;width:100%;max-width:none;transform:translateX(-50%)}
 .hi.ini::before{inset:auto;left:50%;top:17vh;width:min(100vw,520px);height:62vh;transform:translateX(-50%);opacity:.24;filter:grayscale(1);background:url(icons/inicio2.webp) 44% 50%/cover no-repeat;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.16) 12%,#000 32%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%);mask:linear-gradient(transparent,rgba(0,0,0,.16) 12%,#000 32%,#000 48%,rgba(0,0,0,.32) 66%,transparent 94%)}
 .hi.ini img{width:min(60vw,25vh,300px);top:12px}
-.hi.ini h1{font-weight:800}.hi.ini p{color:#ece7da;font-weight:700}
+.hi.ini h1{font-weight:800}.hi.ini p{color:#ece7da}
 @media(min-width:521px){.hi.ini::after{content:"";position:fixed;left:50%;top:17vh;width:522px;height:62vh;transform:translateX(-50%);background:linear-gradient(90deg,#0a0a0a,transparent 22%,transparent 78%,#0a0a0a);pointer-events:none}.hi.ini>*{z-index:1}}
 .hi h1{font-size:clamp(36px,10.500vw,44px);line-height:1.12;position:relative}
 .hi p{color:var(--mute);margin:12px 0 26px;max-width:34ch;position:relative}
@@ -125,8 +125,8 @@ main.full{padding:0}
 <div id="navbox"></div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="sh" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/comum.js?v=19"></script>
-<script src="js/arte.js?v=19"></script>
+<script src="js/comum.js?v=20"></script>
+<script src="js/arte.js?v=20"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
