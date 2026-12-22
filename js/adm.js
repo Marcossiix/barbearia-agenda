@@ -5,7 +5,7 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
   nav.classList.add('seis');
   $('v-aj').insertAdjacentHTML('afterend', `<div class="view" id="v-adm"><div class="wrap pg"><h1>Administração</h1>
     <p class="mute" style="margin:0">Só o seu usuário vê esta aba.</p>
-    <div class="secnav" id="admnav">${[['serv', 'Serviços'], ['txt', 'Tela do cliente'], ['ace', 'Acessos'], ['wa', 'WhatsApp']].map(([k, l], i) => `<button type="button" data-adm="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+    <div class="secnav" id="admnav">${[['serv', 'Serviços'], ['txt', 'Tela do cliente'], ['ace', 'Acessos'], ['wa', 'WhatsApp'], ['zer', 'Zerar dados']].map(([k, l], i) => `<button type="button" data-adm="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
     <div id="admBody" style="margin-top:14px"></div></div></div>`);
   const body = $('admBody');
   let tab = 'serv', info = null, sv = [], aberto = -1;
@@ -48,7 +48,19 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
     body.innerHTML = `<p class="small" style="margin:0 0 12px">Evolution API que envia a confirmação e o lembrete. O QR code continua em Ajustes, WhatsApp.</p>` + F('wUrl', 'Endereço', w.url, 'inputmode="url"') + F('wIns', 'Instância', w.instancia) + F('wKey', 'Chave (vazio mantém a atual)', '', 'autocomplete="off"') +
       `<p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="wSalva">Salvar conexão</button>`;
   }
-  const draw = () => ({ serv, txt, ace, wa })[tab]();
+  let copia = null;
+  async function zer() {
+    body.innerHTML = '<p class="small">Contando o que existe hoje…</p>';
+    try { copia = await rpc('barb_adm_copia', { p_token: token() }); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+    if (tab !== 'zer') return;
+    const li = (t, l) => `<li><span>${t}</span><b class="num">${(l || []).length}</b></li>`, tot = ['agendamentos', 'clientes', 'plano_mensal'].reduce((n, k) => n + (copia[k] || []).length, 0);
+    body.innerHTML = `<div class="dc"><h3>Vai apagar</h3><ul class="dleg" style="border:0;margin-top:6px;padding:0">${li('Agendamentos e histórico', copia.agendamentos)}${li('Clientes cadastrados', copia.clientes)}${li('Clientes no plano mensal', copia.plano_mensal)}</ul></div>
+      <div class="dc"><h3>Continua como está</h3><p style="margin-top:8px">Serviços, preços, fotos, planos, horários, logo, textos, WhatsApp e os acessos seu e do barbeiro.</p></div>
+      ${tot ? `<p class="small" style="margin:14px 0">Não dá para desfazer. Antes de apagar, uma cópia é baixada neste aparelho.</p>${F('zPal', 'Digite ZERAR para liberar o botão', '', 'autocomplete="off" autocapitalize="characters" maxlength="10"')}
+      <p class="err" id="admErr" role="alert"></p><button type="button" class="btn full" id="zVai" disabled style="--gold-grad:#c8402f;color:#fff">Apagar todos os dados</button>` : '<div class="closed">Já está zerado. Pronto para entregar.</div>'}`;
+    if (tot) $('zPal').oninput = () => { $('zVai').disabled = $('zPal').value.trim().toUpperCase() !== 'ZERAR'; };
+  }
+  const draw = () => ({ serv, txt, ace, wa, zer })[tab]();
   async function abre() {
     body.innerHTML = '<p class="small">Carregando…</p>';
     try { info = await rpc('barb_adm_info', { p_token: token() }); sv = JSON.parse(JSON.stringify(getShop().services)); aberto = -1; draw(); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
@@ -79,6 +91,15 @@ window.montaAdm = ({ $, rpc, esc, toast, token, getShop, saveShop, money }) => {
         $('aCopia').onclick = ev => { ev.stopPropagation(); navigator.clipboard.writeText(u).then(() => toast('Link copiado'), () => toast('Segure o link para copiar')); };
       }
       else if (b.id === 'wSalva') { await rpc('barb_adm_whats', { p_token: token(), p_url: $('wUrl').value, p_instancia: $('wIns').value, p_chave: $('wKey').value }); $('wKey').value = ''; $('admErr').textContent = ''; toast('Conexão salva'); }
+      else if (b.id === 'zVai') {
+        b.disabled = true; b.textContent = 'Apagando…';
+        try {
+          copia = await rpc('barb_adm_copia', { p_token: token() });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 2)], { type: 'application/json' })); a.download = `copia-barbearia-${new Date().toISOString().slice(0, 10)}.json`; document.body.append(a); a.click(); a.remove();
+          const r = await rpc('barb_adm_zerar', { p_token: token(), p_palavra: $('zPal').value });
+          toast(`Tudo zerado: ${r.agendamentos} agendamentos e ${r.clientes} clientes apagados`); await zer(); document.dispatchEvent(new Event('visibilitychange'));
+        } catch (er) { b.disabled = false; b.textContent = 'Apagar todos os dados'; throw er; }
+      }
     } catch (er) { falha(er); }
   };
   return abre;
