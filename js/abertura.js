@@ -43,7 +43,7 @@
     G.timeline({ onComplete: () => { el.remove(); css.remove(); } }).timeScale(rapida ? 1.6 : 1)
       .to(n, { v: 100, duration: .35, ease: 'power1.out', onUpdate: pinta })
       .to([q('.pc'), q('.bx')], { opacity: 0, y: 10, duration: .22, ease: 'power2.in' }, '>.05')
-      .to(fr, { x: i => px(i) * 2.6, y: i => py(i) * 1.9, rotation: '+=70', opacity: 0, duration: .45, ease: 'power2.in' }, '<')
+      .to(fr, calmo ? { opacity: 0, duration: .3 } : { x: i => px(i) * 2.6, y: i => py(i) * 1.9, rotation: '+=70', opacity: 0, duration: .45, ease: 'power2.in' }, '<')
       .to(lg, calmo ? { opacity: 0, duration: .3 } : { scale: 1.35, opacity: 0, duration: .34, ease: 'power2.in' }, '<')
       .to(el, { opacity: 0, duration: .32, ease: 'power1.out' }, '>-.06');
   };
@@ -57,7 +57,17 @@
     t.to([q('.pc'), q('.bx')], { opacity: 1, duration: .3 }, .3)
       .to(n, { v: 90, duration: 1.6, ease: 'power1.inOut', onUpdate: pinta, onComplete: () => { contou = true; tenta(); } }, 0);
     G.set(fr, { xPercent: -50, yPercent: -50 });
-    if (calmo) { G.set(fr, { x: px, y: py, rotation: i => nf(i)[2] }); t.to([lg, ...fr], { opacity: 1, duration: .5 }, 0); return; }
+    // aparelho com "reduzir movimento": a mesma abertura, sem saltos nem giros
+    if (calmo) {
+      if (rapida) t.timeScale(1.3);
+      t.fromTo(lg, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power2.out' }, 0)
+        .fromTo(fr, { x: i => px(i) * 1.22, y: i => py(i) * 1.12, rotation: i => nf(i)[2], opacity: 0 }, { x: px, y: py, opacity: 1, duration: .7, ease: 'power2.out', stagger: .14 }, .25)
+        .to(q('.l1'), { rotation: 14, svgOrigin: '50 53', duration: .26, yoyo: true, repeat: 5, ease: 'sine.inOut' }, .5)
+        .to(q('.l2'), { rotation: -14, svgOrigin: '50 53', duration: .26, yoyo: true, repeat: 5, ease: 'sine.inOut' }, .5)
+        .to(bar, { '--p': '-60px', duration: 2.4, ease: 'none' }, 0)
+        .fromTo(q('.br'), { '--m': -30 }, { '--m': 130, duration: 1.1, ease: 'power1.inOut' }, .8);
+      return;
+    }
     t.set(lg, { y: () => innerHeight * .75, scale: .45, rotation: -7, opacity: 1 }, 0)
       .to(lg, { y: () => -innerHeight * .13, scale: 1.12, rotation: 3, duration: .55, ease: 'power3.out' }, 0)       // salta
       .to(lg, { y: 0, scale: 1, rotation: 0, duration: .3, ease: 'power2.in' }, '>')                                  // cai
