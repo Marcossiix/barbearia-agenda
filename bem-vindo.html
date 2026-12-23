@@ -56,7 +56,7 @@ li svg{flex:none;width:28px;color:#ffd04d}li b{display:block;font-weight:700}li 
 <script>
 (async () => {
   const $ = i => document.getElementById(i), h = new URLSearchParams(location.hash.slice(1)), k = h.get('k'), u = (h.get('u') || '').replace(/[^a-z0-9._-]/gi, '').slice(0, 30);
-  const rpc = async (f, a) => { const r = await fetch('https://psnpfpoyjqjnnxhqiueq.supabase.co/rest/v1/rpc/' + f, { method: 'POST', headers: { apikey: 'sb_publishable_JuZPokhVp1HKvDD-zTDIDA_F2AF4vpP', 'Content-Type': 'application/json' }, body: JSON.stringify(a) }); if (!r.ok) throw 0; return r.json(); };
+  const rpc = async (f, a) => { const r = await fetch('https://api-barbearia.nuvyq.com.br/rest/v1/rpc/' + f, { method: 'POST', headers: { apikey: 'publica', 'Content-Type': 'application/json' }, body: JSON.stringify(a) }); if (!r.ok) throw 0; return r.json(); };
   if (k) { $('go').href = 'painel.html#k=' + encodeURIComponent(k) + (u ? '&u=' + encodeURIComponent(u) : ''); $('go').textContent = 'Criar minha senha'; $('n').textContent = 'Leva menos de um minuto.'; }
   rpc('barb_public_shop', { p_slug: 'barbearia' }).then(s => { if (s && s.barbeiro) $('t').textContent = 'Bem-vindo, ' + s.barbeiro; }).catch(() => {});
   if (k) try {

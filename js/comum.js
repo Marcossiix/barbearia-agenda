@@ -1,6 +1,6 @@
 // Configuração e utilidades compartilhadas (cliente e barbeiro)
-const SB_URL = 'https://psnpfpoyjqjnnxhqiueq.supabase.co';
-const SB_KEY = 'sb_publishable_JuZPokhVp1HKvDD-zTDIDA_F2AF4vpP';
+const SB_URL = 'https://api-barbearia.nuvyq.com.br';
+const SB_KEY = 'publica';
 
 const fotoUrl = id => `${SB_URL}/functions/v1/barb-foto?id=${encodeURIComponent(id)}`;
 
@@ -94,8 +94,11 @@ async function pushSubscribe() {
   const reg = await ligaSW();
   await navigator.serviceWorker.ready;
   let sub = await reg.pushManager.getSubscription();
+  const key = await rpc('barb_vapid_public', {});
+  // registro feito com a chave de um servidor antigo não recebe mais nada: refaz
+  const k = sub && sub.options && sub.options.applicationServerKey;
+  if (k && String(new Uint8Array(k)) !== String(new Uint8Array(b64ToU8(key)))) { await sub.unsubscribe().catch(() => {}); sub = null; }
   if (!sub) {
-    const key = await rpc('barb_vapid_public', {});
     sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
   }
   return sub.toJSON();
