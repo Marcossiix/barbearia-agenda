@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://psnpfpoyjqjnnxhqiueq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=44">
+<link rel="stylesheet" href="css/base.css?v=45">
 <style>
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.view.on{display:block}
@@ -141,13 +141,13 @@ dialog[open]{animation:up .22s ease-out}
 .login .box{width:100%;max-width:420px}
 .login h1{font-size:52px;margin:18px 0 8px}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=44">
-<link rel="stylesheet" href="css/layout.css?v=44">
-<link rel="stylesheet" href="css/painel.css?v=44">
+<link rel="stylesheet" href="css/tema.css?v=45">
+<link rel="stylesheet" href="css/layout.css?v=45">
+<link rel="stylesheet" href="css/painel.css?v=45">
 </head>
 <body>
-<script src="js/gsap.min.js?v=44"></script>
-<script src="js/abertura.js?v=44"></script>
+<script src="js/gsap.min.js?v=45"></script>
+<script src="js/abertura.js?v=45"></script>
 
 
 <section id="login" class="login" hidden>
@@ -195,7 +195,7 @@ dialog[open]{animation:up .22s ease-out}
     <span class="live" id="live"><i></i><span>ao vivo</span></span>
     <button class="outb" id="topOut">Sair</button>
   </div></header>
-  <div class="wrap"><div class="nbox" id="nbox" hidden><p>Ative os avisos para saber na hora quando um cliente marcar.</p><button class="btn" id="nboxBtn">Ativar</button></div></div>
+  <div class="wrap"><div class="nbox" id="wbox" hidden><p>Conecte o WhatsApp da barbearia para a confirmação e o lembrete saírem sozinhos.</p><button class="btn" id="wboxBtn">Conectar</button></div><div class="nbox" id="nbox" hidden><p>Ative os avisos para saber na hora quando um cliente marcar.</p><button class="btn" id="nboxBtn">Ativar</button></div></div>
   <div class="view on" id="v-agenda">
     <div class="top"><div class="wrap">
       <div class="sega"><button data-ir="res" aria-pressed="false">Dashboard</button><button data-ir="agenda" aria-pressed="true">Agenda</button></div>
@@ -300,7 +300,7 @@ dialog[open]{animation:up .22s ease-out}
         <label class="liga" style="margin-top:10px"><span><b>Confirmação automática</b><small id="cfTxt"></small></span><input type="checkbox" role="switch" data-confirma></label>
         <div id="waConnect" hidden>
           <div class="two" style="margin-top:12px"><button type="button" class="btn" id="waQr">Usar QR code</button><button type="button" class="btn ghost" id="waPair">Usar código</button></div>
-          <div class="field" style="margin-top:12px"><label for="waNum">Número do WhatsApp da barbearia (para conectar com código)</label><input class="inp" id="waNum" type="tel" inputmode="tel" placeholder="(21) 98355-8696"></div>
+          <div class="field" style="margin-top:12px"><label for="waNum">Número do WhatsApp da barbearia (para conectar com código)</label><input class="inp" id="waNum" type="tel" inputmode="tel" placeholder="(21) 98355-8696" autocomplete="off"></div>
         </div>
         <div class="two" style="margin-top:12px"><button type="button" class="btn ghost" id="waTest" hidden>Enviar teste</button><button type="button" class="btn warn" id="waOff" hidden>Desconectar</button></div>
         <div id="waOut" style="margin-top:12px"></div>
@@ -361,8 +361,8 @@ dialog[open]{animation:up .22s ease-out}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/comum.js?v=44"></script>
-<script src="js/arte.js?v=44"></script>
+<script src="js/comum.js?v=45"></script>
+<script src="js/arte.js?v=45"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -397,8 +397,8 @@ async function enter(tok, keep = true) {
   TOKEN = tok; sessSet(tok, keep);
   $('login').hidden = true; $('criar').hidden = true; $('appv').hidden = false;
   $('shopName').textContent = shop.name;
-  showLogo(); await refresh(); fillLink(); updNbox(); autoAvisos();
-  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=44'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
+  showLogo(); await refresh(); fillLink(); updNbox(); autoAvisos(); if (!$('waNum').value && shop.phone) $('waNum').value = phoneFmt(shop.phone); whatsStatus();
+  if (eu && eu.papel === 'adm' && !abreAdm) { await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'js/adm.js?v=45'; x.onload = ok; x.onerror = no; document.head.append(x); }).then(() => { abreAdm = window.montaAdm({ $, rpc, esc, toast, money, token: () => TOKEN, getShop: () => shop, saveShop: async d => { shop = await rpc('barb_admin_save', { p_token: TOKEN, p_data: d }); } }); }).catch(() => toast('Não foi possível abrir a aba ADM. Atualize a página.')); }
   if (started) return; started = true;
   let volta = null; try { volta = sessionStorage.getItem('barb_volta'); sessionStorage.removeItem('barb_volta'); } catch (e) {}
   goView(volta && $('v-' + volta) ? volta : 'res'); abriu();
@@ -426,7 +426,7 @@ $('cf').addEventListener('submit', async e => {
   if (!/^[a-z0-9._-]{3,30}$/.test(us)) { $('cerr2').textContent = 'O usuário precisa ter de 3 a 30 letras ou números, sem espaço nem acento.'; return; }
   if (a.length < 6) { $('cerr2').textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
   if (a !== b) { $('cerr2').textContent = 'As duas senhas não são iguais.'; return; }
-try { const r = await rpc('barb_criar_acesso', { p_codigo: firstKey, p_usuario: us, p_senha: a }); $('np1').value = $('np2').value = ''; await enter(r.token, true); toast('Conta criada. Bem-vindo!'); }
+try { const r = await rpc('barb_criar_acesso', { p_codigo: firstKey, p_usuario: us, p_senha: a }); $('np1').value = $('np2').value = ''; boasVindas = true; await enter(r.token, true); toast('Conta criada. Bem-vindo!'); }
   catch (er) { $('cerr2').textContent = er.message; }
 });
 $('topOut').onclick = async () => { try { await rpc('barb_sair', { p_token: TOKEN }); } catch (e) {} sessClear(); location.replace(location.pathname); };
@@ -951,12 +951,25 @@ async function whatsStatus() {
   el.textContent = 'Verificando…';
   try {
     const r = await whats('status');
-    const on = r.state === 'open'; shop.whats = on;
+    const on = r.state === 'open'; shop.whats = on; mostraWbox(r.ok ? on : null);
     el.innerHTML = r.ok ? `<span class="dot ${on ? 'on' : ''}"></span>${on ? 'Conectado' : r.state === 'connecting' ? 'Aguardando leitura do QR code' : 'Desconectado'} <span class="small">(${esc(r.instance)})</span>` : `<span class="dot"></span>Erro: ${esc(r.error || 'sem resposta')}`;
     $('waConnect').hidden = on; $('waOff').hidden = !on; $('waTest').hidden = !on;
   } catch (e) { el.textContent = 'Sem conexão com o servidor.'; }
 }
-let waT = 0, waOcupado = false;
+let waT = 0, waOcupado = false, waOn = null, boasVindas = false;
+// enquanto o WhatsApp não estiver conectado, o convite fica no alto do painel; no primeiro acesso, abre como último passo
+function mostraWbox(on) {
+  waOn = on; $('wbox').hidden = on !== false;
+  if (on !== false || !boasVindas) return; boasVindas = false;
+  let d = $('waDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'waDlg'; d.setAttribute('aria-labelledby', 'waDlgT'); document.body.append(d); }
+  d.innerHTML = `<div class="sh"><div class="grab"></div><h2 id="waDlgT">Falta só o WhatsApp</h2><p class="meta">Ligue o WhatsApp da barbearia e o app passa a mandar a confirmação e o lembrete para os clientes.</p>
+    <ul class="dleg" style="margin:0 0 18px;border-top:0;padding-top:0"><li><b style="margin:0;color:var(--brass2)">1</b><span>Tenha o celular da barbearia na mão</span></li><li><b style="margin:0;color:var(--brass2)">2</b><span>O app mostra um código</span></li><li><b style="margin:0;color:var(--brass2)">3</b><span>Digite o código no WhatsApp da barbearia</span></li></ul>
+    <button type="button" class="btn full" id="waJa">Conectar agora</button><button type="button" class="lnk" id="waDepois" style="width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600">Fazer depois</button></div>`;
+  $('waJa').onclick = () => { d.close(); irWhats(); }; $('waDepois').onclick = () => d.close(); d.showModal();
+}
+function irWhats() { document.querySelector('nav [data-v=aj]').click(); document.querySelector('[data-go=whats]').click(); if (!$('waNum').value && shop.phone) $('waNum').value = phoneFmt(shop.phone); scrollTo(0, 0); }
+$('wboxBtn').onclick = irWhats;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN && waOn === false && !waOcupado) whatsStatus(); });
 const codTxt = c => esc(String(c).length === 8 ? c.slice(0, 4) + '-' + c.slice(4) : c);
 // acompanha até conectar e troca o código ou o QR na tela quando o WhatsApp gera outro
 const mostraWa = () => setTimeout(() => $('waOut').scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);

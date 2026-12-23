@@ -100,3 +100,5 @@ textarea.inp{height:auto;padding:14px 16px;line-height:1.45;resize:vertical;bord
 .live{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);white-space:nowrap}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}.live.off i{background:#e05a4f}
 @media(max-width:430px){.topo .live:not(.off) span{display:none}}
 .pg{padding-top:14px!important}#v-agenda .top{padding-top:0!important}.pg>.sega,.top .sega{margin-top:0}
+
+#appv:has(#v-aj.on) #wbox{display:none}
